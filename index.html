@@ -1,0 +1,1137 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="voicedesk-version" content="v2026.12.25-09:05 WAT">
+<title>Lingo — VoiceDesk AI · Speak your business</title>
+<meta name="description" content="Voice-first records for small businesses. Speak a sale, order or invoice — Lingo records it and reads it back.">
+<style>
+:root{--bg:#06120c;--surface:#0d2016cc;--line:#2b6b4a55;--gold:#f2c230;--mint:#7ee2a8;--text:#eef7f0;--muted:#b9d2c2;--radius:22px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--text);
+background:radial-gradient(900px 500px at 85% -10%,#f2c23026,transparent 60%),radial-gradient(800px 600px at -10% 30%,#1e7a4d33,transparent 60%),linear-gradient(160deg,#071a10,#04100a 70%);min-height:100vh}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.wrap>*{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}.wrap>*:nth-child(2){animation-delay:.06s}.wrap>*:nth-child(3){animation-delay:.12s}.wrap>*:nth-child(4){animation-delay:.18s}.wrap>*:nth-child(5){animation-delay:.24s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.wrap{max-width:980px;margin:auto;padding:24px 18px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:28px;font-weight:900}.logo span{color:#f2c230}
+.badge{background:#123524;border:1px solid #2b6b4a;padding:7px 12px;border-radius:999px;font-size:13px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.02;margin:34px 0 10px}h1 em{color:#f2c230;font-style:normal}
+.sub{color:#b9d2c2;font-size:18px;max-width:640px}
+.card{background:var(--surface);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:22px;box-shadow:0 24px 60px #0008,inset 0 1px 0 #ffffff14}
+.mic{width:118px;height:118px;border-radius:50%;border:0;background:radial-gradient(circle at 32% 28%,#ffe08a,var(--gold) 62%,#d9a40f);font-size:46px;cursor:pointer;box-shadow:0 18px 44px #f2c23044,0 0 0 12px #f2c2301f;transition:transform .18s cubic-bezier(.2,.8,.2,1)} .mic:hover{transform:translateY(-2px) scale(1.02)}
+.mic:active{transform:scale(.96)}
+.mic.rec{background:#ff5a5a;animation:pulse 1s infinite}@keyframes pulse{50%{box-shadow:0 0 0 24px #ff5a5a22}}
+.center{text-align:center}button{cursor:pointer;font-family:inherit}
+.btn{background:#f2c230;color:#07140d;border:0;padding:13px 20px;border-radius:14px;font-weight:800;font-size:16px}
+.btn:disabled{opacity:.55;cursor:wait}
+.ghost{background:transparent;color:#eef7f0;border:1px solid #2b6b4a;padding:12px 18px;border-radius:14px;font-weight:700}
+.ghost:hover,.btn:hover{filter:brightness(1.08)}
+input,textarea,select{width:100%;background:#07140d;color:#fff;border:1px solid #2b6b4a;border-radius:14px;padding:14px;font-size:16px;margin-top:10px;font-family:inherit}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.row>*{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:18px}
+.stat{background:var(--surface);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 16px 40px #0006;border-radius:18px;padding:18px}.stat b{font-size:30px;display:block;color:#f2c230}
+.rec{display:flex;justify-content:space-between;gap:12px;background:var(--surface);backdrop-filter:blur(10px);border:1px solid var(--line);animation:rise .4s both;border-radius:16px;padding:16px;margin-top:12px}
+.tag{font-size:12px;background:#123524;padding:4px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+small{color:#9db8a8}.amt{font-weight:900;color:#f2c230;white-space:nowrap;text-align:right}.recAmt{font-size:24px;line-height:1.15}.recAmt small{display:block;font-size:12px;color:#7ee2a8}.recAmt.missing{color:#ff9a9a}.stat.today{border-color:#f2c23088}.stat.today b{font-size:38px}
+#status{min-height:24px;color:#f2c230;font-weight:700}
+.examples button{flex:1 1 220px}
+.acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.acts button{background:#123524;color:#eef7f0;border:1px solid #2b6b4a;border-radius:10px;padding:6px 11px;font-size:13px;font-weight:700}
+.acts button.danger{color:#ff9a9a}
+.editbox{margin-top:10px;display:grid;gap:8px}
+.editbox input,.editbox select{margin-top:0;padding:10px}
+.ai{color:#7ee2a8;font-size:12px;font-weight:800}
+footer{color:#7d9a89;margin-top:34px;font-size:14px}
+dialog{background:#0d2016;color:#eef7f0;border:1px solid #2b6b4a;border-radius:20px;max-width:520px;width:92vw;padding:0}
+dialog::backdrop{background:#000a}
+.inv{padding:28px}.inv h2{margin:0 0 4px}.inv table{width:100%;border-collapse:collapse;margin:16px 0}
+.inv td{padding:9px 4px;border-bottom:1px solid #1e4631}.inv td:last-child{text-align:right;font-weight:800}
+.inv .total{font-size:22px;color:#f2c230}
+.wave{display:none;justify-content:center;gap:5px;height:34px;align-items:center;margin-top:14px}
+.wave.on{display:flex}.wave i{width:5px;border-radius:99px;background:var(--gold);animation:wv .9s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.1s}.wave i:nth-child(3){animation-delay:.2s}.wave i:nth-child(4){animation-delay:.3s}.wave i:nth-child(5){animation-delay:.4s}.wave i:nth-child(6){animation-delay:.5s}.wave i:nth-child(7){animation-delay:.6s}
+@keyframes wv{0%,100%{height:8px}50%{height:32px}}
+#live{min-height:22px;color:var(--mint);font-style:italic}
+.langrow{max-width:420px;margin:0 auto 18px;text-align:left}.langrow label{font-weight:800;color:var(--mint);font-size:14px}.langrow select{margin-top:6px}#voiceState{min-height:20px;margin:8px 0 0}
+@media print{body{background:#fff}.wrap>*{display:none!important}dialog{position:static;border:0;max-width:100%;width:100%}
+ dialog .row{display:none}.inv{color:#111}.inv td{border-color:#ccc}.inv .total{color:#111}}
+
+.wakeOn{background:#ff5a5a!important;color:#fff!important}.priceRow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #1e4631}
+input[type=range]{padding:0}.switchRow{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left}
+</style></head><body><div class="wrap">
+<header><div class="logo">🎙️ Lingo <span>· VoiceDesk AI</span></div><div class="badge">Sarvam Hackathon · 24–29 Dec · v2026.12.25-09:05 WAT</div></header>
+<h1>Speak it.<br><em>It's recorded.</em></h1>
+<p class="sub">For small businesses that run on voice, not typing. Say a sale, order, invoice, reminder or message — Lingo turns it into a structured record and reads it back to you.</p>
+
+<div class="card center">
+<div class="langrow"><label for="language">🌐 Language / भाषा / Idioma</label>
+<select id="language" aria-label="Voice language">
+<option value="en-NG">English — Nigeria</option><option value="en-IN">English — India</option>
+<option value="hi-IN">हिन्दी — Hindi</option><option value="bn-IN">বাংলা — Bengali</option><option value="ta-IN">தமிழ் — Tamil</option><option value="te-IN">తెలుగు — Telugu</option><option value="mr-IN">मराठी — Marathi</option><option value="gu-IN">ગુજરાતી — Gujarati</option><option value="kn-IN">ಕನ್ನಡ — Kannada</option><option value="ml-IN">മലയാളം — Malayalam</option><option value="pa-IN">ਪੰਜਾਬੀ — Punjabi</option><option value="or-IN">ଓଡ଼ିଆ — Odia</option><option value="es-ES">Español — Spanish</option>
+<option value="fr-FR">Français — French</option><option value="ru-RU">Русский — Russian</option>
+<option value="pt-PT">Português — Portuguese</option><option value="ar-SA">العربية — Arabic</option></select>
+<p><small id="voiceState"></small></p></div>
+<button id="mic" class="mic" aria-label="Record voice">🎙️</button>
+<div class="wave" id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p id="live"></p><p id="status" role="status">Tap the mic and speak — try: “I sold five bags of rice today for 85,000 naira”</p>
+<div class="row"><button class="ghost" id="wakeToggle">🖐️ Hands-free: OFF — say “Hey Lingo”</button></div>
+<p><small id="wakeDebug" aria-live="polite" style="color:#7ee2a8;font-style:italic">Heard: —</small></p>
+<p><small id="wakeState">Hands-free off. When on, this page listens for “Hey Lingo” only while open and awake. Audio is processed by your browser speech service; turn it off anytime.</small></p>
+<textarea id="text" rows="2" placeholder="…or type it here"></textarea>
+<div class="row"><button class="btn" id="add">Add record</button><button class="ghost" id="speakSummary">🔊 Read my day</button></div>
+<div class="row examples">
+<button class="ghost ex">I sold five bags of rice today for 85,000 naira</button>
+<button class="ghost ex">New order: 20 cartons of milk for Mama Ngozi, 120k</button>
+<button class="ghost ex">Invoice Chidi for 3 packs of sugar, 45 thousand naira</button>
+<button class="ghost ex">Remind me to call the supplier tomorrow morning</button>
+</div></div>
+
+<div class="card"><h3>🗣️ Simple commands — say it like this</h3>
+<p><small>Speak the <b>quantity + unit + goods</b>. Amount is optional if the price is saved below.</small></p>
+<p><b>Sale:</b> “I just sold five bags of rice.”<br>
+<b>Sale with amount:</b> “I sold five bags of rice for 85,000 naira.”<br>
+<b>Order:</b> “New order: twenty cartons of milk for Mama Ngozi, 120 thousand naira.”<br>
+<b>Invoice:</b> “Invoice Chidi for three packs of sugar, 45 thousand naira.”<br>
+<b>Reminder:</b> “Remind me to call the supplier tomorrow morning.”<br>
+<b>Message:</b> “Send a message to Mama Ngozi: your order is ready.”<br>
+<b>Price list:</b> First add <b>bag of rice — ₦10,000</b> below. Then say “I just sold five bags of rice.” Lingo multiplies 5 × ₦10,000 = ₦50,000 and reads back: “Recorded, five bags of rice, 50,000 naira.”</p></div>
+
+<div class="grid">
+<div class="stat today"><small>💰 Today's sales total</small><b id="salesTotal">₦0</b><small id="salesCount">0 sales</small></div>
+<div class="stat"><small>Orders</small><b id="orderCount">0</b><small>open orders</small></div>
+<div class="stat"><small>Records</small><b id="recCount">0</b><small>all time, this device</small></div>
+</div>
+
+<h2 style="margin-top:32px">Records</h2><div id="list"></div>
+
+<div class="card"><h3>🏷️ My price list</h3>
+<p><small>Add your goods once. Then just say “I sold five bags of rice” — Lingo multiplies quantity × your price automatically.</small></p>
+<div class="row"><input id="priceName" placeholder="Goods — e.g. bag of rice"><input id="priceUnit" placeholder="Unit — bag" style="max-width:130px"><input id="priceValue" type="number" placeholder="Price ₦" style="max-width:160px"></div>
+<div class="row"><button class="btn" id="addPrice">Add price</button><button class="ghost" id="seedPrice">Use example: bag of rice — ₦10,000</button></div><div id="priceList"></div></div>
+
+<div class="card"><h3>🔊 Readback voice</h3>
+<p><small id="ttsLabel">Readback voice for the selected language — choose male or female and pace below. Choices are saved per language.</small></p>
+<div class="row" role="radiogroup" aria-label="Readback voice gender">
+<label style="flex:1"><input type="radio" name="voiceGender" id="genderMale" value="male" style="width:auto"> 👨 <span id="genderMaleLabel">Male — Abeo</span></label>
+<label style="flex:1"><input type="radio" name="voiceGender" id="genderFemale" value="female" style="width:auto"> 👩 <span id="genderFemaleLabel">Female — Ezinne</span></label></div>
+<select id="voicePick" aria-label="Device voice"></select>
+<div class="row"><label>Pace <span id="rateValue">1.15×</span> <input id="rate" type="range" min="0.9" max="1.4" step="0.05" aria-label="Readback pace"></label><label>Pitch <input id="pitch" type="range" min="0.7" max="1.3" step="0.02"></label></div>
+<div class="row"><button class="ghost" id="voicePreview">▶ Preview voice</button></div>
+<h4 style="margin:18px 0 6px">🎤 My voice sample</h4>
+<p><small>Record yourself saying: <b>“Yes, I am listening.”</b> Lingo will play your real recorded voice as its greeting when it wakes. Honest limit: this is playback of your sample only — it cannot clone your voice or speak new words yet, so record details are still read by the selected language voice above. Your sample stays on this device (IndexedDB), never uploaded.</small></p>
+<label style="display:flex;gap:10px;align-items:flex-start;text-align:left"><input type="checkbox" id="sampleConsent" style="width:auto;margin-top:3px"><small>This is my own voice and I agree to store this sample only on this device. I can delete it anytime.</small></label>
+<div class="row"><button class="ghost" id="voiceSample">🎤 Record my voice sample</button><button class="ghost" id="samplePlay" disabled>▶ Play my sample</button><button class="ghost" id="sampleDelete" disabled>🗑 Delete sample</button></div>
+<audio id="sampleAudio" controls style="width:100%;margin-top:12px;display:none"></audio>
+<label style="display:flex;gap:10px;align-items:center;text-align:left;margin-top:12px"><input type="checkbox" id="useSample" checked style="width:auto;margin:0"><small>Play my voice when Lingo wakes (“Hey Lingo”)</small></label>
+<p><small id="sampleNote">No voice sample saved yet.</small></p></div>
+
+<div class="card"><h3>🇮🇳 Built with Sarvam AI</h3>
+<p><small><b>3 Sarvam products in this app:</b> 🎧 <b>Saaras</b> speech-to-text (saaras:v3) hears your sale · 🧠 <b>Sarvam-105B</b> understands it into product, quantity and amount · 🔊 <b>Bulbul</b> text-to-speech (bulbul:v3) reads the confirmation back.</small></p>
+<p><small><b>10 Indian languages:</b> हिन्दी Hindi · বাংলা Bengali · தமிழ் Tamil · తెలుగు Telugu · मराठी Marathi · ગુજરાતી Gujarati · ಕನ್ನಡ Kannada · മലയാളം Malayalam · ਪੰਜਾਬੀ Punjabi · ଓଡ଼ିଆ Odia — plus English (India), English (Nigeria), Spanish, French, Russian, Portuguese and Arabic. Pick your language above; listening, records and readback switch together.</small></p></div>
+
+<div class="card"><h3>⚙️ Sarvam API (optional)</h3>
+<p><small>Paste your Sarvam key to unlock Saaras speech-to-text, Bulbul readback and Sarvam-105B smart parsing. Stored only in this browser, sent only to api.sarvam.ai. Without a key, your browser's built-in voice and smart local parsing still work.</small></p>
+<input id="key" type="password" placeholder="Sarvam API key (optional)" autocomplete="off">
+<div class="row"><button class="ghost" id="pasteKey">📋 Paste from clipboard</button><button class="ghost" id="saveKey">Save key on this device</button><button class="ghost" id="clear">Clear all records</button></div>
+<p><small id="keyState"></small></p></div>
+<footer>Lingo · VoiceDesk AI · Built for the Sarvam Year-End Hackathon · Records stay on your device · v2026.12.25-09:05 WAT</footer>
+</div>
+
+<dialog id="invDlg"><div class="inv" id="invBody"></div>
+<div class="row" style="padding:0 28px 24px">
+<button class="btn" id="invShare">Share invoice</button>
+<button class="ghost" id="invPrint">Print / Save PDF</button>
+<button class="ghost" id="invClose">Close</button>
+</div></dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LANGS={
+'en-NG':{label:'English (Nigeria)',sarvam:'en-IN',bulbul:true,recorded:'Recorded',today:(n,t)=>`Today you made ${n} sale${n>1?'s':''} totalling ${t} naira.`,none:'No sales recorded today yet.'},
+'en-IN':{label:'English (India)',sarvam:'en-IN',bulbul:true,recorded:'Recorded',today:(n,t)=>`Today you made ${n} sale${n>1?'s':''} totalling ${t}.`,none:'No sales recorded today yet.'},
+'hi-IN':{label:'Hindi',sarvam:'hi-IN',bulbul:true,recorded:'दर्ज किया गया',today:(n,t)=>`आज आपकी ${n} बिक्री हुई, कुल ${t}।`,none:'आज अभी कोई बिक्री दर्ज नहीं है।'},
+'bn-IN':{label:'Bengali',sarvam:'bn-IN',bulbul:true,recorded:'রেকর্ড করা হয়েছে',today:(n,t)=>`আজ আপনি ${n}টি বিক্রি করেছেন, মোট ${t}।`,none:'আজ এখনো কোনো বিক্রি রেকর্ড হয়নি।'},
+'ta-IN':{label:'Tamil',sarvam:'ta-IN',bulbul:true,recorded:'பதிவு செய்யப்பட்டது',today:(n,t)=>`இன்று நீங்கள் ${n} விற்பனை செய்தீர்கள், மொத்தம் ${t}.`,none:'இன்று இன்னும் விற்பனை எதுவும் பதிவாகவில்லை.'},
+'te-IN':{label:'Telugu',sarvam:'te-IN',bulbul:true,recorded:'నమోదు చేయబడింది',today:(n,t)=>`ఈరోజు మీరు ${n} అమ్మకాలు చేశారు, మొత్తం ${t}.`,none:'ఈరోజు ఇంకా అమ్మకాలు నమోదు కాలేదు.'},
+'mr-IN':{label:'Marathi',sarvam:'mr-IN',bulbul:true,recorded:'नोंदवले',today:(n,t)=>`आज तुम्ही ${n} विक्री केल्या, एकूण ${t}.`,none:'आज अजून कोणतीही विक्री नोंदवलेली नाही.'},
+'gu-IN':{label:'Gujarati',sarvam:'gu-IN',bulbul:true,recorded:'નોંધાયું',today:(n,t)=>`આજે તમે ${n} વેચાણ કર્યા, કુલ ${t}.`,none:'આજે હજુ કોઈ વેચાણ નોંધાયું નથી.'},
+'kn-IN':{label:'Kannada',sarvam:'kn-IN',bulbul:true,recorded:'ದಾಖಲಾಗಿದೆ',today:(n,t)=>`ಇಂದು ನೀವು ${n} ಮಾರಾಟ ಮಾಡಿದ್ದೀರಿ, ಒಟ್ಟು ${t}.`,none:'ಇಂದು ಇನ್ನೂ ಯಾವುದೇ ಮಾರಾಟ ದಾಖಲಾಗಿಲ್ಲ.'},
+'ml-IN':{label:'Malayalam',sarvam:'ml-IN',bulbul:true,recorded:'രേഖപ്പെടുത്തി',today:(n,t)=>`ഇന്ന് നിങ്ങൾ ${n} വിൽപ്പന നടത്തി, ആകെ ${t}.`,none:'ഇന്ന് ഇതുവരെ വിൽപ്പനയൊന്നും രേഖപ്പെടുത്തിയിട്ടില്ല.'},
+'pa-IN':{label:'Punjabi',sarvam:'pa-IN',bulbul:true,recorded:'ਦਰਜ ਕੀਤਾ ਗਿਆ',today:(n,t)=>`ਅੱਜ ਤੁਸੀਂ ${n} ਵਿਕਰੀ ਕੀਤੀ, ਕੁੱਲ ${t}.`,none:'ਅੱਜ ਅਜੇ ਕੋਈ ਵਿਕਰੀ ਦਰਜ ਨਹੀਂ ਹੋਈ।'},
+'or-IN':{label:'Odia',sarvam:'od-IN',bulbul:true,recorded:'ରେକର୍ଡ ହେଲା',today:(n,t)=>`ଆଜି ଆପଣ ${n}ଟି ବିକ୍ରି କଲେ, ମୋଟ ${t}।`,none:'ଆଜି ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ବିକ୍ରି ରେକର୍ଡ ହୋଇନାହିଁ।'},
+'es-ES':{label:'Spanish',sarvam:null,bulbul:false,recorded:'Registrado',today:(n,t)=>`Hoy hiciste ${n} venta${n>1?'s':''} por un total de ${t}.`,none:'Aún no hay ventas registradas hoy.'},
+'fr-FR':{label:'French',sarvam:null,bulbul:false,recorded:'Enregistré',today:(n,t)=>`Aujourd’hui, vous avez fait ${n} vente${n>1?'s':''} pour un total de ${t}.`,none:'Aucune vente enregistrée aujourd’hui.'},
+'ru-RU':{label:'Russian',sarvam:null,bulbul:false,recorded:'Записано',today:(n,t)=>`Сегодня у вас ${n} продаж на сумму ${t}.`,none:'Сегодня продаж пока нет.'},
+'pt-PT':{label:'Portuguese',sarvam:null,bulbul:false,recorded:'Registado',today:(n,t)=>`Hoje fez ${n} venda${n>1?'s':''}, num total de ${t}.`,none:'Ainda não há vendas registadas hoje.'},
+'ar-SA':{label:'Arabic',sarvam:null,bulbul:false,recorded:'تم التسجيل',today:(n,t)=>`اليوم حققت ${n} مبيعات بمبلغ إجمالي ${t}.`,none:'لا توجد مبيعات مسجلة اليوم بعد.'}};
+let currentLanguage=localStorage.getItem('vd_language');
+if(!LANGS[currentLanguage])currentLanguage='en-NG';
+const langCfg=()=>LANGS[currentLanguage];
+/* Male/female neural readback voice for every site language. */
+const VOICES={
+'en-NG':{male:{id:'en-NG-AbeoNeural',name:'Abeo'},female:{id:'en-NG-EzinneNeural',name:'Ezinne'},preview:'Confirmed: five bags of rice for fifty thousand naira.'},
+'en-IN':{male:{id:'en-IN-PrabhatNeural',name:'Prabhat'},female:{id:'en-IN-NeerjaNeural',name:'Neerja'},preview:'Confirmed: five bags of rice for fifty thousand rupees.'},
+'hi-IN':{male:{id:'hi-IN-MadhurNeural',name:'Madhur'},female:{id:'hi-IN-SwaraNeural',name:'Swara'},preview:'पुष्टि हुई: पाँच बोरी चावल, पचास हज़ार रुपये।'},
+'bn-IN':{male:{id:'bn-IN-BashkarNeural',name:'Bashkar'},female:{id:'bn-IN-TanishaaNeural',name:'Tanishaa'},preview:'নিশ্চিত: পাঁচ বস্তা চাল, পঞ্চাশ হাজার টাকা।'},
+'ta-IN':{male:{id:'ta-IN-ValluvarNeural',name:'Valluvar'},female:{id:'ta-IN-PallaviNeural',name:'Pallavi'},preview:'உறுதி: ஐந்து மூட்டை அரிசி, ஐம்பதாயிரம் ரூபாய்.'},
+'te-IN':{male:{id:'te-IN-MohanNeural',name:'Mohan'},female:{id:'te-IN-ShrutiNeural',name:'Shruti'},preview:'నిర్ధారణ: ఐదు బస్తాల బియ్యం, యాభై వేల రూపాయలు.'},
+'mr-IN':{male:{id:'mr-IN-ManoharNeural',name:'Manohar'},female:{id:'mr-IN-AarohiNeural',name:'Aarohi'},preview:'निश्चित: पाच पोती तांदूळ, पन्नास हजार रुपये.'},
+'gu-IN':{male:{id:'gu-IN-NiranjanNeural',name:'Niranjan'},female:{id:'gu-IN-DhwaniNeural',name:'Dhwani'},preview:'ખાતરી: પાંચ બોરી ચોખા, પચાસ હજાર રૂપિયા.'},
+'kn-IN':{male:{id:'kn-IN-GaganNeural',name:'Gagan'},female:{id:'kn-IN-SapnaNeural',name:'Sapna'},preview:'ಖಚಿತ: ಐದು ಚೀಲ ಅಕ್ಕಿ, ಐವತ್ತು ಸಾವಿರ ರೂಪಾಯಿ.'},
+'ml-IN':{male:{id:'ml-IN-MidhunNeural',name:'Midhun'},female:{id:'ml-IN-SobhanaNeural',name:'Sobhana'},preview:'സ്ഥിരീകരിച്ചു: അഞ്ച് ചാക്ക് അരി, അമ്പതിനായിരം രൂപ.'},
+'pa-IN':{male:{id:'pa-IN-OjasNeural',name:'Ojas'},female:{id:'pa-IN-VaaniNeural',name:'Vaani'},preview:'ਪੱਕਾ: ਪੰਜ ਬੋਰੀਆਂ ਚਾਵਲ, ਪੰਜਾਹ ਹਜ਼ਾਰ ਰੁਪਏ।'},
+'or-IN':{male:{id:'or-IN-SukantaNeural',name:'Sukanta'},female:{id:'or-IN-SubhasiniNeural',name:'Subhasini'},preview:'ନିଶ୍ଚିତ: ପାଞ୍ଚ ବସ୍ତା ଚାଉଳ, ପଚାଶ ହଜାର ଟଙ୍କା।'},
+'es-ES':{male:{id:'es-ES-AlvaroNeural',name:'Álvaro'},female:{id:'es-ES-ElviraNeural',name:'Elvira'},preview:'Confirmado: cinco sacos de arroz por cincuenta mil.'},
+'fr-FR':{male:{id:'fr-FR-HenriNeural',name:'Henri'},female:{id:'fr-FR-DeniseNeural',name:'Denise'},preview:'Confirmé : cinq sacs de riz pour cinquante mille.'},
+'ru-RU':{male:{id:'ru-RU-DmitryNeural',name:'Dmitry'},female:{id:'ru-RU-SvetlanaNeural',name:'Svetlana'},preview:'Подтверждено: пять мешков риса за пятьдесят тысяч.'},
+'pt-PT':{male:{id:'pt-PT-DuarteNeural',name:'Duarte'},female:{id:'pt-PT-RaquelNeural',name:'Raquel'},preview:'Confirmado: cinco sacos de arroz por cinquenta mil.'},
+'ar-SA':{male:{id:'ar-SA-HamedNeural',name:'Hamed'},female:{id:'ar-SA-ZariyahNeural',name:'Zariyah'},preview:'تم التأكيد: خمسة أكياس أرز بخمسين ألفًا.'}};
+const voiceCfg=()=>VOICES[currentLanguage]||VOICES['en-NG'];
+const wordCount=t=>(String(t||'').trim().match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu)||[]).length;
+/* PARSE-LOGIC-START */
+const words={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+const NUMWORD='(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)';
+const UNIT='(?:bags?|cartons?|pieces?|packs?|bottles?|crates?|kg|kilos?|litres?|units?|dozen|cups?|plates?|wraps?|sachets?|tins?|cans?|boxes|bundles?|baskets?|buckets?|pairs?|sets?|rolls?|yards?|metres?|loaves|items?)';
+function spokenNumber(phrase){
+ const toks=String(phrase||'').toLowerCase().replace(/-/g,' ').split(/\s+/).filter(x=>x&&x!=='and');
+ if(!toks.length)return null;
+ let total=0,current=0,seen=false,decimal=null;
+ for(const tok of toks){
+  if(tok==='point'){decimal=0;continue}
+  if(decimal!==null){
+   if(!(tok in words)||words[tok]>9)return null;
+   decimal=decimal*10+words[tok];seen=true;continue}
+  if(tok in words){current+=words[tok];seen=true}
+  else if(tok==='hundred'){current=(current||1)*100;seen=true}
+  else if(tok==='thousand'||tok==='million'){
+   const scale=tok==='thousand'?1000:1000000;
+   total+=(current||1)*scale;current=0;seen=true}
+  else return null}
+ if(!seen)return null;
+ let value=total+current;
+ if(decimal!==null)value+=decimal/Math.pow(10,String(decimal).length);
+ return value}
+/* Money needs an explicit marker: naira/₦/NGN, k, thousand or million.
+   A bare quantity such as "10 bags" is never an amount. Without a spoken
+   amount, applyPrice() may still fill it from the owner's price list. */
+function parseAmount(t){
+ const s=String(t||'').toLowerCase().replace(/(\d),(?=\d)/g,'$1');
+ let best=0;
+ const digitRe=/(₦|ngn|naira)?\s*(\d+(?:\.\d+)?)\s*(k|thousand|million|m)?\s*(naira|ngn)?\b/g;
+ let m;
+ while((m=digitRe.exec(s))){
+  const [,prefix,num,scale,suffix]=m;
+  if(!prefix&&!scale&&!suffix)continue;
+  const after=s.slice(digitRe.lastIndex).trimStart();
+  /* "10 thousand bags" is a quantity, not ₦10,000, unless naira is said. */
+  if(scale&&scale!=='k'&&!prefix&&!suffix&&new RegExp('^'+UNIT+'\\b').test(after))continue;
+  let value=parseFloat(num);
+  if(scale==='k'||scale==='thousand')value*=1000;
+  else if(scale==='million'||scale==='m')value*=1000000;
+  if(value>best)best=value}
+ const toks=s.replace(/[^a-z\s-]/g,' ').split(/\s+/).filter(Boolean);
+ for(let i=0;i<toks.length;i++){
+  if(!['thousand','million','naira'].includes(toks[i]))continue;
+  let j=i-1;const phrase=[];
+  while(j>=0&&(toks[j] in words||['hundred','and','point'].includes(toks[j]))){
+   phrase.unshift(toks[j]);j--}
+  if(!phrase.length)continue;
+  const after=toks.slice(i+1).join(' ');
+  if(toks[i]!=='naira'&&toks[i+1]!=='naira'&&new RegExp('^'+UNIT+'\\b').test(after))continue;
+  let value=spokenNumber(phrase.join(' '));
+  if(value===null)continue;
+  if(toks[i]==='thousand')value*=1000;
+  else if(toks[i]==='million')value*=1000000;
+  if(value>best)best=value}
+ return Math.round(best)}
+const corrections={cartoons:'cartons',cartoon:'carton',nairaa:'naira',nairas:'naira',nara:'naira',nera:'naira',nyra:'naira',niara:'naira',ricee:'rice',bagses:'bags',mamma:'mama',ngozi:'Ngozi',ngozy:'Ngozi',ngosi:'Ngozi',chidii:'Chidi',chidy:'Chidi',aishaa:'Aisha',emekaa:'Emeka',fatimaa:'Fatima',musaa:'Musa',ibrahimm:'Ibrahim',blessin:'Blessing',tunday:'Tunde',funkeh:'Funke',adaeze:'Adaeze',chiamaka:'Chiamaka',okafor:'Okafor',adeyemi:'Adeyemi',balogun:'Balogun',suppler:'supplier',supplierss:'supplier',invoise:'invoice',ordar:'order',suger:'sugar',sooger:'sugar',milkk:'milk',garry:'garri',beanss:'beans',beenz:'beans',yamm:'yam',tomatos:'tomatoes',pepperr:'pepper',cratees:'crates',bottels:'bottles',liters:'litres',dozens:'dozen',thousend:'thousand',tousand:'thousand',thausand:'thousand',thousands:'thousand',milion:'million',millions:'million',hundread:'hundred',reminda:'remind',custmer:'customer',payement:'payment',transfar:'transfer',shawama:'shawarma',chiken:'chicken',eggz:'eggs',cementt:'cement',chargar:'charger',fone:'phone'};
+function correctTranscript(t){
+ if(!currentLanguage.startsWith('en'))return t;
+ let s=String(t||'').replace(/\s+/g,' ').trim();
+ const qtyStart='(?=(?:\\d+|'+NUMWORD+')(?:[\\s-]+(?:'+NUMWORD+'|hundred|and))*\\s+'+UNIT+'\\b)';
+ const phraseFixes=[
+  /* Nigerian English STT commonly hears "sold" as sought/sort/sowed.
+     Only correct it where a sale quantity/product follows, so genuine
+     "sort the rice" or "sought a supplier" is left alone. */
+  [new RegExp('\\b(i|we|he|she|they)\\s+(?:sought|sort|sowed|soled|selled|solded|sale)\\s+'+qtyStart,'gi'),'$1 sold '],
+  [new RegExp('^(?:sought|sort|sowed|soled|selled|solded)\\s+'+qtyStart,'i'),'sold '],
+  [new RegExp('\\b(?:sought|sort|sowed|soled|selled|solded)\\s+'+qtyStart,'gi'),'sold '],
+  [/\b(bags?|cartons?|packs?|crates?|sacks?)\s+of\s+price\b/gi,'$1 of rice'],
+  [/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty)\s+(?:backs|bugs|barks)\s+of\s+(rice|beans|garri|sugar|cement|sand)\b/gi,'$1 bags of $2'],
+  [/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty)\s+cottons\s+of\s+(milk|juice|water|drinks?)\b/gi,'$1 cartons of $2'],
+  [/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|forty|fifty)\s+creates\s+of\s+(eggs|drinks?|bottles?|tomatoes|pepper)\b/gi,'$1 crates of $2'],
+  [/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|forty|fifty)\s+parks\s+of\s+(sugar|sooger|suger|rice|beans|garri|detergent|soap)\b/gi,'$1 packs of $2'],
+  [/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|forty|fifty)\s+leaders\s+of\s+(oil|milk|water|fuel|diesel|petrol)\b/gi,'$1 litres of $2'],
+  [/\bkg\s+of\s+meet\b/gi,'kg of meat'],
+  [/\bbags?\s+of\s+(?:gary|garry)\b/gi,'bags of garri'],
+  [/\bmama\s+(?:in\s+gozi|ngozi|ngozy|ngosi)\b/gi,'Mama Ngozi'],
+  [/\b(?:cheedy|chee\s+dee)\b/gi,'Chidi'],
+  [/\beye\s+sha\b/gi,'Aisha'],
+  [/\beh\s+maker\b/gi,'Emeka'],
+  [/\bfat\s+eema\b/gi,'Fatima'],
+  [/\bmoo\s+sah\b/gi,'Musa'],
+  [/\btoonday\b/gi,'Tunde'],
+  [/\bfoonkeh\b/gi,'Funke'],
+  [/\bada\s+eze\b/gi,'Adaeze'],
+  [/\bchia\s+maka\b/gi,'Chiamaka'],
+  [/\boka\s+for\b/gi,'Okafor'],
+  [/\bade\s+yemi\b/gi,'Adeyemi'],
+  [/\bballo\s+gun\b/gi,'Balogun'],
+  [/\bsha\s+wama\b/gi,'shawarma'],
+  [/\bin\s+voice\s+(?=[A-Z]|\d|one|two|three|four|five)\b/gi,'invoice '],
+  [/\bnew\s+(?:odor|other)\s*:/gi,'new order:']
+ ];
+ for(const [re,repl] of phraseFixes)s=s.replace(re,repl);
+ return s.replace(/[A-Za-z]+/g,w=>{
+  const c=corrections[w.toLowerCase()];
+  return c?(w[0]===w[0].toUpperCase()?c[0].toUpperCase()+c.slice(1):c):w})}
+function parseQuantity(l){
+ const re=new RegExp('\\b(\\d+(?:\\.\\d+)?|'+NUMWORD+'(?:[\\s-]+(?:'+NUMWORD+'|hundred|and))*)\\s+('+UNIT+')\\b','i');
+ const m=l.match(re);if(!m)return null;
+ const value=/^\d/.test(m[1])?parseFloat(m[1]):spokenNumber(m[1]);
+ if(value===null||!value)return null;
+ return{value,unit:m[2].toLowerCase(),text:value+' '+m[2].toLowerCase(),raw:m[0],index:m.index}}
+const KNOWN_CUSTOMERS=['Mama Ngozi','Mama Ada','Chidi','Aisha','Emeka','Fatima','Musa','Ibrahim','Blessing','Tunde','Funke','Adaeze','Chiamaka','Okafor','Adeyemi','Balogun','Ngozi','Ada','Bola','Segun','Yusuf','Hauwa','Kemi','Lanre','Nkiru','Obinna','Yetunde'];
+function findCustomer(s){
+ const known=s.match(new RegExp('\\b(?:for|to|invoice)\\s+('+KNOWN_CUSTOMERS.join('|')+')\\b','i'));
+ if(known)return KNOWN_CUSTOMERS.find(n=>n.toLowerCase()===known[1].toLowerCase())||known[1];
+ const cap=s.match(/\b(?:for|to|invoice)\s+([A-Z][a-z]{2,}(?:\s+[A-Z][a-z]{2,})?)\b/);
+ if(cap&&!/^(Today|Tomorrow|Rice|Milk|Sugar|Beans|Garri|Sale|Order|Invoice)$/.test(cap[1]))return cap[1];
+ return null}
+/* Strip command filler so the product is the goods only, never
+   "I just sold rice". Handles just/I sold/record a sale of variants
+   from both local parsing and Sarvam-105B product output. */
+function cleanSpokenProduct(x){
+ let product=String(x||'').replace(/\s+/g,' ').trim();
+ const qtyPrefix=new RegExp('^(?:\\d+(?:\\.\\d+)?|'+NUMWORD+'(?:[\\s-]+(?:'+NUMWORD+'|hundred|and))*)\\s+'+UNIT+'\\s+(?:of\\s+)?','i');
+ for(let i=0;i<6;i++){
+  const before=product;
+  product=product
+   .replace(/^(?:hey|hi)\s+(?:lingo|sarvam)[,:\s]+/i,'')
+   .replace(/^please\s+/i,'')
+   .replace(/^record\s+(?:that\s+)?/i,'')
+   .replace(/^(?:a\s+)?(?:sale|order|invoice)\s+of\s+/i,'')
+   .replace(/^(?:i|we)\s+(?:just\s+|have\s+just\s+|has\s+just\s+)?(?:sold|sell|selling)\s+/i,'')
+   .replace(/^just\s+(?:sold|sell|selling)\s+/i,'')
+   .replace(/^(?:sold|sell|sale)\s+/i,'')
+   .replace(/^(?:new\s+order|order|invoice|message)\s*:?\s*/i,'')
+   .replace(/^send\s+(?:a\s+)?message\s+to\s+[^:]+:\s*/i,'')
+   .replace(/^remind me to\s+/i,'')
+   .replace(qtyPrefix,'')
+   .replace(/^of\s+/i,'')
+   .trim();
+  if(product===before)break}
+ return product.replace(/\b(?:naira|ngn|rupees?)\b\s*$/i,'').replace(/\s+/g,' ').trim()}
+const NUMBER_WORDS=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+function spokenQty(qty){
+ const m=String(qty||'').match(/^([\d.]+)\s+(.+)$/);
+ if(!m)return String(qty||'');
+ const n=Number(m[1]);
+ const word=Number.isInteger(n)&&NUMBER_WORDS[n]?NUMBER_WORDS[n]:m[1];
+ return word+' '+m[2]}
+/* Exact confirmation wording, e.g.
+   "Recorded, five bags of rice, 50,000 naira." */
+function confirmationMessage(r,language='en-NG',recorded='Recorded'){
+ const product=cleanSpokenProduct(r.product);
+ const spokenProduct=product?product[0].toLowerCase()+product.slice(1):product;
+ const item=r.qty?spokenQty(r.qty)+' of '+spokenProduct:spokenProduct;
+ if(language.startsWith('en')){
+  const amount=r.amount?Number(r.amount).toLocaleString('en-NG')+(language==='en-NG'?' naira':''):'';
+  if(!amount&&r.priceMissing)return 'Recorded, '+item+', no amount yet. Add the price for '+spokenProduct+' in My price list below, then say it again.';
+  return 'Recorded, '+item+(amount?', '+amount:'')+'.'}
+ const amount=r.amount?Number(r.amount).toLocaleString(language):'';
+ return recorded+': '+item+(amount?' — '+amount:'')+'.'}
+function parseLocal(t){t=correctTranscript(t);const s=t.trim(),l=s.toLowerCase();
+ let type='note';
+ /* Explicit command first: a message saying "your order is ready"
+    is a message, not an order. */
+ if(/^(?:send\s+(?:a\s+)?message|message)\b/.test(l))type='message';
+ else if(/^remind\b/.test(l))type='reminder';
+ else if(/^invoice\b/.test(l))type='invoice';
+ else if(/^(?:new\s+order|order)\b/.test(l))type='order';
+ else if(/\b(sold|sale|sell)\b/.test(l))type='sale';
+ else if(/\border\b/.test(l))type='order';
+ else if(/\binvoice\b/.test(l))type='invoice';
+ else if(/\bremind/.test(l))type='reminder';
+ else if(/\b(message|tell|send)\b/.test(l))type='message';
+ const q=parseQuantity(l);
+ const customer=findCustomer(s);
+ let product=cleanSpokenProduct(s);
+ if(q)product=product.replace(new RegExp('\\b'+q.raw.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*(?:of\\s+)?','i'),' ');
+ product=product
+  .replace(/\b(?:for|at)\s+(?:₦|ngn|naira)?\s*\d[\d,]*(?:\.\d+)?\s*(?:k|thousand|million|m)?\s*(?:naira|ngn)?\b/gi,' ')
+  .replace(new RegExp('\\b(?:for|at)\\s+(?:'+NUMWORD+'|hundred|and|point|\\s|-)+\\s+(?:thousand|million|naira)\\b','gi'),' ')
+  .replace(new RegExp('(?:^|[,;]\\s*)(?:'+NUMWORD+'|hundred|and|point|\\s|-)+\\s+(?:thousand|million)(?:\\s+naira)?\\b','gi'),' ')
+  .replace(new RegExp('(?:^|[,;]\\s*)(?:'+NUMWORD+'|hundred|and|\\s|-)+\\s+naira\\b','gi'),' ')
+  .replace(/\b(?:₦|ngn)\s*\d[\d,]*(?:\.\d+)?\b/gi,' ')
+  .replace(/\b\d[\d,]*(?:\.\d+)?\s*(?:k|thousand|million)(?:\s+(?:naira|ngn))?\b|\b\d[\d,]*(?:\.\d+)?\s+(?:naira|ngn)\b/gi,' ');
+ if(customer)product=product
+  .replace(new RegExp('\\b(?:for|to)\\s+'+customer.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i'),' ')
+  .replace(new RegExp('^'+customer.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s+(?:for\\s+)?','i'),' ');
+ product=product.replace(/\b(?:naira|ngn|rupees?)\b\s*$/i,' ')
+  .replace(/\b(?:today|tomorrow morning|tomorrow|this morning|this afternoon|this evening)\b/gi,' ')
+  .replace(/\s+/g,' ').replace(/^of\s+/i,'').replace(/^[\s,.:;-]+/,'').replace(/[\s,.:;-]+$/,'').trim();
+ product=cleanSpokenProduct(product);
+ if(!product)product=cleanSpokenProduct(s)||s;
+ return{type,product:product[0].toUpperCase()+product.slice(1),qty:q?q.text:null,customer,
+  amount:parseAmount(l),raw:s,at:new Date().toISOString(),id:Date.now().toString(36)+Math.random().toString(36).slice(2,6)}}
+/* Duplicate-fragment guard: continuous recognition can emit the tail of a
+   command again after the full command saved ("bags of rice" after
+   "I sold 10 bags of rice"). Suppress any voice fragment that is a
+   contiguous substring of a record saved in the last 15 seconds. */
+function normalizeCommand(t){
+ return String(t||'').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ')
+  .replace(/\s+/g,' ').trim()}
+function isCommandFragment(fragment,full){
+ const f=normalizeCommand(fragment).split(' ').filter(Boolean);
+ const whole=normalizeCommand(full).split(' ').filter(Boolean);
+ if(f.length<2||f.length>whole.length)return false;
+ for(let i=0;i<=whole.length-f.length;i++)
+  if(f.every((w,j)=>whole[i+j]===w))return true;
+ return false}
+function recentFragmentMatch(t,recentRecords,now=Date.now()){
+ for(let i=(recentRecords||[]).length-1;i>=0;i--){
+  const r=recentRecords[i],age=now-new Date(r.at).getTime();
+  if(age<0||age>15000)continue;
+  if(isCommandFragment(t,r.raw))return r}
+ return null}
+/* A voice NOTE needs an action verb or an amount. Bare product fragments
+   ("bags of rice") are recognition leftovers, not records. */
+const RECORD_VERB_RE=/\b(sold|sell|sells|sale|bought|buy|buys|order|ordered|invoice|invoiced|remind|reminder|message|tell|send|sent|call|called|pay|paid|payment|receive|received|deliver|delivered|delivery|collect|collected|return|returned|refund|refunded|stock|count|check|write|note|remember|add|record|give|gave|take|took|bring|brought|keep|kept|need|needs|want|wants|finish|finished|start|started|meet|meeting|visit|go|going|come|coming)\b/i;
+function hasVerbOrAmount(t){
+ return parseAmount(t)>0||RECORD_VERB_RE.test(String(t||''))}
+/* PARSE-LOGIC-END */
+/* Sarvam-105B smart parsing when a key is present. Errors are surfaced
+   on the record (aiError) instead of silently falling back. */
+/* KEY-LOGIC-START */
+function sanitizeKey(raw){
+ /* Preserve the key EXACTLY (punctuation included): stripping characters
+    corrupts it and Sarvam returns 403 invalid_api_key_error. Only remove
+    paste artefacts: zero-width chars, surrounding quotes/backticks, a
+    leading "Bearer" or "api-subscription-key:" label, and whitespace. */
+ let k=String(raw||'').replace(/[\u200B-\u200D\uFEFF]/g,'').trim();
+ k=k.replace(/^(?:api-subscription-key\s*:\s*|bearer\s+)/i,'');
+ k=k.replace(/^[\s"'`\u201C\u201D\u2018\u2019]+/,'').replace(/[\s"'`\u201C\u201D\u2018\u2019]+$/,'');
+ return k.replace(/\s+/g,'')}
+function validKey(k){
+ /* Header-safe printable ASCII, no spaces, not a masked key. */
+ return /^[!-~]{10,}$/.test(k||'')&&!/[\u2022*]/.test(k)}
+function getKey(){
+ const raw=localStorage.getItem('vd_key');if(!raw)return '';
+ const clean=sanitizeKey(raw);
+ if(!validKey(clean)){localStorage.removeItem('vd_key');return ''}
+ if(clean!==raw)localStorage.setItem('vd_key',clean);
+ return clean}
+/* KEY-LOGIC-END */
+let lastSarvamError='';
+function cleanProduct(x){const p=cleanSpokenProduct(x);return p?p[0].toUpperCase()+p.slice(1):p}
+async function parseSmart(t){t=correctTranscript(t);
+ const key=getKey();if(!key)return null;
+ lastSarvamError='';
+ const body={model:'sarvam-105b',temperature:0,max_tokens:800,reasoning_effort:null,messages:[
+    {role:'system',content:`You parse spoken small-business records in ${langCfg().label} into JSON only, no markdown. Preserve product and customer names in the spoken language. Product must be item only, never include currency words like naira. Nigerian English: "sought/sort" before a quantity means sold; "bags of price" means bags of rice; "cartoons" means cartons. Quantity is never money: "10 bags" has amount 0 unless naira, k, thousand or million is spoken. Schema: {"type":"sale|order|invoice|reminder|message|note","product":"short item or task","qty":"e.g. 5 bags or null","customer":"name or null","amount":number, 0 if none}. "120k"=120000, "45 thousand naira"=45000.`},
+    {role:'user',content:t}]};
+ for(const url of ['https://api.sarvam.ai/v2/chat/completions','https://api.sarvam.ai/v1/chat/completions']){
+  const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),20000);
+  try{
+   const r=await fetch(url,{method:'POST',signal:ctrl.signal,
+    /* Official auth: api-subscription-key header (preferred). Bearer is only
+       an alternative for OpenAI tooling; sending both can be rejected. */
+    headers:{'Content-Type':'application/json','api-subscription-key':key},
+    body:JSON.stringify(body)});
+   const j=await r.json().catch(()=>({}));
+   if(!r.ok){const code=j.error?.code||'';
+    lastSarvamError='Sarvam '+r.status+(code?' '+code:'')+': '+(j.error?.message||j.message||'request failed');
+    /* 403 invalid_api_key_error = key missing/malformed/unknown (docs):
+       the legacy endpoint will reject the same key, so stop and tell the
+       user to re-copy/create a fresh full key. Other 403s may be
+       resource access, so still try V1. */
+    if(r.status===403&&code==='invalid_api_key_error'){
+     lastSarvamError+=' — key rejected: create a new key in Indus and paste the full value again.';break}
+    continue}
+   const txt=j.choices?.[0]?.message?.content||'';
+   const m=txt.match(/\{[\s\S]*\}/);
+   if(!m){lastSarvamError='Sarvam replied without JSON (finish: '+(j.choices?.[0]?.finish_reason||'unknown')+')';continue}
+   const parsed=JSON.parse(m[0]);
+   if(!parsed.product){lastSarvamError='Sarvam reply missing product';continue}
+   const local=parseLocal(t);
+   const english=currentLanguage.startsWith('en');
+   const amount=english?parseAmount(t):(Number(parsed.amount)||0);
+   let product=cleanProduct(parsed.product);
+   if(english&&/\b(sought|sort|price|cartoons|sold|just)\b/i.test(product))product=local.product;
+   return{type:['sale','order','invoice','reminder','message','note'].includes(parsed.type)&&parsed.type!=='note'?parsed.type:local.type,
+    product:product||local.product,
+    qty:local.qty||(parsed.qty?String(parsed.qty):null),
+    customer:local.customer||(parsed.customer?String(parsed.customer):null),
+    amount,raw:t.trim(),at:new Date().toISOString(),ai:true,
+    id:Date.now().toString(36)+Math.random().toString(36).slice(2,6)};
+  }catch(e){lastSarvamError=e.name==='AbortError'?'Sarvam timed out':'Sarvam network/CORS error: '+e.message}
+  finally{clearTimeout(timer)}}
+ return null}
+let records=JSON.parse(localStorage.getItem('vd_records')||'[]');
+records.forEach((r,i)=>{if(!r.id)r.id='legacy'+i});
+const fmt=n=>'₦'+Number(n||0).toLocaleString('en-NG');
+const save=()=>localStorage.setItem('vd_records',JSON.stringify(records));
+/* PRICE-LOGIC-START */
+const PRICE_UNITS=['bag','carton','pack','crate','sack','bottle','litre','liter','dozen','piece','plate','cup','kg','gram','box','tin','can','loaf','wrap','bundle','unit','each','item'];
+function priceTokens(x){return String(x||'').toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}\s-]/gu,' ').split(/[\s-]+/).filter(Boolean).map(w=>w.length>3&&w.endsWith('s')&&!w.endsWith('ss')?w.slice(0,-1):w)}
+function priceCoreTokens(x){return priceTokens(x).filter(w=>!PRICE_UNITS.includes(w)&&!['of','per','for','the','a','an'].includes(w))}
+function priceUnitOf(x){const t=priceTokens(x);const u=t.find(w=>PRICE_UNITS.includes(w));return u==='liter'?'litre':(u||'')}
+function normalizePriceUnit(unit,name){
+ const raw=String(unit||'').trim().toLowerCase().replace(/\s+/g,' ');
+ /* Tobex screenshot 24 Dec 23:58: stored unit was "1" ("Bag of rice per 1 ₦1,000").
+    "per 1" means price for ONE of the named thing, so infer the real unit
+    from the goods name (bag of rice -> per bag) instead of showing/matching "1". */
+ if(!raw||/^(?:per\s*)?(?:1|one)(?:\s*(?:unit|item|each))?$/.test(raw)||/^(?:per\s*)?(?:unit|units|each|item|items|single)$/.test(raw)||raw==='/1')
+  return priceUnitOf(name)||'unit';
+ return priceUnitOf(raw)||raw.replace(/^per\s+/,'')}
+function normalizePriceEntry(x){
+ const price=Number(String(x?.price??'').replace(/[₦,\s]/g,''));
+ const name=String(x?.name||'').trim();
+ if(!name||!Number.isFinite(price)||price<=0)return null;
+ return{name,unit:normalizePriceUnit(x?.unit,name),price}}
+function loadPrices(){try{const raw=JSON.parse(localStorage.getItem('vd_prices')||'[]');
+ return Array.isArray(raw)?raw.map(normalizePriceEntry).filter(Boolean):[]}catch(e){return[]}}
+let prices=loadPrices();
+const savePrices=()=>localStorage.setItem('vd_prices',JSON.stringify(prices));
+function renderPrices(){$('priceList').innerHTML=prices.length?prices.map((x,i)=>`<div class="priceRow"><span><b>${esc(x.name)}</b> <small>per ${esc(normalizePriceUnit(x.unit,x.name))}</small></span><span class="amt">${fmt(x.price)} <button class="ghost" data-price-del="${i}" style="padding:4px 10px">✕</button></span></div>`).join(''):'<p><small><b>No price saved yet.</b> Add “bag of rice”, unit “bag”, price 10000 — or tap the example button above. Without a saved price, a sale records ₦0.</small></p>'}
+function applyPrice(r){if(!['sale','order','invoice'].includes(r.type))return r;
+ if(r.amount){r.priceMissing=false;return r}
+ const hayTokens=new Set(priceTokens((r.product||'')+' '+(r.raw||'')));
+ const qtyUnit=priceUnitOf(r.qty||'');
+ const scored=prices.map(x=>{
+  const core=priceCoreTokens(x.name);
+  if(!core.length||!core.every(w=>hayTokens.has(w)))return null;
+  const pUnit=priceUnitOf(normalizePriceUnit(x.unit,x.name))||priceUnitOf(x.name);
+  let score=core.length*10;
+  if(qtyUnit&&pUnit===qtyUnit)score+=5;
+  else if(!pUnit||['unit','each','item'].includes(pUnit))score+=2;
+  else if(qtyUnit&&priceTokens(x.name).includes(qtyUnit))score+=4;
+  else if(qtyUnit)score-=3; /* name still matches: rice/bag-of-rice variants must not fail on unit wording */
+  return{x,score}}).filter(Boolean).sort((a,b)=>b.score-a.score);
+ const hit=scored[0]?.x;
+ if(!hit){r.amount=0;r.priceMissing=true;r.priceNote='No price saved for '+(r.product||'this item')+' yet — add it in My price list';return r}
+ const q=parseFloat(String(r.qty||'').match(/[\d.]+/)?.[0]||'1')||1;
+ r.amount=q*Number(hit.price);r.priceMissing=false;
+ r.priceNote=`${q} × ${fmt(hit.price)} (${hit.name})`;return r}
+/* PRICE-LOGIC-END */
+let editingId=null;
+function render(){const today=new Date().toDateString();
+ const sales=records.filter(r=>r.type==='sale'&&new Date(r.at).toDateString()===today);
+ $('salesTotal').textContent=fmt(sales.reduce((a,r)=>a+Number(r.amount||0),0));
+ $('salesCount').textContent=sales.length+' sales today · accumulated total above';
+ $('orderCount').textContent=records.filter(r=>r.type==='order').length;
+ $('recCount').textContent=records.length;
+ $('keyState').textContent=getKey()?'🔑 Sarvam key active — Saaras + Bulbul + 105B parsing on.':'No key — browser voice + local parsing.';
+ $('list').innerHTML=records.length?records.slice().reverse().map(r=>`
+  <div class="rec"><div style="flex:1"><span class="tag">${esc(r.type)}</span> <b>${esc(r.product)}</b>${r.qty?` <small>· ${esc(r.qty)}</small>`:''}${r.customer?` <small>· for ${esc(r.customer)}</small>`:''}${r.ai?' <span class="ai">✦ AI parsed</span>':''}${r.aiError?` <span class="ai">⚠️ ${esc(r.aiError)}</span>`:''}${r.priceNote?` <span class="ai">🏷️ ${esc(r.priceNote)}</span>`:''}
+  <br><small>${new Date(r.at).toLocaleString()} · “${esc(r.raw)}”</small>
+  ${editingId===r.id?`<div class="editbox">
+    <input id="e-product" value="${esc(r.product)}" aria-label="Product">
+    <div class="row" style="margin-top:0"><input id="e-qty" value="${esc(r.qty||'')}" placeholder="Quantity" aria-label="Quantity">
+    <input id="e-amount" type="number" value="${Number(r.amount||0)}" aria-label="Amount"></div>
+    <div class="row" style="margin-top:0"><input id="e-customer" value="${esc(r.customer||'')}" placeholder="Customer" aria-label="Customer">
+    <select id="e-type" aria-label="Type">${['sale','order','invoice','reminder','message','note'].map(t=>`<option ${t===r.type?'selected':''}>${t}</option>`).join('')}</select></div>
+    <div class="acts"><button data-act="save" data-id="${r.id}">💾 Save</button><button data-act="cancel" data-id="${r.id}">Cancel</button></div></div>`
+  :`<div class="acts">
+    ${(r.type==='invoice'||r.type==='sale'||r.type==='order')?`<button data-act="invoice" data-id="${r.id}">🧾 Invoice</button>`:''}
+    <button data-act="edit" data-id="${r.id}">✏️ Edit</button>
+    <button class="danger" data-act="del" data-id="${r.id}">🗑 Delete</button></div>`}
+  </div><div class="amt recAmt${r.amount?'':' missing'}">${fmt(r.amount||0)}${r.priceNote?`<small>${esc(r.priceNote)}</small>`:r.amount?'':'<small>no price saved yet</small>'}</div></div>`).join('')
+  :'<p><small>No records yet. Speak your first sale above.</small></p>'}
+$('list').onclick=e=>{const b=e.target.closest('button[data-act]');if(!b)return;
+ const r=records.find(x=>x.id===b.dataset.id);if(!r)return;
+ if(b.dataset.act==='del'){if(confirm('Delete this record?')){records=records.filter(x=>x.id!==r.id);save();render();$('status').textContent='🗑 Record deleted.'}}
+ else if(b.dataset.act==='edit'){editingId=r.id;render()}
+ else if(b.dataset.act==='cancel'){editingId=null;render()}
+ else if(b.dataset.act==='save'){r.product=$('e-product').value.trim()||r.product;
+  r.qty=$('e-qty').value.trim()||null;r.amount=Number($('e-amount').value)||0;
+  r.customer=$('e-customer').value.trim()||null;r.type=$('e-type').value;
+  editingId=null;save();render();$('status').textContent='✅ Record updated.'}
+ else if(b.dataset.act==='invoice')showInvoice(r)};
+/* Invoice: share sheet / WhatsApp text / print-to-PDF */
+let invRecord=null;
+function invoiceText(r){return `🧾 INVOICE — Lingo\n${r.customer?'Customer: '+r.customer+'\n':''}Item: ${r.product}${r.qty?' ('+r.qty+')':''}\nAmount: ${fmt(r.amount)}\nDate: ${new Date(r.at).toLocaleDateString('en-NG')}\nThank you for your business!`}
+function showInvoice(r){invRecord=r;
+ $('invBody').innerHTML=`<h2>🧾 Invoice</h2><small>Lingo · VoiceDesk AI · ${new Date(r.at).toLocaleString()}</small>
+ <table>
+ ${r.customer?`<tr><td>Customer</td><td>${esc(r.customer)}</td></tr>`:''}
+ <tr><td>Item</td><td>${esc(r.product)}</td></tr>
+ ${r.qty?`<tr><td>Quantity</td><td>${esc(r.qty)}</td></tr>`:''}
+ <tr><td>Type</td><td>${esc(r.type)}</td></tr>
+ <tr><td class="total">Total due</td><td class="total">${fmt(r.amount)}</td></tr></table>
+ <small>Thank you for your business!</small>`;
+ $('invDlg').showModal()}
+$('invClose').onclick=()=>$('invDlg').close();
+$('invPrint').onclick=()=>window.print();
+$('invShare').onclick=async()=>{if(!invRecord)return;const text=invoiceText(invRecord);
+ if(navigator.share){try{await navigator.share({title:'Invoice — Lingo',text});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text);$('status').textContent='📋 Invoice copied — paste it anywhere.';$('invDlg').close()}
+ catch(e){window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank')}};
+function pickVoice(){if(!('speechSynthesis' in window))return null;
+ const vs=speechSynthesis.getVoices();if(!vs.length)return null;
+ const norm=v=>String(v.lang||'').replace('_','-').toLowerCase();
+ const exact=vs.filter(v=>norm(v)===currentLanguage.toLowerCase());
+ const base=currentLanguage.split('-')[0];
+ const same=vs.filter(v=>norm(v).split('-')[0]===base);
+ const nativeNames={en:/nigeria|nigerian/i,hi:/hindi|india/i,es:/spanish|español/i,fr:/french|français/i,ru:/russian|русский/i,pt:/portuguese|português/i,ar:/arabic|العربية/i};
+ const pool=exact.length?exact:same;
+ const femaleNames=/ezinne|neerja|swara|elvira|denise|svetlana|raquel|zariyah|female|woman|zira|samantha|aria|jenny|sonia|priya|anushka|helena|paulina|amélie|amelie|katja|milena|joana|salma|amina/i;
+ const maleNames=/abeo|prabhat|madhur|alvaro|álvaro|henri|dmitry|duarte|hamed|\bmale\b|\bman\b|david|daniel|george|ravi|arjun|pablo|jorge|thomas|yuri|pavel|majed|tarik/i;
+ const genderNames=voiceGender()==='female'?femaleNames:maleNames;
+ const oppositeNames=voiceGender()==='female'?maleNames:femaleNames;
+ /* A saved device voice must never override the gender choice: a female
+    device voice picked earlier was speaking while Male — Abeo was selected. */
+ const chosen=localStorage.getItem('vd_voice_'+currentLanguage);
+ if(chosen){const c=vs.find(v=>v.name===chosen);
+  if(c&&!oppositeNames.test(c.name))return c}
+ /* Gender-matching device voice only. Never fall back to pool[0], which is
+    usually the female default; null lets speakOnce lower the pitch instead. */
+ return pool.find(v=>genderNames.test(v.name)&&nativeNames[base]?.test(v.name))
+  ||pool.find(v=>genderNames.test(v.name))
+  ||(base==='en'?vs.find(v=>/^en/i.test(v.lang)&&genderNames.test(v.name)):null)||null}
+function updateVoiceState(){const v=pickVoice();const el=$('voiceState');if(!el)return;
+ el.textContent=`Readback voice: ${voiceCfg()[voiceGender()].name} (${voiceGender()}, ${currentLanguage}) via relay${v?` · device fallback: ${v.name}`:''}`}
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=updateVoiceState;
+/* READBACK-LOGIC-START */
+/* One readback = one uninterrupted utterance/audio file at normal speed.
+   Any previous readback is cancelled first, slow network audio is abandoned
+   instead of arriving 10-15s later as a second fragment, and a sequence
+   token stops stale audio from speaking after a newer readback. */
+let readbackSeq=0,activeReadbackAudio=null,activeReadbackUrl=null,activeReadbackDone=null,activeSpeechDone=null;
+function speechRate(){
+ let rate=Number(localStorage.getItem('vd_rate_'+currentLanguage)??localStorage.getItem('vd_rate'));
+ if(!Number.isFinite(rate)||rate<=0)rate=1.15;
+ return Math.min(1.4,Math.max(0.9,rate))}
+function voiceGender(){
+ const g=localStorage.getItem('vd_voice_gender_'+currentLanguage)??localStorage.getItem('vd_voice_gender');
+ return g==='female'?'female':'male'}
+function readbackVoiceName(){return voiceCfg()[voiceGender()].id}
+function nigerianVoiceName(){return VOICES['en-NG'][voiceGender()].id}
+function speechPitch(){
+ const p=Number(localStorage.getItem('vd_pitch_'+currentLanguage)??localStorage.getItem('vd_pitch'));
+ return Number.isFinite(p)&&p>0?p:1}
+function cancelReadbackAudio(){
+ if('speechSynthesis' in window)speechSynthesis.cancel();
+ if(activeSpeechDone)activeSpeechDone(false);
+ if(activeReadbackAudio){try{activeReadbackAudio.pause();activeReadbackAudio.currentTime=0}catch(e){}}
+ if(activeReadbackDone)activeReadbackDone(false);
+ activeReadbackAudio=null;activeReadbackDone=null;activeSpeechDone=null;
+ if(activeReadbackUrl){URL.revokeObjectURL(activeReadbackUrl);activeReadbackUrl=null}}
+function playReadbackAudio(src,seq,isObjectUrl=false,playbackRate=1){
+ return new Promise(resolve=>{
+  if(seq!==readbackSeq){if(isObjectUrl)URL.revokeObjectURL(src);resolve(false);return}
+  const audio=new Audio(src);
+  audio.playbackRate=playbackRate;
+  activeReadbackAudio=audio;
+  if(isObjectUrl)activeReadbackUrl=src;
+  let settled=false;
+  const done=ok=>{
+   if(settled)return;settled=true;clearTimeout(timer);
+   if(activeReadbackAudio===audio)activeReadbackAudio=null;
+   if(activeReadbackDone===done)activeReadbackDone=null;
+   if(isObjectUrl&&activeReadbackUrl===src){URL.revokeObjectURL(src);activeReadbackUrl=null}
+   resolve(ok)};
+  activeReadbackDone=done;
+  const timer=setTimeout(()=>done(false),30000);
+  audio.onended=()=>done(true);
+  audio.onerror=()=>done(false);
+  audio.play().catch(()=>done(false))})}
+function speakOnce(text,seq){
+ return new Promise(resolve=>{
+  if(seq!==readbackSeq||!('speechSynthesis' in window)){resolve(false);return}
+  speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang=currentLanguage;
+  utterance.rate=speechRate();
+  /* Male selection must sound male even on a device fallback voice: a high
+    saved pitch was making readback sound female. */
+ utterance.pitch=voiceGender()==='male'?Math.min(speechPitch(),0.85):Math.max(speechPitch(),1);
+  const voice=pickVoice();if(voice)utterance.voice=voice;
+  let settled=false;
+  const done=ok=>{
+   if(settled)return;settled=true;clearTimeout(timer);
+   if(activeSpeechDone===done)activeSpeechDone=null;
+   resolve(ok)};
+  activeSpeechDone=done;
+  const wordsSpoken=text.split(/\s+/).filter(Boolean).length;
+  const timer=setTimeout(()=>done(false),
+   Math.min(30000,Math.max(5000,(wordsSpoken/2.4/utterance.rate+3)*1000)));
+  utterance.onend=()=>done(true);
+  utterance.onerror=()=>done(false);
+  speechSynthesis.speak(utterance)})}
+async function fetchWithTimeout(url,options,ms){
+ const ctrl=new AbortController();
+ const timer=setTimeout(()=>ctrl.abort(),ms);
+ try{return await fetch(url,{...options,signal:ctrl.signal})}
+ finally{clearTimeout(timer)}}
+/* Sarvam Bulbul v3 speakers (docs.sarvam.ai Bulbul best practices):
+   recommended male/female speaker per Indian language. */
+const BULBUL_SPEAKERS={'en-IN':{male:'ratan',female:'ishita'},'hi-IN':{male:'shubh',female:'priya'},'bn-IN':{male:'rehan',female:'roopa'},'ta-IN':{male:'ratan',female:'ishita'},'te-IN':{male:'shubh',female:'neha'},'kn-IN':{male:'shubh',female:'ishita'},'mr-IN':{male:'shubh',female:'priya'},'gu-IN':{male:'shubh',female:'priya'},'ml-IN':{male:'shubh',female:'priya'},'pa-IN':{male:'shubh',female:'priya'},'od-IN':{male:'shubh',female:'priya'}};
+function bulbulSpeaker(code){const m=BULBUL_SPEAKERS[code]||BULBUL_SPEAKERS['en-IN'];return m[voiceGender()]}
+async function readback(rawText){
+ const text=String(rawText||'').replace(/₦/g,'').replace(/\s+/g,' ').trim();
+ if(!text)return false;
+ const seq=++readbackSeq;
+ cancelReadbackAudio();
+ const releaseWake=typeof holdWakeForReadback==='function'?holdWakeForReadback():()=>{};
+ try{
+  /* Relay first, with the exact selected-gender voice. The old 3.5s timeout
+     abandoned slow Abeo audio and fell through to a generic female voice
+     while Male was selected. Wait longer, retry once, and only play audio
+     the relay confirms (x-voice) is the requested voice. */
+  for(let attempt=0;attempt<2;attempt++){
+   try{
+    const wanted=readbackVoiceName();
+    const r=await fetchWithTimeout('/api/tts',{method:'POST',
+     headers:{'Content-Type':'application/json'},
+     body:JSON.stringify({text,voice:wanted,rate:speechRate()})},9000);
+    if(seq!==readbackSeq)return false;
+    if(r.ok&&r.headers.get('content-type')?.includes('audio')
+       &&(r.headers.get('x-voice')||'')===wanted){
+     const blob=await r.blob();
+     if(seq!==readbackSeq)return false;
+     return await playReadbackAudio(URL.createObjectURL(blob),seq,true,1)}
+   }catch(e){if(seq!==readbackSeq)return false}}
+  const key=getKey(),cfg=langCfg();
+  if(key&&cfg.bulbul&&(currentLanguage!=='en-NG'||localStorage.getItem('vd_bulbul')==='1')){
+   try{
+    const r=await fetchWithTimeout('https://api.sarvam.ai/text-to-speech',{method:'POST',
+     headers:{'Content-Type':'application/json','api-subscription-key':key},
+     body:JSON.stringify({text,target_language_code:cfg.sarvam,speaker:bulbulSpeaker(cfg.sarvam),model:'bulbul:v3'})},9000);
+    if(seq!==readbackSeq)return false;
+    const j=await r.json();
+    if(seq!==readbackSeq)return false;
+    if(j.audios&&j.audios[0])
+     return await playReadbackAudio('data:audio/wav;base64,'+j.audios[0],seq,false,speechRate());
+   }catch(e){if(seq!==readbackSeq)return false}}
+  return await speakOnce(text,seq);
+ }finally{releaseWake()}}
+/* READBACK-LOGIC-END */
+async function addRecord(t,opts={}){if(!t||!t.trim())return null;
+ t=correctTranscript(t.trim());
+ if(opts.voice&&wordCount(t)<2){$('status').textContent='Too short to record — say the full record.';return null}
+ if(opts.voice){
+  /* Suppress exact repeats and tail fragments of a command saved in the
+     last 15s ("bags of rice" after "I sold 10 bags of rice"). */
+  const frag=recentFragmentMatch(t,records);
+  if(frag){
+   $('status').textContent='✅ Already saved: '+frag.product;
+   if(opts.wake)wakeDebug('Saved ✓ already recorded: “'+t.trim()+'”');
+   return frag}
+  /* A voice NOTE must carry a verb or an amount, otherwise it is a
+     recognition fragment, not a record. */
+  if(parseLocal(t).type==='note'&&!hasVerbOrAmount(t)){
+   $('status').textContent='Ignored fragment: “'+t.trim()+'” — say the full record, e.g. “I sold ten bags of rice”.';
+   if(opts.wake)wakeDebug('Ignored fragment “'+t.trim()+'” — say the full record.');
+   return null}}
+ $('add').disabled=true;
+ if(getKey())$('status').textContent='✦ Understanding with Sarvam-105B…';
+ const smart=await parseSmart(t);const r=applyPrice(smart||parseLocal(t));
+ if(!smart&&getKey()&&lastSarvamError)r.aiError=lastSarvamError;
+ records.push(r);save();render();$('text').value='';$('add').disabled=false;
+ const todaySales=records.filter(x=>x.type==='sale'&&new Date(x.at).toDateString()===new Date().toDateString());
+ const todayTotal=todaySales.reduce((a,x)=>a+Number(x.amount||0),0);
+ const baseMsg=confirmationMessage(r,currentLanguage,langCfg().recorded);
+ const msg=r.type==='sale'&&currentLanguage.startsWith('en')
+  ?baseMsg+' Today\'s sales total is '+todayTotal.toLocaleString('en-NG')+(currentLanguage==='en-NG'?' naira':'')+'.':baseMsg;
+ $('status').textContent='✅ '+msg+(r.priceNote?' 🏷️ '+r.priceNote:'')+(r.ai?' ✦ AI parsed':r.aiError?' ⚠️ '+r.aiError+' — saved locally':'');
+ if(opts.wake)wakeDebug('Saved ✓ “'+t.trim()+'”');
+ await readback(msg);return r}
+$('add').onclick=()=>addRecord($('text').value);
+$('text').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))addRecord($('text').value)});
+document.querySelectorAll('.ex').forEach(b=>b.onclick=()=>addRecord(b.textContent));
+$('speakSummary').onclick=()=>{const today=new Date().toDateString();
+ const sales=records.filter(r=>r.type==='sale'&&new Date(r.at).toDateString()===today);
+ const total=sales.reduce((a,r)=>a+Number(r.amount||0),0);
+ readback(sales.length?`${langCfg().today(sales.length,total.toLocaleString(currentLanguage))} ${sales.map(r=>r.product+', '+Number(r.amount).toLocaleString(currentLanguage)).join('. ')}`
+  :langCfg().none)};
+$('pasteKey').onclick=async()=>{
+ const field=$('key');field.value='';field.focus();
+ if(!navigator.clipboard?.readText){$('status').textContent='⚠️ Clipboard paste is not available in this browser — long-press the key field and choose Paste.';return}
+ try{
+  const text=await navigator.clipboard.readText();
+  if(!text||!text.trim()){$('status').textContent='⚠️ Clipboard is empty — copy the key in Indus first, then tap Paste from clipboard.';return}
+  field.value='';field.value=text;field.focus();
+  $('status').textContent='📋 Key pasted from clipboard. Now tap Save key on this device.';
+ }catch(e){
+  $('status').textContent='⚠️ Clipboard permission blocked — allow clipboard access when the browser asks, or long-press the key field and choose Paste.';
+ }};
+$('saveKey').onclick=async()=>{const raw=$('key').value;const v=sanitizeKey(raw);
+ if(raw.trim()&&!validKey(v)){$('status').textContent='⚠️ That key looks wrong (masked or incomplete) — create a new key in Indus and paste the full value. Nothing saved.';return}
+ if(!v){localStorage.removeItem('vd_key');$('key').value='';render();$('status').textContent='Key removed.';return}
+ /* Verify before saving: GET /v2/models with the official
+    api-subscription-key header. 403 invalid_api_key_error means the
+    pasted value is not a usable key. Network/CORS failure saves anyway
+    as unverified so a browser quirk never blocks a good key. */
+ $('status').textContent='🔑 Checking key with Sarvam…';
+ let verdict='unverified';
+ try{const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),10000);
+  const r=await fetch('https://api.sarvam.ai/v2/models',{signal:ctrl.signal,
+   headers:{'api-subscription-key':v}});clearTimeout(timer);
+  const j=await r.json().catch(()=>({}));
+  if(r.ok)verdict='verified';
+  else if(r.status===403&&(j.error?.code==='invalid_api_key_error'||!j.error?.code))verdict='rejected';
+ }catch(e){}
+ if(verdict==='rejected'){$('status').textContent='⚠️ Sarvam rejected that key (403). It may be masked, truncated or deleted — create a NEW key in Indus, copy it immediately, and paste the full value. Nothing saved.';return}
+ localStorage.setItem('vd_key',v);$('key').value='';render();
+ $('status').textContent=verdict==='verified'
+  ?'✅ Key verified with Sarvam and saved on this device only.'
+  :'🔑 Key saved on this device only (could not verify just now — first record will confirm).'};
+$('clear').onclick=()=>{if(confirm('Clear all records?')){records=[];localStorage.removeItem('vd_records');render()}};
+/* Voice: tap to stop, or 4s of silence after speech. Short fragments are ignored. */
+const SILENCE_MS=4000,NO_SPEECH_MS=20000;
+let rec=null,media=null,chunks=[],listening=false,silenceTimer=null;
+let finalSegments=[],interimText='',lastSpeechAt=0,startedAt=0,stopRequested=false,restartTimer=null;
+const normWords=t=>String(t||'').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
+function mergeSegment(seg){seg=String(seg||'').trim();if(!seg)return;
+ const n=normWords(seg),joined=normWords(finalSegments.join(' '));
+ if(!n||joined===n||joined.endsWith(' '+n))return;
+ if(joined&&n.startsWith(joined+' ')){finalSegments=[seg];return}
+ finalSegments.push(seg)}
+function mergedTranscript(){const finalText=finalSegments.join(' ').trim();
+ const interim=interimText.trim();
+ if(!interim)return finalText;
+ const nf=normWords(finalText),ni=normWords(interim);
+ if(!nf)return interim;
+ if(nf===ni||nf.endsWith(' '+ni))return finalText;
+ if(ni.startsWith(nf+' '))return interim;
+ return (finalText+' '+interim).trim()}
+function setListening(on,msg){listening=on;$('mic').classList.toggle('rec',on);
+ $('mic').setAttribute('aria-label',on?'Stop recording':'Record voice');
+ $('wave').classList.toggle('on',on);$('language').disabled=on;if(msg)$('status').textContent=msg;
+ if(!on){clearTimeout(silenceTimer);clearTimeout(restartTimer);$('live').textContent=''}}
+function finishBrowserVoice(){const t=correctTranscript(mergedTranscript());
+ rec=null;setListening(false);
+ if(wordCount(t)>=2)addRecord(t,{voice:true});
+ else $('status').textContent=t?'Too short to record — tap the mic and say the full record.':'Did not catch that — tap mic and speak.'}
+function scheduleSilenceCheck(){clearTimeout(silenceTimer);
+ silenceTimer=setTimeout(()=>{
+  if(!listening||stopRequested)return;
+  const now=Date.now();
+  if(lastSpeechAt&&now-lastSpeechAt>=SILENCE_MS){stopRequested=true;try{rec?.stop()}catch(e){finishBrowserVoice()}}
+  else if(!lastSpeechAt&&now-startedAt>=NO_SPEECH_MS){stopRequested=true;try{rec?.stop()}catch(e){finishBrowserVoice()}}
+  else scheduleSilenceCheck();
+ },250)}
+function startBrowserRecognition(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){setListening(false,'Voice not supported here — type it below.');return}
+ rec=new SR();rec.lang=currentLanguage;rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;
+ rec.onresult=e=>{let interim='';
+  for(let i=e.resultIndex;i<e.results.length;i++){
+   const txt=e.results[i][0]?.transcript||'';
+   if(e.results[i].isFinal)mergeSegment(txt);else interim+=txt+' '}
+  interimText=interim.trim();
+  if(mergedTranscript())lastSpeechAt=Date.now();
+  $('live').textContent='“'+correctTranscript(mergedTranscript())+'”';
+  scheduleSilenceCheck()};
+ rec.onerror=e=>{
+  if(e.error==='no-speech'||e.error==='aborted')return;
+  if(e.error==='not-allowed'||e.error==='service-not-allowed'){
+   stopRequested=true;setListening(false,'Microphone permission was blocked — allow it or type below.');rec=null}};
+ rec.onend=()=>{
+  if(stopRequested||!listening){finishBrowserVoice();return}
+  /* Android Chrome often ends a session during a pause: restart and keep all words. */
+  rec=null;restartTimer=setTimeout(()=>{if(listening&&!stopRequested)startBrowserRecognition()},250)};
+ try{rec.start()}catch(e){restartTimer=setTimeout(()=>{if(listening&&!stopRequested)startBrowserRecognition()},400)}}
+$('language').value=currentLanguage;
+$('language').onchange=e=>{currentLanguage=e.target.value;localStorage.setItem('vd_language',currentLanguage);
+ document.documentElement.lang=currentLanguage;syncGenderUI();syncRateUI();syncPitchUI();fillVoices();updateVoiceState();
+ $('status').textContent=`Language set to ${langCfg().label}. Tap the mic and speak.`;
+ readback(voiceCfg().preview)};
+document.documentElement.lang=currentLanguage;updateVoiceState();
+$('mic').onclick=async()=>{
+ if(listening){stopRequested=true;
+   if(media&&media.state!=='inactive')media.stop();
+   else if(rec){try{rec.stop()}catch(e){finishBrowserVoice()}}
+   else finishBrowserVoice();
+   return}
+ finalSegments=[];interimText='';lastSpeechAt=0;startedAt=Date.now();stopRequested=false;
+ const key=getKey(),cfg=langCfg();
+ /* Sarvam Saaras STT (saaras:v3) for English + the 10 Indian languages
+     above (cfg.sarvam set); Spanish/French/Russian/Portuguese/Arabic use
+     browser recognition, then Sarvam-105B still parses when a key is set. */
+ if(key&&cfg.sarvam){try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  media=new MediaRecorder(stream);chunks=[];media.ondataavailable=e=>chunks.push(e.data);
+  const ctx=new AudioContext(),src=ctx.createMediaStreamSource(stream),an=ctx.createAnalyser();
+  an.fftSize=512;src.connect(an);const buf=new Uint8Array(an.frequencyBinCount);
+  let heard=false,quietSince=Date.now();
+  const watch=setInterval(()=>{an.getByteTimeDomainData(buf);
+   const level=Math.max(...buf.map(v=>Math.abs(v-128)));
+   if(level>10){heard=true;quietSince=Date.now()}
+   else if(heard&&Date.now()-quietSince>=SILENCE_MS&&media?.state!=='inactive')media.stop();
+   else if(!heard&&Date.now()-startedAt>=NO_SPEECH_MS&&media?.state!=='inactive')media.stop()},150);
+  media.onstop=async()=>{clearInterval(watch);ctx.close();
+   setListening(false,'Transcribing with Sarvam Saaras…');
+   const fd=new FormData();fd.append('file',new Blob(chunks,{type:'audio/webm'}),'audio.webm');
+   fd.append('model','saaras:v3');fd.append('language_code',cfg.sarvam);
+   try{const r=await fetch('https://api.sarvam.ai/speech-to-text',{method:'POST',
+    headers:{'api-subscription-key':key},body:fd});const j=await r.json();
+    const t=correctTranscript(j.transcript||'');
+    if(wordCount(t)>=2)addRecord(t,{voice:true});
+    else $('status').textContent=t?'Too short to record — tap the mic and say the full record.':'No transcript — try again or type it.';
+   }catch(e){$('status').textContent='Sarvam STT failed — type it instead.'}
+   stream.getTracks().forEach(t=>t.stop());media=null};
+  media.start();setListening(true,`🔴 Listening in ${cfg.label}… tap mic again when done, or pause for 4 seconds.`);
+  return}catch(e){}}
+ setListening(true,`🔴 Listening in ${cfg.label}… tap mic again when done, or pause for 4 seconds.`);
+ scheduleSilenceCheck();startBrowserRecognition()};
+/* Price list UI */
+function upsertPrice(entry){const clean=normalizePriceEntry(entry);if(!clean)return null;
+ const key=priceCoreTokens(clean.name).join(' ')+'|'+(priceUnitOf(normalizePriceUnit(clean.unit,clean.name))||priceUnitOf(clean.name));
+ const i=prices.findIndex(x=>priceCoreTokens(x.name).join(' ')+'|'+(priceUnitOf(normalizePriceUnit(x.unit,x.name))||priceUnitOf(x.name))===key);
+ if(i>=0)prices[i]=clean;else prices.push(clean);
+ savePrices();renderPrices();return clean}
+$('addPrice').onclick=()=>{const name=$('priceName').value.trim(),price=Number(String($('priceValue').value).replace(/[₦,\s]/g,''));
+ if(!name||!price){$('status').textContent='Add goods name and price first — e.g. bag of rice, bag, 10000.';return}
+ const saved=upsertPrice({name,unit:$('priceUnit').value.trim(),price});
+ $('priceName').value=$('priceUnit').value=$('priceValue').value='';
+ $('status').textContent=`🏷️ Saved: ${saved.name} — ${fmt(saved.price)} per ${saved.unit}. Now say “I just sold five bags of rice”.`};
+$('seedPrice').onclick=()=>{const saved=upsertPrice({name:'bag of rice',unit:'bag',price:10000});
+ $('status').textContent=`🏷️ Example saved: ${saved.name} — ${fmt(saved.price)} per bag. Now say “I just sold five bags of rice” and Lingo records ₦50,000.`};
+$('priceList').onclick=e=>{const b=e.target.closest('[data-price-del]');if(!b)return;prices.splice(+b.dataset.priceDel,1);savePrices();renderPrices()};
+renderPrices();
+/* Voice picker */
+function fillVoices(){if(!('speechSynthesis' in window))return;const vs=speechSynthesis.getVoices();
+ const auto=`Auto (${voiceCfg()[voiceGender()].name} first)`;
+ const picked=localStorage.getItem('vd_voice_'+currentLanguage);
+ $('voicePick').innerHTML=`<option value="">${auto}</option>`+vs.map(v=>`<option value="${esc(v.name)}" ${picked===v.name?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{updateVoiceState();fillVoices()};
+fillVoices();
+$('voicePick').onchange=e=>{if(e.target.value)localStorage.setItem('vd_voice_'+currentLanguage,e.target.value);else localStorage.removeItem('vd_voice_'+currentLanguage);updateVoiceState();readback(voiceCfg().preview)};
+/* Readback gender for every language, persisted per language. */
+function syncGenderUI(){
+ const female=voiceGender()==='female',cfg=voiceCfg();
+ $('genderFemale').checked=female;$('genderMale').checked=!female;
+ $('genderMaleLabel').textContent=`Male — ${cfg.male.name}`;
+ $('genderFemaleLabel').textContent=`Female — ${cfg.female.name}`;
+ $('ttsLabel').textContent=`${langCfg().label} voice (${currentLanguage}) via relay — ${cfg[voiceGender()].name} (${voiceGender()}) — plus device voice picker below. Gender and pace are saved per language.`}
+document.querySelectorAll('input[name="voiceGender"]').forEach(radio=>{
+ radio.onchange=()=>{localStorage.setItem('vd_voice_gender_'+currentLanguage,radio.value);
+  /* Gender choice wins over any saved device voice / pitch for this language. */
+  localStorage.removeItem('vd_voice_'+currentLanguage);
+  localStorage.removeItem('vd_voice');
+  localStorage.setItem('vd_pitch_'+currentLanguage,radio.value==='male'?'0.85':'1');
+  syncGenderUI();fillVoices();syncPitchUI();updateVoiceState();
+  readback(voiceCfg().preview)}});
+syncGenderUI();
+/* Faster pace: one-time migration from the old slow defaults (0.92 / 1.0)
+   to 1.15×. After that, the slider choice is respected. */
+if(!localStorage.getItem('vd_pace_v2')){
+ const oldRate=Number(localStorage.getItem('vd_rate'));
+ if(!Number.isFinite(oldRate)||oldRate<=1.05)localStorage.setItem('vd_rate','1.15');
+ localStorage.setItem('vd_pace_v2','1')}
+function syncRateUI(){$('rate').value=speechRate();
+ $('rateValue').textContent=speechRate().toFixed(2).replace(/0$/,'')+'×'}
+function syncPitchUI(){$('pitch').value=speechPitch()}
+syncRateUI();syncPitchUI();
+$('rate').oninput=e=>{localStorage.setItem('vd_rate_'+currentLanguage,e.target.value);syncRateUI()};
+$('rate').onchange=()=>readback(voiceCfg().preview);
+$('pitch').oninput=e=>localStorage.setItem('vd_pitch_'+currentLanguage,e.target.value);
+$('pitch').onchange=()=>readback(voiceCfg().preview);
+$('voicePreview').onclick=()=>readback(voiceCfg().preview);
+/* voice sample implementation below, after wake logic */
+/* Hands-free wake word — collect full command, save once after a pause.
+   Bug fixed 24 Dec: old code reacted to partial interim speech and could
+   drop the instruction (Heard line only, nothing saved). Now interim and
+   final segments are collected per recognition segment, debounced, then
+   auto-saved with readback. Debug shows Heard -> Saving -> Saved. */
+/* WAKE-LOGIC-START */
+const WAKE_RE=/(?:\b(?:hey|hi|hello|a|e)\s*)?\b(?:lingo|lingoo|lingu|ling go|lingo o|ringo|dingo|sarvam|servam|sav am|sarvum|saavam)\b[,.:! ]*(.*)$/i;
+function createWakeCollector(opts={}){
+ const interimMs=opts.interimMs??2000, finalMs=opts.finalMs??1000, wakeWindowMs=opts.wakeWindowMs??15000;
+ const setT=opts.setTimeoutFn||setTimeout, clearT=opts.clearTimeoutFn||clearTimeout, nowFn=opts.nowFn||Date.now;
+ let state='idle', segments=new Map(), order=[], timer=null, wakeTimer=null;
+ let lastSaved='', lastSavedAt=0;
+ const wc=t=>(String(t||'').trim().match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu)||[]).length;
+ const norm=t=>String(t||'').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
+ const command=()=>order.map(k=>segments.get(k)||'').filter(Boolean).join(' ').replace(/\s+/g,' ').trim();
+ function setSegment(key,text){if(!segments.has(key))order.push(key);segments.set(key,String(text||'').trim())}
+ function reset(){state='idle';segments=new Map();order=[];clearT(timer);clearT(wakeTimer)}
+ function schedule(ms){clearT(timer);timer=setT(flush,ms)}
+ function flush(){
+   if(state!=='collecting')return;
+   const cmd=command();
+   if(wc(cmd)<2){ /* keep waiting a bit longer for the rest */
+     clearT(wakeTimer);wakeTimer=setT(()=>{if(state==='collecting'){reset();opts.onTimeout&&opts.onTimeout()}},wakeWindowMs);
+     return}
+   reset();
+   const key=norm(cmd);
+   if(key===lastSaved&&nowFn()-lastSavedAt<10000){opts.onDebug&&opts.onDebug('Saved ✓ already recorded: “'+cmd+'”');return}
+   lastSaved=key;lastSavedAt=nowFn();
+   opts.onDebug&&opts.onDebug('Saving: “'+cmd+'” …');
+   opts.onSave&&opts.onSave(cmd);
+ }
+ function feed(raw,isFinal,segmentKey){
+   const t=String(raw||'').trim();if(!t)return false;
+   const key=segmentKey||'default';
+   if(state==='collecting'){
+     const m=t.match(WAKE_RE);
+     const part=m?(m[1]||'').trim():t;
+     if(part||segments.has(key))setSegment(key,part);
+     const cmd=command();
+     if(cmd)opts.onDebug&&opts.onDebug('Heard: “'+cmd+'” … saving when you pause');
+     if(wc(cmd)>=2)schedule(isFinal?finalMs:interimMs);
+     return true;
+   }
+   const m=t.match(WAKE_RE);if(!m)return false;
+   const low=t.toLowerCase();
+   const hasGreeting=/\b(hey|hi|hello)\b/.test(low.slice(0,low.indexOf(m[0])+10));
+   if(!hasGreeting&&low.indexOf(m[0])>12&&wc(t)>4)return false;
+   state='collecting';segments=new Map();order=[];
+   const rest=(m[1]||'').trim();
+   if(rest)setSegment(key,rest);
+   opts.onWake&&opts.onWake(rest);
+   if(rest){opts.onDebug&&opts.onDebug('Heard: “'+rest+'” … saving when you pause');
+     if(wc(rest)>=2)schedule(isFinal?finalMs:interimMs);}
+   else{opts.onDebug&&opts.onDebug('Yes? Say your record now…');
+     clearT(wakeTimer);wakeTimer=setT(()=>{if(state==='collecting'&&!command()){reset();opts.onTimeout&&opts.onTimeout()}},wakeWindowMs);}
+   return true;
+ }
+ return{feed,flush,reset,getState:()=>state,getCommand:command};
+}
+/* WAKE-LOGIC-END */
+let wakeOn=false,wakeRec=null,wakeRestart=null,wakeSession=0,wakeSuspended=false;
+function beep(){try{const Ctx=window.AudioContext||window.webkitAudioContext;const ctx=new Ctx();
+ [880,1320].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;
+ g.gain.setValueAtTime(.14,ctx.currentTime+i*.16);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.16+.22);
+ o.connect(g).connect(ctx.destination);o.start(ctx.currentTime+i*.16);o.stop(ctx.currentTime+i*.16+.24)});
+ if(navigator.vibrate)navigator.vibrate(80)}catch(e){}}
+function wakeDebug(t){const el=$('wakeDebug');if(el)el.textContent=t.startsWith('Heard')||t.startsWith('Saving')||t.startsWith('Saved')||t.startsWith('Yes')?t:'Heard: '+(t?('“'+t+'”'):'—')}
+function stopWakeRec(){const r=wakeRec;wakeRec=null;try{r?.stop()}catch(e){}}
+let wakeHoldCount=0,wakeResumeTimer=null;
+function holdWakeForReadback(){
+ /* Stop listening until parsing + the full readback have finished, however
+    long they take. A fixed 6s timer could restart mid-readback and let
+    Lingo hear itself, producing a delayed second fragment. */
+ if(!wakeOn)return()=>{};
+ wakeHoldCount++;wakeSuspended=true;stopWakeRec();
+ clearTimeout(wakeRestart);clearTimeout(wakeResumeTimer);
+ let released=false;
+ return()=>{
+  if(released)return;released=true;
+  wakeHoldCount=Math.max(0,wakeHoldCount-1);
+  if(wakeHoldCount)return;
+  wakeResumeTimer=setTimeout(()=>{
+   wakeSuspended=false;
+   if(wakeOn&&!wakeRec)startWake()},700)}}
+const wakeCollector=createWakeCollector({
+ onWake:()=>{beep();$('status').textContent='👂 Yes? I am listening…';$('live').textContent='Hey Lingo — speak your record';
+   playSampleGreeting();},
+ onDebug:t=>wakeDebug(t),
+ onTimeout:()=>{$('status').textContent='👂 Still here — say “Hey Lingo” again.';wakeDebug('listening… say Hey Lingo')},
+ onSave:async cmd=>{
+   const releaseWake=holdWakeForReadback();
+   try{
+    const r=await addRecord(cmd,{voice:true,wake:true});
+    /* addRecord already explained a suppressed fragment; only report
+       other failures here. */
+    if(!r&&!$('status').textContent.startsWith('Ignored fragment'))
+     wakeDebug('Heard “'+cmd+'” but could not save — tap mic and repeat.');
+   }finally{releaseWake()}
+ }});
+function setWake(on){wakeOn=on;clearTimeout(wakeRestart);
+ $('wakeToggle').textContent=on?'🖐️ Hands-free: ON — say “Hey Lingo”':'🖐️ Hands-free: OFF — say “Hey Lingo”';
+ $('wakeToggle').classList.toggle('wakeOn',on);
+ $('wakeState').textContent=on?'Listening for “Hey Lingo” while this page is open. Say: “Hey Lingo, I sold shawarma for ten thousand naira.” It saves automatically when you pause. Tap to turn off.':'Hands-free off. When on, this page listens for “Hey Lingo” only while open and awake.';
+ if(on){wakeDebug('listening… say Hey Lingo');startWake()}
+ else{wakeCollector.reset();wakeDebug('—');stopWakeRec()}}
+function scheduleWakeRestart(ms){clearTimeout(wakeRestart);
+ wakeRestart=setTimeout(()=>{if(wakeOn&&!wakeRec&&!wakeSuspended)startWake()},ms)}
+function startWake(){if(!wakeOn||wakeRec||wakeSuspended)return;
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){$('wakeState').textContent='Hands-free not supported in this browser — use Chrome on Android.';wakeOn=false;setWake(false);return}
+ let rec;
+ try{rec=new SR()}catch(e){scheduleWakeRestart(800);return}
+ wakeRec=rec;const session=++wakeSession;
+ rec.lang=currentLanguage;rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=3;
+ rec.onresult=e=>{
+   for(let i=e.resultIndex;i<e.results.length;i++){
+     const alts=[...e.results[i]].map(a=>a.transcript);
+     const segKey=session+':'+i;
+     if(wakeCollector.getState()==='collecting'){
+       wakeCollector.feed(alts[0],e.results[i].isFinal,segKey);
+     }else{
+       /* idle: try every alternative for the wake word, feed only the match */
+       let fed=false;
+       for(const alt of alts){if(wakeCollector.feed(alt,e.results[i].isFinal,segKey)){fed=true;break}}
+       if(!fed)wakeDebug(alts[0]+(e.results[i].isFinal?'':' …'));
+     }
+   }};
+ rec.onerror=e=>{
+   if(e.error==='not-allowed'||e.error==='service-not-allowed'){
+     wakeOn=false;stopWakeRec();
+     $('wakeToggle').textContent='🖐️ Hands-free: OFF — say “Hey Lingo”';
+     $('wakeToggle').classList.remove('wakeOn');
+     $('wakeState').textContent='Microphone blocked — allow it in Chrome site settings, then turn hands-free on again.';
+     wakeDebug('microphone blocked');return}
+   if(wakeRec===rec){wakeRec=null;try{rec.stop()}catch(_){}scheduleWakeRestart(350)}};
+ rec.onend=()=>{if(wakeRec===rec)wakeRec=null;if(wakeOn&&!wakeSuspended)scheduleWakeRestart(300)};
+ try{rec.start()}catch(e){if(wakeRec===rec)wakeRec=null;scheduleWakeRestart(600)}}
+document.addEventListener('visibilitychange',()=>{if(wakeOn&&!document.hidden&&!wakeRec&&!wakeSuspended)scheduleWakeRestart(300)});
+$('wakeToggle').onclick=()=>setWake(!wakeOn);
+
+/* ---- My voice sample: record, store on device (IndexedDB), preview, delete.
+   Playback greeting only — no cloning, sample never leaves this device. ---- */
+let sampleUrl=null,sampleRec=null,sampleChunks=[],sampleStream=null,sampleTimer=null;
+function idb(){return new Promise((res,rej)=>{const q=indexedDB.open('lingo-voice',1);
+ q.onupgradeneeded=()=>q.result.createObjectStore('samples');
+ q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+async function sampleStore(op,val){const db=await idb();return new Promise((res,rej)=>{
+ const tx=db.transaction('samples',op==='get'?'readonly':'readwrite');const st=tx.objectStore('samples');
+ const q=op==='get'?st.get('mine'):op==='put'?st.put(val,'mine'):st.delete('mine');
+ q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+function showSample(blob,meta){
+ if(sampleUrl)URL.revokeObjectURL(sampleUrl);
+ sampleUrl=blob?URL.createObjectURL(blob):null;
+ const a=$('sampleAudio');
+ a.style.display=blob?'block':'none';if(blob)a.src=sampleUrl;else a.removeAttribute('src');
+ $('samplePlay').disabled=!blob;$('sampleDelete').disabled=!blob;
+ $('sampleNote').textContent=blob
+  ?`✅ Your voice sample is saved on this device${meta?.at?' ('+new Date(meta.at).toLocaleString()+')':''}. It plays as Lingo's greeting. Playback only — no cloning, never uploaded.`
+  :'No voice sample saved yet.'}
+async function loadSample(){try{const v=await sampleStore('get');
+ if(v?.blob)showSample(v.blob,v)}catch(e){$('sampleNote').textContent='Voice sample storage is not available in this browser.'}}
+function playSampleGreeting(){
+ if(!$('useSample').checked||!sampleUrl)return;
+ /* Pause wake listening while your voice plays so it is not heard as a
+    command. The counted hold cannot cancel a later readback hold. */
+ const releaseWake=holdWakeForReadback();
+ const a=new Audio(sampleUrl);
+ let released=false;
+ const resume=()=>{if(released)return;released=true;releaseWake()};
+ a.onended=resume;a.onerror=resume;
+ a.play().catch(resume);
+ setTimeout(resume,13000);}
+$('useSample').checked=localStorage.getItem('vd_use_sample')!=='0';
+$('useSample').onchange=e=>localStorage.setItem('vd_use_sample',e.target.checked?'1':'0');
+$('samplePlay').onclick=()=>{if(sampleUrl)new Audio(sampleUrl).play()};
+$('sampleDelete').onclick=async()=>{if(!confirm('Delete your voice sample from this device?'))return;
+ try{await sampleStore('delete')}catch(e){}
+ showSample(null);$('sampleConsent').checked=false;
+ $('status').textContent='🗑 Voice sample deleted from this device.'};
+$('voiceSample').onclick=async()=>{
+ if(sampleRec&&sampleRec.state!=='inactive'){sampleRec.stop();return}
+ if(!$('sampleConsent').checked){
+  $('sampleNote').textContent='Please tick the consent box first — it confirms this is your voice and it stays only on this device.';
+  $('sampleConsent').focus();return}
+ try{
+  if(wakeOn)setWake(false); /* one mic user at a time */
+  sampleStream=await navigator.mediaDevices.getUserMedia({audio:true});
+  sampleChunks=[];sampleRec=new MediaRecorder(sampleStream);
+  sampleRec.ondataavailable=e=>{if(e.data.size)sampleChunks.push(e.data)};
+  sampleRec.onstop=async()=>{clearTimeout(sampleTimer);
+   sampleStream?.getTracks().forEach(t=>t.stop());sampleStream=null;
+   $('voiceSample').textContent='🎤 Record my voice sample';
+   const blob=new Blob(sampleChunks,{type:sampleRec.mimeType||'audio/webm'});sampleRec=null;
+   if(blob.size<1000){$('sampleNote').textContent='That was too short — record again and say: “Yes, I am listening.”';return}
+   const meta={blob,at:new Date().toISOString()};
+   try{await sampleStore('put',meta)}catch(e){}
+   showSample(blob,meta);
+   $('status').textContent='✅ Voice sample saved. Say “Hey Lingo” and Lingo will greet you in your voice.';
+   if(sampleUrl)new Audio(sampleUrl).play();};
+  sampleRec.start();
+  $('voiceSample').textContent='⏹ Stop recording';
+  $('sampleNote').textContent='🔴 Recording… say: “Yes, I am listening.” Then tap Stop (auto-stops in 12 seconds).';
+  sampleTimer=setTimeout(()=>{if(sampleRec&&sampleRec.state!=='inactive')sampleRec.stop()},12000);
+ }catch(e){$('sampleNote').textContent='Microphone permission was blocked — allow it in Chrome site settings, then try again.'}};
+loadSample();
+render();
+</script></body></html>

@@ -1,119 +1,402 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="voicedesk-version" content="v2026.12.25-09:05 WAT">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="voicedesk-version" content="v2026.12.28-12:15 WAT">
 <title>Lingo — VoiceDesk AI · Speak your business</title>
 <meta name="description" content="Voice-first records for small businesses. Speak a sale, order or invoice — Lingo records it and reads it back.">
 <style>
-:root{--bg:#06120c;--surface:#0d2016cc;--line:#2b6b4a55;--gold:#f2c230;--mint:#7ee2a8;--text:#eef7f0;--muted:#b9d2c2;--radius:22px}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--text);
-background:radial-gradient(900px 500px at 85% -10%,#f2c23026,transparent 60%),radial-gradient(800px 600px at -10% 30%,#1e7a4d33,transparent 60%),linear-gradient(160deg,#071a10,#04100a 70%);min-height:100vh}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.wrap>*{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}.wrap>*:nth-child(2){animation-delay:.06s}.wrap>*:nth-child(3){animation-delay:.12s}.wrap>*:nth-child(4){animation-delay:.18s}.wrap>*:nth-child(5){animation-delay:.24s}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.wrap{max-width:980px;margin:auto;padding:24px 18px 60px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-size:28px;font-weight:900}.logo span{color:#f2c230}
-.badge{background:#123524;border:1px solid #2b6b4a;padding:7px 12px;border-radius:999px;font-size:13px}
-h1{font-size:clamp(34px,6vw,58px);line-height:1.02;margin:34px 0 10px}h1 em{color:#f2c230;font-style:normal}
-.sub{color:#b9d2c2;font-size:18px;max-width:640px}
-.card{background:var(--surface);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:22px;box-shadow:0 24px 60px #0008,inset 0 1px 0 #ffffff14}
-.mic{width:118px;height:118px;border-radius:50%;border:0;background:radial-gradient(circle at 32% 28%,#ffe08a,var(--gold) 62%,#d9a40f);font-size:46px;cursor:pointer;box-shadow:0 18px 44px #f2c23044,0 0 0 12px #f2c2301f;transition:transform .18s cubic-bezier(.2,.8,.2,1)} .mic:hover{transform:translateY(-2px) scale(1.02)}
-.mic:active{transform:scale(.96)}
-.mic.rec{background:#ff5a5a;animation:pulse 1s infinite}@keyframes pulse{50%{box-shadow:0 0 0 24px #ff5a5a22}}
-.center{text-align:center}button{cursor:pointer;font-family:inherit}
-.btn{background:#f2c230;color:#07140d;border:0;padding:13px 20px;border-radius:14px;font-weight:800;font-size:16px}
-.btn:disabled{opacity:.55;cursor:wait}
-.ghost{background:transparent;color:#eef7f0;border:1px solid #2b6b4a;padding:12px 18px;border-radius:14px;font-weight:700}
-.ghost:hover,.btn:hover{filter:brightness(1.08)}
-input,textarea,select{width:100%;background:#07140d;color:#fff;border:1px solid #2b6b4a;border-radius:14px;padding:14px;font-size:16px;margin-top:10px;font-family:inherit}
+:root{--primary:#087F5B;--deep:#064E3B;--light:#E8F5EF;--bg:#F6F8F7;--card:#FFFFFF;--text:#172B25;--muted:#718079;--border:#E5EBE7;--warn:#F59E0B;--danger:#DC5252;--radius:16px;--shadow:0 1px 3px rgba(6,78,59,.06),0 8px 24px rgba(6,78,59,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);min-height:100vh}
+a{color:var(--primary)}button{cursor:pointer;font-family:inherit}
+.app{display:flex;min-height:100vh}
+/* Sidebar */
+.sidebar{width:250px;flex:0 0 250px;background:var(--deep);color:#DCEFE6;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:22px 16px;z-index:40}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 8px 20px;border-bottom:1px solid rgba(255,255,255,.12)}
+.brand .mark{width:40px;height:40px;border-radius:12px;background:var(--primary);display:grid;place-items:center;color:#fff;flex:0 0 40px}
+.brand b{color:#fff;font-size:19px;display:block;line-height:1.1}.brand small{color:#9CC9B6;font-size:12px}
+.nav{margin-top:18px;display:flex;flex-direction:column;gap:4px}
+.nav a{display:flex;align-items:center;gap:11px;color:#C7E4D7;text-decoration:none;padding:11px 12px;border-radius:11px;font-weight:600;font-size:14.5px;transition:background .15s,color .15s}
+.nav a svg{flex:0 0 19px}.nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav a.active{background:var(--primary);color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.sidefoot{margin-top:auto;padding:14px 10px 2px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;color:#9CC9B6;line-height:1.5}
+.sidefoot b{color:#fff;display:block;font-size:13.5px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px;padding:13px 28px}
+.topbar h2{margin:0;font-size:19px}.topbar .crumb{color:var(--muted);font-size:13px}
+.search{margin-left:auto;position:relative;max-width:320px;flex:1}
+.search input{margin:0;padding:10px 14px 10px 38px;border-radius:11px;background:var(--bg)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.iconbtn{width:40px;height:40px;border-radius:11px;border:1px solid var(--border);background:#fff;display:grid;place-items:center;color:var(--muted);flex:0 0 40px}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--light);color:var(--deep);display:grid;place-items:center;font-weight:800;flex:0 0 40px}
+.wrap{max-width:1180px;width:100%;margin:0 auto;padding:28px 28px 70px}
+.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.welcome h1{font-size:clamp(26px,3.4vw,36px);margin:0 0 6px;letter-spacing:-.02em}.welcome h1 em{color:var(--primary);font-style:normal}
+.sub{color:var(--muted);font-size:15.5px;max-width:640px;margin:0;line-height:1.55}
+.badge{background:var(--light);color:var(--deep);border:1px solid #CBE7DA;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-top:20px;box-shadow:var(--shadow);scroll-margin-top:84px}
+.card h3{margin:0 0 10px;font-size:17px}.card p{line-height:1.6}
+section{scroll-margin-top:84px}
+.center{text-align:center}
+.voiceCard{background:linear-gradient(180deg,#FFFFFF,#F2FAF6);border-color:#CFE9DC}
+.mic{width:112px;height:112px;border-radius:50%;border:0;background:var(--primary);color:#fff;display:grid;place-items:center;margin:8px auto;box-shadow:0 16px 36px rgba(8,127,91,.35),0 0 0 12px var(--light);transition:transform .18s}
+.mic:hover{transform:translateY(-2px) scale(1.02)}.mic:active{transform:scale(.96)}
+.mic.rec{background:var(--danger);animation:pulse 1s infinite}@keyframes pulse{50%{box-shadow:0 0 0 24px rgba(220,82,82,.18)}}
+.btn{background:var(--primary);color:#fff;border:0;padding:13px 20px;border-radius:12px;font-weight:700;font-size:15.5px;transition:background .15s}
+.btn:hover{background:var(--deep)}.btn:disabled{opacity:.55;cursor:wait}
+.ghost{background:#fff;color:var(--deep);border:1px solid var(--border);padding:12px 18px;border-radius:12px;font-weight:600;font-size:15px;transition:border-color .15s,background .15s}
+.ghost:hover{border-color:var(--primary);background:var(--light)}
+input,textarea,select{width:100%;background:#fff;color:var(--text);border:1px solid var(--border);border-radius:12px;padding:13px 14px;font-size:15.5px;margin-top:10px;font-family:inherit}
+input:focus,textarea:focus,select:focus{outline:2px solid #9AD4BB;border-color:var(--primary)}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.row>*{flex:1}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:18px}
-.stat{background:var(--surface);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 16px 40px #0006;border-radius:18px;padding:18px}.stat b{font-size:30px;display:block;color:#f2c230}
-.rec{display:flex;justify-content:space-between;gap:12px;background:var(--surface);backdrop-filter:blur(10px);border:1px solid var(--line);animation:rise .4s both;border-radius:16px;padding:16px;margin-top:12px}
-.tag{font-size:12px;background:#123524;padding:4px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
-small{color:#9db8a8}.amt{font-weight:900;color:#f2c230;white-space:nowrap;text-align:right}.recAmt{font-size:24px;line-height:1.15}.recAmt small{display:block;font-size:12px;color:#7ee2a8}.recAmt.missing{color:#ff9a9a}.stat.today{border-color:#f2c23088}.stat.today b{font-size:38px}
-#status{min-height:24px;color:#f2c230;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:20px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--primary)}
+.stat small{color:var(--muted);font-weight:600;font-size:13px}
+.stat b{font-size:29px;display:block;color:var(--text);margin:5px 0 2px;letter-spacing:-.02em}
+.stat.today{background:var(--deep);border-color:var(--deep)}.stat.today b{color:#fff;font-size:34px}.stat.today small{color:#A9D6C2}
+.rec{display:flex;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 17px;margin-top:10px;box-shadow:0 1px 2px rgba(6,78,59,.04)}
+.tag{font-size:11px;background:var(--light);color:var(--deep);padding:4px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+small{color:var(--muted)}.amt{font-weight:800;color:var(--deep);white-space:nowrap;text-align:right}.recAmt{font-size:23px;line-height:1.15}.recAmt small{display:block;font-size:12px;color:var(--primary);font-weight:600}.recAmt.missing{color:var(--danger)}
+#status{min-height:24px;color:var(--deep);font-weight:700}
 .examples button{flex:1 1 220px}
 .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.acts button{background:#123524;color:#eef7f0;border:1px solid #2b6b4a;border-radius:10px;padding:6px 11px;font-size:13px;font-weight:700}
-.acts button.danger{color:#ff9a9a}
-.editbox{margin-top:10px;display:grid;gap:8px}
-.editbox input,.editbox select{margin-top:0;padding:10px}
-.ai{color:#7ee2a8;font-size:12px;font-weight:800}
-footer{color:#7d9a89;margin-top:34px;font-size:14px}
-dialog{background:#0d2016;color:#eef7f0;border:1px solid #2b6b4a;border-radius:20px;max-width:520px;width:92vw;padding:0}
-dialog::backdrop{background:#000a}
+.acts button{background:var(--light);color:var(--deep);border:1px solid #CFE9DC;border-radius:9px;padding:6px 11px;font-size:13px;font-weight:600}
+.acts button.danger{color:var(--danger);background:#FDECEC;border-color:#F6CFCF}
+.editbox{margin-top:10px;display:grid;gap:8px}.editbox input,.editbox select{margin-top:0;padding:10px}
+.ai{color:var(--primary);font-size:12px;font-weight:800}
+footer{color:var(--muted);margin-top:34px;font-size:13.5px;line-height:1.6}
+dialog{background:#fff;color:var(--text);border:1px solid var(--border);border-radius:18px;max-width:520px;width:92vw;padding:0;box-shadow:0 30px 70px rgba(6,78,59,.25)}
+dialog::backdrop{background:rgba(6,40,30,.45)}
 .inv{padding:28px}.inv h2{margin:0 0 4px}.inv table{width:100%;border-collapse:collapse;margin:16px 0}
-.inv td{padding:9px 4px;border-bottom:1px solid #1e4631}.inv td:last-child{text-align:right;font-weight:800}
-.inv .total{font-size:22px;color:#f2c230}
+.inv td{padding:9px 4px;border-bottom:1px solid var(--border)}.inv td:last-child{text-align:right;font-weight:700}
+.inv .total{font-size:22px;color:var(--primary)}
 .wave{display:none;justify-content:center;gap:5px;height:34px;align-items:center;margin-top:14px}
-.wave.on{display:flex}.wave i{width:5px;border-radius:99px;background:var(--gold);animation:wv .9s ease-in-out infinite}
+.wave.on{display:flex}.wave i{width:5px;border-radius:99px;background:var(--primary);animation:wv .9s ease-in-out infinite}
 .wave i:nth-child(2){animation-delay:.1s}.wave i:nth-child(3){animation-delay:.2s}.wave i:nth-child(4){animation-delay:.3s}.wave i:nth-child(5){animation-delay:.4s}.wave i:nth-child(6){animation-delay:.5s}.wave i:nth-child(7){animation-delay:.6s}
 @keyframes wv{0%,100%{height:8px}50%{height:32px}}
-#live{min-height:22px;color:var(--mint);font-style:italic}
-.langrow{max-width:420px;margin:0 auto 18px;text-align:left}.langrow label{font-weight:800;color:var(--mint);font-size:14px}.langrow select{margin-top:6px}#voiceState{min-height:20px;margin:8px 0 0}
-@media print{body{background:#fff}.wrap>*{display:none!important}dialog{position:static;border:0;max-width:100%;width:100%}
- dialog .row{display:none}.inv{color:#111}.inv td{border-color:#ccc}.inv .total{color:#111}}
-
-.wakeOn{background:#ff5a5a!important;color:#fff!important}.priceRow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #1e4631}
+#live{min-height:22px;color:var(--primary);font-style:italic}
+.langrow{max-width:460px;margin:0 auto 14px;text-align:left}.langrow label{font-weight:700;color:var(--deep);font-size:14px}.langrow select{margin-top:6px}#voiceState{min-height:20px;margin:8px 0 0}
+.wakeOn{background:var(--danger)!important;color:#fff!important;border-color:var(--danger)!important}
+.priceRow{display:flex;justify-content:space-between;gap:10px;padding:11px 2px;border-bottom:1px solid var(--border);align-items:center}
 input[type=range]{padding:0}.switchRow{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left}
-</style></head><body><div class="wrap">
-<header><div class="logo">🎙️ Lingo <span>· VoiceDesk AI</span></div><div class="badge">Sarvam Hackathon · 24–29 Dec · v2026.12.25-09:05 WAT</div></header>
-<h1>Speak it.<br><em>It's recorded.</em></h1>
-<p class="sub">For small businesses that run on voice, not typing. Say a sale, order, invoice, reminder or message — Lingo turns it into a structured record and reads it back to you.</p>
+details.card>summary{list-style:none}details.card>summary::-webkit-details-marker{display:none}
+.chart{display:flex;align-items:flex-end;gap:10px;height:170px;padding:18px 6px 0;border-bottom:2px solid var(--border)}
+.barCol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:7px;min-width:0}
+.barCol .bar{width:min(46px,80%);background:var(--primary);border-radius:8px 8px 0 0;min-height:3px;transition:height .4s}
+.barCol.today .bar{background:var(--deep)}
+.barCol .val{font-size:11.5px;font-weight:700;color:var(--deep);white-space:nowrap}
+.chartDays{display:flex;gap:10px;padding:8px 6px 0}.chartDays span{flex:1;text-align:center;font-size:12px;color:var(--muted);font-weight:600}
+.bizDate{color:var(--primary);font-weight:700;font-size:13.5px;margin:0 0 4px;text-transform:uppercase;letter-spacing:.05em}
+.voiceStatePill{display:inline-flex;align-items:center;gap:8px;background:var(--light);color:var(--deep);border:1px solid #CFE9DC;border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;margin-top:12px}
+.voiceStatePill i{width:9px;height:9px;border-radius:50%;background:var(--primary)}
+.voiceStatePill.listening i{background:var(--danger);animation:pulse 1s infinite}
+.voiceStatePill.processing i{background:var(--warn)}
+.voiceStatePill.error i{background:var(--danger)}
+.wave{display:flex;opacity:.35}.wave.on{opacity:1}
+.insightGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:20px}
+.insight{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.insight h3{margin:0 0 8px;font-size:15.5px}.insight .priceRow:last-child{border-bottom:0}
+.tableWrap{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-top:14px}
+.tableHead{display:grid;grid-template-columns:1fr auto;gap:12px;padding:13px 17px;background:var(--light);color:var(--deep);font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
+#list .rec{border:0;border-radius:0;margin:0;box-shadow:none;border-bottom:1px solid var(--border)}
+#list .rec:last-child{border-bottom:0}
+.sectionTitle{font-size:21px;margin:34px 0 4px;letter-spacing:-.01em}
+.bottomnav{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:900px){.sidebar{display:none}.wrap{padding:20px 16px 96px}.topbar{padding:12px 16px}.search{display:none}
+.bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--border);padding:8px 6px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;box-shadow:0 -6px 24px rgba(6,78,59,.10)}
+.bottomnav a{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);text-decoration:none;font-size:11px;font-weight:700;padding:5px 8px;border-radius:10px}
+.bottomnav a.active{color:var(--primary);background:var(--light)}
+.grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.mic{width:100px;height:100px}}
+@media print{body{background:#fff}.sidebar,.topbar,.bottomnav{display:none!important}.wrap>*{display:none!important}dialog{position:static;border:0;max-width:100%;width:100%}dialog .row{display:none}.inv{color:#111}.inv td{border-color:#ccc}.inv .total{color:#111}}
 
-<div class="card center">
+/* V3 premium SaaS workspaces */
+body{font-family:Inter,Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;background:#F5F7F6}
+.sidebar{background:linear-gradient(180deg,#064E3B,#053F30);box-shadow:8px 0 32px rgba(6,78,59,.14)}
+.nav a{position:relative}.nav a.active:before{content:"";position:absolute;left:-16px;top:8px;bottom:8px;width:4px;border-radius:99px;background:#7BD8AE}
+.topbar{box-shadow:0 1px 0 var(--border),0 10px 30px rgba(6,78,59,.05)}
+.wrap{max-width:1280px}
+[data-view][hidden]{display:none!important}
+.viewEnter{animation:viewIn .28s ease both}@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body[data-current-view="overview"] .wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0 22px;align-items:start}
+body[data-current-view="overview"] .welcome,body[data-current-view="overview"] .grid,body[data-current-view="overview"] .weeklyCard{grid-column:1}
+body[data-current-view="overview"] .insightGrid{grid-column:2;grid-row:1/span 3;display:flex;flex-direction:column;gap:14px;margin-top:0;position:sticky;top:92px}
+body[data-current-view="overview"] footer{grid-column:1/-1}
+.stat{border-radius:18px;padding:20px}.stat b{font-size:30px}
+.spark{display:block;width:100%;height:28px;margin:8px 0 4px}.spark polyline{fill:none;stroke:var(--primary);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.spark polygon{fill:rgba(8,127,91,.13);stroke:none}
+.stat.today .spark polyline{stroke:#7BD8AE}.stat.today .spark polygon{fill:rgba(123,216,174,.18)}
+.voiceHead{text-align:center;margin:6px auto 4px}.voiceHead h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.03em;margin:0 0 6px}.voiceHead .sub{margin:0 auto}
+.voiceCard{border-radius:22px;padding:34px 28px;box-shadow:0 24px 60px rgba(6,78,59,.12)}
+.mic{width:132px;height:132px}
+.card,.insight,.tableWrap{border-radius:18px}
+@media(max-width:1100px){body[data-current-view="overview"] .wrap{display:block}body[data-current-view="overview"] .insightGrid{position:static;margin-top:20px}}
+@media(max-width:900px){.mic{width:112px;height:112px}.voiceCard{padding:26px 18px}}
+
+/* V4 reference reconstruction */
+.sidebar{width:232px;flex-basis:232px;padding:20px 14px;background:linear-gradient(180deg,#07452F,#04382A)}
+.brand{border:0;padding-bottom:6px}.brand .mark{background:transparent;color:#35D99A;width:34px}
+.brandTag{color:#A9D8C3;font-size:12px;padding:0 8px 16px}
+.nav a{padding:10px 12px;border-radius:10px;font-size:14px}
+.promo{margin-top:26px;border:1px solid rgba(123,216,174,.35);background:rgba(255,255,255,.05);border-radius:16px;padding:18px 14px;text-align:center;color:#CDEBDC;font-size:12.5px;line-height:1.5}
+.promo b{color:#fff;display:block;font-size:15px;margin-bottom:6px}.promo button{margin-top:12px;background:#12B981;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:800;width:100%}
+.profile{margin-top:auto;display:flex;gap:10px;align-items:center;padding:14px 8px 2px;border-top:1px solid rgba(255,255,255,.12)}
+.profile .avatar{background:#E8F5EF;color:#064E3B;width:38px;height:38px}.profile b{color:#fff;display:block;font-size:14px}.profile small{color:#9CC9B6}
+.sidefoot{display:none}
+.topbar{gap:12px;padding:12px 24px;background:#FBFCFB}
+.topbar .search{margin-left:0;max-width:560px;flex:1}
+.topbar .search input{border-radius:999px;padding:11px 16px 11px 40px;background:#fff}
+.langPill,.exportBtn{border:1px solid var(--border);background:#fff;border-radius:999px;padding:9px 14px;font-weight:700}
+.exportBtn{background:#087F5B;color:#fff;border-color:#087F5B}
+.bellWrap{position:relative}.bellBadge{position:absolute;top:-4px;right:-4px;background:#E5484D;color:#fff;font-size:10px;font-weight:800;border-radius:99px;padding:1px 5px}
+body[data-current-view="overview"] .wrap{max-width:1460px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px 18px;padding:20px 24px 60px}
+body[data-current-view="overview"] .welcome,body[data-current-view="overview"] .grid,body[data-current-view="overview"] .weeklyCard,body[data-current-view="overview"] .ovBottom{grid-column:1}
+.welcome{align-items:center}.welcome h1{font-size:30px}.welcome .sub{font-size:14.5px}
+.datePill{background:#fff;border:1px solid var(--border);border-radius:12px;padding:9px 14px;font-weight:700;font-size:13.5px;white-space:nowrap}
+.grid{grid-template-columns:repeat(6,1fr);gap:12px;margin-top:4px}
+.stat{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:var(--shadow);text-align:left}
+.stat.today{background:#fff;color:var(--text)}.stat.today small{color:var(--muted)}
+.stat .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;margin-bottom:10px}
+.stat small{font-size:12.5px;color:var(--muted);font-weight:600}.stat b{font-size:24px;display:block;margin:3px 0}
+.trend{font-size:12px;font-weight:800}.trend.up{color:#087F5B}.trend.down{color:#DC5252}.trend.flat{color:var(--muted)}
+.stat .spark{height:24px;margin:6px 0 0}
+.miniStrip{grid-column:1;display:flex;gap:18px;color:var(--muted);font-size:13px;padding:0 4px}
+.miniStrip b{color:var(--text)}
+.voicePanel{grid-column:2;grid-row:1/span 5;background:linear-gradient(180deg,#07452F,#04382A);color:#DFF5EA;border-radius:20px;padding:22px;position:sticky;top:76px;align-self:start;box-shadow:0 24px 50px rgba(6,78,59,.25)}
+.voicePanel h3{color:#fff;margin:0;font-size:18px;display:flex;justify-content:space-between;align-items:center}
+.online{background:rgba(53,217,154,.18);color:#5EEAB2;font-size:11px;padding:4px 10px;border-radius:99px}
+.voicePanel p{color:#B9E2CF;font-size:13.5px}
+.ovMic{width:150px;height:150px;border-radius:50%;margin:26px auto;display:grid;place-items:center;background:radial-gradient(circle,#0B6B4A 0 42%,rgba(53,217,154,.25) 43% 62%,rgba(53,217,154,.12) 63%);border:2px solid rgba(94,234,178,.7);color:#fff;box-shadow:0 0 44px rgba(53,217,154,.45)}
+.ovWave{display:flex;gap:3px;align-items:center;justify-content:center;height:44px;margin:8px 0 18px}
+.ovWave i{width:4px;border-radius:99px;background:#35D99A;display:block}
+.readyPill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px;text-align:center;font-weight:700;color:#fff}
+.voicePanel .try{background:rgba(255,255,255,.06);border-radius:14px;padding:14px;margin-top:14px;font-size:13.5px;line-height:1.55}
+.weeklyCard{margin-top:0;padding:20px}
+.ovMid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr);gap:16px;grid-column:1}
+.ovBottom{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr) minmax(220px,1fr);gap:16px}
+.ovCard{background:#fff;border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.ovCard h3{margin:0 0 14px;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.ovCard h3 a{font-size:13px;text-decoration:none}
+.txTable{width:100%;border-collapse:collapse;font-size:13.5px}.txTable th{text-align:left;color:var(--muted);font-size:12px;padding:6px 4px;border-bottom:1px solid var(--border)}
+.txTable td{padding:9px 4px;border-bottom:1px solid #EEF3F0}
+.pillDone{background:#E8F5EF;color:#087F5B;font-weight:700;font-size:11.5px;padding:3px 9px;border-radius:99px}
+.insightRow{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #EEF3F0;font-size:13.5px;line-height:1.45}
+.insightRow:last-child{border:0}.insightRow .ic{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;font-weight:800}
+.prodBar{height:7px;background:#E8F5EF;border-radius:99px;margin:6px 0 12px}.prodBar i{display:block;height:100%;background:#087F5B;border-radius:99px}
+@media(max-width:1250px){.grid{grid-template-columns:repeat(3,1fr)}body[data-current-view="overview"] .wrap{grid-template-columns:minmax(0,1fr) 300px}}
+@media(max-width:1000px){body[data-current-view="overview"] .wrap{display:block}.voicePanel{position:static;margin:16px 0}.ovMid,.ovBottom{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.langPill{display:none}.topbar .search{display:block}.exportBtn{padding:8px 12px}.welcome h1{font-size:24px}}
+
+/* V4.1 mobile correction — final, authoritative */
+html,body{overflow-x:hidden;max-width:100%}
+.miniStrip{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0}
+.miniStrip>span{background:#fff;border:1px solid var(--border);border-radius:14px;padding:13px 16px;box-shadow:var(--shadow);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.miniStrip b{font-size:18px}
+.ovCard{overflow:hidden}.txTable{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#weeklyChart svg{max-width:100%}
+@media(max-width:900px){
+.sidebar{display:none!important}
+.app{display:block;width:100%}
+.main{width:100%;min-width:0}
+.bottomnav{display:flex!important;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--border);padding:8px 4px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;box-shadow:0 -6px 24px rgba(6,78,59,.12)}
+.bottomnav a{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);text-decoration:none;font-size:11px;font-weight:700;padding:6px 8px;border-radius:10px;min-width:52px}
+.bottomnav a.active{color:var(--primary);background:var(--light)}
+.topbar{padding:10px 14px;gap:9px}
+.topbar .search{display:block;min-width:0}
+.topbar .search input{font-size:14px;padding:10px 12px 10px 36px}
+.langPill{display:none!important}
+.exportBtn{padding:9px 13px;white-space:nowrap}
+body[data-current-view="overview"] .wrap,.wrap{display:block!important;width:100%;max-width:100%;padding:18px 14px 104px}
+.welcome h1{font-size:25px}.welcome{gap:10px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px;margin-top:16px}
+.stat{padding:16px 14px;min-width:0}
+.stat b{font-size:23px;overflow-wrap:anywhere}
+.stat small{font-size:12px;line-height:1.35;display:block;min-height:32px}
+.stat .ic{width:34px;height:34px;margin-bottom:8px}
+.miniStrip{grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.voicePanel{position:static!important;margin:16px 0;width:100%}
+.ovMic{width:132px;height:132px}
+.ovMid,.ovBottom{grid-template-columns:minmax(0,1fr)!important;gap:14px;margin-top:14px}
+.ovCard,.card,.insight{padding:18px 16px;border-radius:16px}
+.txTable{font-size:12.5px;white-space:nowrap}
+.chart{gap:5px}.chartDays{gap:5px}.chartDays span{font-size:10.5px}
+.rec{flex-wrap:wrap}.row>*{flex:1 1 140px}
+}
+@media(max-width:380px){.grid{grid-template-columns:1fr 1fr!important;gap:10px}.stat b{font-size:20px}.topbar .avatar{display:none}}
+
+/* V4.2 mobile corrections */
+.stat.today b{color:var(--text)}
+.stat.today .spark polyline{stroke:var(--primary)}
+.stat.today .spark polygon{fill:rgba(8,127,91,.13)}
+.moreSheet{display:none}
+@media(max-width:900px){
+html{scroll-padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+body[data-current-view="overview"] .wrap,.wrap{padding-bottom:calc(140px + env(safe-area-inset-bottom))!important}
+.main{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+footer{margin-bottom:24px}
+.voicePanel,.voiceCard{margin-bottom:24px}
+.grid{gap:10px;margin-top:14px}
+.stat{padding:12px}
+.stat .ic{width:30px;height:30px;margin-bottom:6px;font-size:15px}
+.stat small{min-height:28px;font-size:11.5px;line-height:1.25}
+.stat b{font-size:21px;margin:1px 0;line-height:1.15}
+.trend{font-size:11px}
+.stat .spark{height:16px;margin:4px 0 0}
+.miniStrip{gap:10px;margin-top:10px}
+.miniStrip>span{padding:11px 13px}
+.bottomnav button{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);background:none;border:0;text-decoration:none;font-size:11px;font-weight:700;padding:6px 8px;border-radius:10px;min-width:52px;font-family:inherit;cursor:pointer}
+.bottomnav button.active{color:var(--primary);background:var(--light)}
+.moreSheet{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:61;background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:0 24px 60px rgba(6,78,59,.22);padding:10px}
+.moreSheet:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.moreSheet a{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:700;font-size:14px;padding:14px;border-radius:13px;background:#F5F7F6}
+.moreSheet a.active{color:var(--primary);background:var(--light)}
+.moreSheet a svg{flex:0 0 19px;color:var(--primary)}
+}
+
+/* V5 approved-overview design system applied to all workspaces */
+.chartEmpty{text-align:center;padding:38px 18px 30px;border:1.5px dashed #CFE9DC;border-radius:16px;background:linear-gradient(180deg,#F7FCF9,#EFF8F3);margin-top:4px}
+.chartEmpty .ceIc{width:52px;height:52px;margin:0 auto 12px;border-radius:50%;background:var(--light);color:var(--primary);display:grid;place-items:center;font-size:24px}
+.chartEmpty b{display:block;font-size:16px;color:var(--deep)}
+.chartEmpty p{color:var(--muted);font-size:13.5px;margin:6px auto 14px;max-width:380px;line-height:1.55}
+.chartEmpty button{background:var(--primary);color:#fff;border:0;border-radius:11px;padding:11px 18px;font-weight:800}
+.wsHead{margin:4px 0 2px}
+.wsHead .kicker{color:var(--primary);font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;margin:0 0 4px}
+.wsHead h1{font-size:clamp(25px,3.2vw,34px);letter-spacing:-.025em;margin:0 0 6px}
+.wsHead .sub{font-size:14.5px}
+.wsStats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.wsStat{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;min-width:0}
+.wsStat .ic{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:17px}
+.wsStat small{display:block;color:var(--muted);font-weight:600;font-size:12.5px;line-height:1.3}
+.wsStat b{display:block;font-size:21px;letter-spacing:-.02em;overflow-wrap:anywhere}
+body:not([data-current-view="overview"]) .wrap{max-width:1080px}
+#voice .voiceCard,.commandsCard{max-width:880px;margin-left:auto;margin-right:auto}
+#customers .card,#inventory .card,#reports .card,.privacyCard,#settings>details.card{max-width:980px;margin-left:auto;margin-right:auto}
+#settings>details.card{padding:8px 24px 24px}
+#settings>details.card>summary{padding:16px 0 6px;font-size:17px}
+#settings .card .card{box-shadow:none;margin-top:16px}
+.card h3{letter-spacing:-.01em}
+.priceRow{padding:13px 4px}
+.rec{transition:border-color .15s,box-shadow .15s}
+.rec:hover{border-color:#CFE9DC;box-shadow:0 8px 24px rgba(6,78,59,.08)}
+.examples button{border-radius:999px;text-align:left}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #35D99A;outline-offset:2px}
+#lowStockAlert p{background:#FEF3C7;border:1px solid #FDE68A;border-radius:13px;padding:12px 14px}
+#lowStockAlert b{color:#92400E!important}
+.tableHead{background:#F0F7F3}
+@media(max-width:900px){
+.wsStats{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.wsStat{flex-direction:column;align-items:flex-start;gap:7px;padding:12px}
+.wsStat .ic{width:30px;height:30px;flex-basis:30px;font-size:14px}
+.wsStat b{font-size:17px}.wsStat small{font-size:11px}
+.wsHead h1{font-size:25px}
+.chartEmpty{padding:28px 14px 24px}
+#settings>details.card{padding:4px 16px 18px}
+}
+@media(max-width:380px){.wsStats{grid-template-columns:1fr 1fr 1fr}.wsStat b{font-size:15px}}
+</style></head><body><div class="app"><aside class="sidebar"><div class="brand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span><span><b>Lingo</b><small>VoiceDesk AI</small></span></div><div class="brandTag">Speak. Sell. Grow.</div><nav class="nav" aria-label="Main"><a href="#overview" data-nav="overview" class="active"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Overview</a><a href="#voice" data-nav="voice" class=""><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>Voice Assistant</a><a href="#sales" data-nav="sales" class=""><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Sales & Orders</a><a href="#customers" data-nav="customers" class=""><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Customers & Credit</a><a href="#inventory" data-nav="inventory" class=""><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Inventory</a><a href="#invoices" data-nav="invoices" class=""><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>Invoices & Payments</a><a href="#reports" data-nav="reports" class=""><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>Reports & Analytics</a><a href="#settings" data-nav="settings" class=""><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8 7 17M17 7l2.8-2.8"/></svg>Settings</a></nav><div class="promo"><b>Smarter Business with AI Voice</b>Your business assistant, always at your service.<button onclick="showView('voice')">Try Voice Now →</button></div><div class="profile"><span class="avatar">T</span><span><b>Tobexrail</b><small>Business Owner</small></span></div><div class="sidefoot"><b>Your business, by voice</b>Saaras hears · Sarvam-105B understands · Bulbul speaks</div></aside><div class="main"><div class="topbar"><div hidden><h2 id="viewTitle">Overview</h2><span class="crumb">Lingo · VoiceDesk AI</span></div><div class="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="globalSearch" type="search" placeholder="Search transactions, products, or customers… (Ctrl + K)" aria-label="Search records"></div><span class="bellWrap"><button class="iconbtn" aria-label="Notifications" onclick="showView('overview');document.getElementById('ovAlerts').scrollIntoView({behavior:'smooth'})"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button><span class="bellBadge" id="bellBadge">0</span></span><button class="langPill" onclick="showView('voice')">🇮🇳 Hindi ▾</button><button class="exportBtn" onclick="document.getElementById('exportCsv').click()">⬇ Export ▾</button><span class="avatar" title="Business owner">T</span></div><div class="wrap">
+<section id="overview" class="welcome" data-view="overview"><div><h1 id="greeting">Good morning, Tobexrail!</h1><p class="sub">Here's your business overview for today.</p></div><div class="datePill">📅 <span id="bizDate"></span></div><div class="badge" hidden>Sarvam Hackathon · 24–29 Dec · v2026.12.28-12:15 WAT</div></section>
+
+<div class="grid" aria-label="Business metrics" data-view="overview">
+<div class="stat today"><span class="ic" style="background:#12B981">🛒</span><small>Total Sales Today</small><b id="salesTotal">₹0</b><span class="trend flat" id="trendSales">→ 0%</span><svg class="spark" id="sparkSales" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"></svg><div hidden><small id="salesCount">0 sales</small></div></div>
+<div class="stat "><span class="ic" style="background:#2E9BE6">💳</span><small>Cash Received</small><b id="cashTotal">₹0</b><span class="trend flat" id="trendCash">→ 0%</span><svg class="spark" id="sparkCash" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"></svg><div hidden><small id="cashCount">cash only</small></div></div>
+<div class="stat "><span class="ic" style="background:#F59E0B">👥</span><small>Outstanding Credit</small><b id="creditOwedTotal">₹0</b><span class="trend flat" id="trendCredit">→ 0%</span><svg class="spark" id="sparkCredit" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"></svg><div hidden><small id="creditOwedCount">0 customers owing</small></div></div>
+<div class="stat "><span class="ic" style="background:#E5484D">⛔</span><small>Today's Losses</small><b id="lossTotal">₹0</b><span class="trend flat" id="trendLoss">→ 0%</span><svg class="spark" id="sparkLoss" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"></svg><div hidden><small id="lossCount">0 losses</small></div></div>
+<div class="stat "><span class="ic" style="background:#8B5CF6">📈</span><small>Estimated Profit</small><b id="netTotal">₹0</b><span class="trend flat" id="trendNet">→ 0%</span><div hidden><small>estimate</small></div></div>
+<div class="stat "><span class="ic" style="background:#2E9BE6">📋</span><small>Pending Orders</small><b id="orderCount">₹0</b><span class="trend flat" id="trendOrders">→ 0%</span><div hidden><small>open orders</small></div></div>
+</div>
+<div class="miniStrip" data-view="overview"><span>Expenses today <b id="expenseTotal">₹0</b> <small id="expenseCount"></small></span><span>Records <b id="recCount">0</b> all time, this device</span></div>
+
+<aside class="voicePanel" data-view="overview" aria-label="Voice Assistant panel"><h3>🎙 Voice Assistant <span class="online">● Online</span></h3><p>Speak naturally in Hindi or English</p><button class="ovMic" id="ovMic" aria-label="Open voice assistant and record"><svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></button><div class="ovWave" aria-hidden="true"><i style="height:10px"></i><i style="height:22px"></i><i style="height:34px"></i><i style="height:18px"></i><i style="height:40px"></i><i style="height:26px"></i><i style="height:14px"></i><i style="height:36px"></i><i style="height:44px"></i><i style="height:20px"></i><i style="height:30px"></i><i style="height:12px"></i><i style="height:38px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:34px"></i><i style="height:42px"></i><i style="height:18px"></i><i style="height:28px"></i><i style="height:10px"></i><i style="height:32px"></i><i style="height:20px"></i><i style="height:14px"></i><i style="height:26px"></i></div><div class="readyPill">✓ Ready to listen…</div><div class="try">💡 Try saying:<br><b>"आज कितना बिक्री हुआ?"</b><br><small>Saaras hears · Sarvam-105B understands · Bulbul v3 speaks</small></div></aside>
+<section id="voice" data-view="voice"><div class="voiceHead"><p class="bizDate">AI Voice Assistant</p><h1>Speak. Lingo records it.</h1><p class="sub">Saaras hears · Sarvam-105B understands · Bulbul speaks back.</p></div><div class="card center voiceCard">
 <div class="langrow"><label for="language">🌐 Language / भाषा / Idioma</label>
 <select id="language" aria-label="Voice language">
-<option value="en-NG">English — Nigeria</option><option value="en-IN">English — India</option>
+<option value="en-IN">English — India</option><option value="en-NG">English — Nigeria</option>
 <option value="hi-IN">हिन्दी — Hindi</option><option value="bn-IN">বাংলা — Bengali</option><option value="ta-IN">தமிழ் — Tamil</option><option value="te-IN">తెలుగు — Telugu</option><option value="mr-IN">मराठी — Marathi</option><option value="gu-IN">ગુજરાતી — Gujarati</option><option value="kn-IN">ಕನ್ನಡ — Kannada</option><option value="ml-IN">മലയാളം — Malayalam</option><option value="pa-IN">ਪੰਜਾਬੀ — Punjabi</option><option value="or-IN">ଓଡ଼ିଆ — Odia</option><option value="es-ES">Español — Spanish</option>
 <option value="fr-FR">Français — French</option><option value="ru-RU">Русский — Russian</option>
 <option value="pt-PT">Português — Portuguese</option><option value="ar-SA">العربية — Arabic</option></select>
-<p><small id="voiceState"></small></p></div>
-<button id="mic" class="mic" aria-label="Record voice">🎙️</button>
-<div class="wave" id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p id="live"></p><p id="status" role="status">Tap the mic and speak — try: “I sold five bags of rice today for 85,000 naira”</p>
+<p><small id="voiceState"></small></p>
+<label for="currency">💱 Currency</label>
+<select id="currency" aria-label="Currency"><option value="INR">₹ INR — Indian rupee</option><option value="NGN">₦ NGN — Nigerian naira</option><option value="USD">$ USD — US dollar</option></select></div>
+<button id="mic" class="mic" aria-label="Record voice"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></button>
+<div class="wave" id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="voiceStatePill" id="voiceModeState"><i></i><span>Ready</span></div><p id="live" aria-live="polite" aria-label="Live transcript"></p><p id="status" role="status" aria-live="polite">Tap the mic and speak — try: “I sold five bags of rice today for ₹4,500”</p>
+<details style="text-align:left;background:#E8F5EF;color:#172B25;border:1px solid #CFE9DC;border-radius:16px;padding:14px 16px;margin:14px 0"><summary style="font-weight:800;cursor:pointer">How to use Lingo — 30-second tutorial</summary><ol style="margin:10px 0 0;padding-left:22px;line-height:1.6"><li><b>Tap the big mic</b> and speak, for example: “I sold five bags of rice for ₹4,500.”</li><li>Pause, or tap mic again. Lingo saves it, shows a confirmation card (Save / Edit / Undo) and reads it back.</li><li>Credit: say “Rahul owes me ₹5,000”, later “Rahul paid ₹2,000” — balances update below.</li><li>Loss &amp; stock: say “I lost ₹5,000” or “I have 20 bags of rice in stock” — sales reduce matching stock.</li><li>Expense: say “I paid ₹2,000 for transport”. Ask: “How much did I sell today?”, “How much does Rahul owe me?” or “Aaj mera kitna profit hua?” Hinglish works: “Rahul ko five bags rice sell kiya, total four thousand five hundred.”</li><li>Choose your language above. Hands-free: turn it on, then say “Hey Lingo” first.</li></ol></details>
 <div class="row"><button class="ghost" id="wakeToggle">🖐️ Hands-free: OFF — say “Hey Lingo”</button></div>
-<p><small id="wakeDebug" aria-live="polite" style="color:#7ee2a8;font-style:italic">Heard: —</small></p>
+<p><small id="wakeDebug" aria-live="polite" style="color:#087F5B;font-style:italic">Heard: —</small></p>
 <p><small id="wakeState">Hands-free off. When on, this page listens for “Hey Lingo” only while open and awake. Audio is processed by your browser speech service; turn it off anytime.</small></p>
-<textarea id="text" rows="2" placeholder="…or type it here"></textarea>
+<textarea id="text" rows="2" placeholder="…or type it here" aria-label="Type a business command"></textarea>
 <div class="row"><button class="btn" id="add">Add record</button><button class="ghost" id="speakSummary">🔊 Read my day</button></div>
+<div id="confirmCard" hidden role="region" aria-label="Transaction confirmation" aria-live="polite" style="text-align:left;background:#E8F5EF;border:2px solid #087F5B;border-radius:16px;padding:14px 16px;margin-top:14px"></div>
 <div class="row examples">
-<button class="ghost ex">I sold five bags of rice today for 85,000 naira</button>
-<button class="ghost ex">New order: 20 cartons of milk for Mama Ngozi, 120k</button>
-<button class="ghost ex">Invoice Chidi for 3 packs of sugar, 45 thousand naira</button>
-<button class="ghost ex">Remind me to call the supplier tomorrow morning</button>
-</div></div>
+<button class="ghost ex">I sold five bags of rice today for ₹4,500</button>
+<button class="ghost ex">New order: 20 cartons of milk for Priya, ₹12,000</button>
+<button class="ghost ex">Rahul owes me ₹5,000</button>
+<button class="ghost ex">I lost ₹5,000</button>
+<button class="ghost ex">I have 20 bags of rice in stock</button>
+<button class="ghost ex">I paid ₹2,000 for transport</button>
+<button class="ghost ex">How much does Rahul owe me?</button>
+<button class="ghost ex">Rahul ko five bags rice sell kiya, total four thousand five hundred</button>
+<button class="ghost ex">Aaj mera kitna profit hua?</button>
+</div></div></section>
 
-<div class="card"><h3>🗣️ Simple commands — say it like this</h3>
+<div class="card commandsCard" data-view="voice"><h3>Simple commands — say it like this</h3>
 <p><small>Speak the <b>quantity + unit + goods</b>. Amount is optional if the price is saved below.</small></p>
 <p><b>Sale:</b> “I just sold five bags of rice.”<br>
-<b>Sale with amount:</b> “I sold five bags of rice for 85,000 naira.”<br>
-<b>Order:</b> “New order: twenty cartons of milk for Mama Ngozi, 120 thousand naira.”<br>
-<b>Invoice:</b> “Invoice Chidi for three packs of sugar, 45 thousand naira.”<br>
+<b>Sale with amount:</b> “I sold five bags of rice for ₹4,500.”<br>
+<b>Order:</b> “New order: twenty cartons of milk for Priya, ₹12,000.”<br>
+<b>Invoice:</b> “Invoice Rahul for three packs of sugar, ₹450.”<br>
+<b>Credit:</b> “Rahul owes me ₹5,000.” &nbsp;<b>Payment:</b> “Rahul paid ₹2,000.”<br>
+<b>Loss:</b> “I lost ₹5,000.” / “Loss of 3 bags of rice.”<br>
+<b>Inventory:</b> “I have 20 bags of rice in stock.” / “Stock count 20 bags rice.” Sales reduce matching stock automatically.<br>
+<b>Expense:</b> “I paid ₹2,000 for transport.” / “Expense rent ₹5,000.”<br>
+<b>Ask:</b> “How much did I sell today?” / “How much does Rahul owe me?” / “Aaj mera kitna profit hua?”<br>
+<b>Hinglish:</b> “Rahul ko five bags rice sell kiya, total four thousand five hundred.”<br>
+<b>Correct:</b> “Undo last.” / “Change that to ₹6,000.”<br>
 <b>Reminder:</b> “Remind me to call the supplier tomorrow morning.”<br>
-<b>Message:</b> “Send a message to Mama Ngozi: your order is ready.”<br>
-<b>Price list:</b> First add <b>bag of rice — ₦10,000</b> below. Then say “I just sold five bags of rice.” Lingo multiplies 5 × ₦10,000 = ₦50,000 and reads back: “Recorded, five bags of rice, 50,000 naira.”</p></div>
+<b>Message:</b> “Send a message to Priya: your order is ready.”<br>
+<b>Price list:</b> First add <b>bag of rice — ₹900</b> below. Then say “I just sold five bags of rice.” Lingo multiplies 5 × ₹900 = ₹4,500 and reads it back.</p></div>
 
-<div class="grid">
-<div class="stat today"><small>💰 Today's sales total</small><b id="salesTotal">₦0</b><small id="salesCount">0 sales</small></div>
-<div class="stat"><small>Orders</small><b id="orderCount">0</b><small>open orders</small></div>
-<div class="stat"><small>Records</small><b id="recCount">0</b><small>all time, this device</small></div>
+
+<div class="ovMid" data-view="overview"><div class="ovCard weeklyCard"><h3>📊 Sales Performance <span class="badge">7D</span></h3><div id="weeklyChart"></div><div class="chartDays" id="weeklyDays"></div></div>
+<div class="ovCard"><h3>💡 Business Insights</h3><div id="ovInsights"></div></div></div>
+<div class="ovBottom" data-view="overview">
+<div class="ovCard"><h3>🧾 Recent Transactions <a href="#sales" data-nav="sales">View All →</a></h3><div id="ovRecent"></div></div>
+<div class="ovCard"><h3>🏆 Top-Selling Products</h3><div id="overviewTop"><p><small>No sales yet.</small></p></div></div>
+<div class="ovCard"><h3>🔔 Alerts &amp; Notifications <a href="#reports" data-nav="reports">View All →</a></h3><div id="ovAlerts"></div><div hidden><div id="overviewLow"></div><div id="overviewOwing"></div></div></div>
 </div>
+<aside class="insightGrid" data-view="overview" hidden aria-label="Business insights"></aside>
+<section id="customers" data-view="customers"><div class="wsHead"><p class="kicker">Customers &amp; Credit</p><h1>Who owes you, at a glance</h1><p class="sub">Udhaar balances from your spoken credit and payment records.</p><div class="wsStats"><div class="wsStat"><span class="ic" style="background:#F59E0B">👥</span><span><small>Outstanding credit</small><b id="wsCreditTotal">—</b></span></div><div class="wsStat"><span class="ic" style="background:#2E9BE6">🧾</span><span><small>Customers owing</small><b id="wsCreditCount">—</b></span></div><div class="wsStat"><span class="ic" style="background:#12B981">💸</span><span><small>Payments received</small><b id="wsPaymentsTotal">—</b></span></div></div></div><div class="card"><h3>Credit balances — who owes you</h3>
+<p><small>Say “Rahul owes me ₹5,000”, then “Rahul paid ₹2,000”. Balance updates automatically.</small></p>
+<div id="creditList"><p><small>No credit balances yet.</small></p></div></div>
 
-<h2 style="margin-top:32px">Records</h2><div id="list"></div>
+</section><section id="inventory" data-view="inventory"><div class="wsHead"><p class="kicker">Inventory</p><h1>Stock on hand</h1><p class="sub">Counts update as you speak sales, losses and fresh stock counts.</p><div class="wsStats"><div class="wsStat"><span class="ic" style="background:#12B981">📦</span><span><small>Items counted</small><b id="wsStockItems">—</b></span></div><div class="wsStat"><span class="ic" style="background:#2E9BE6">🔢</span><span><small>Units on hand</small><b id="wsStockUnits">—</b></span></div><div class="wsStat"><span class="ic" style="background:#E5484D">⚠️</span><span><small>Low stock (≤5)</small><b id="wsLowCount">—</b></span></div></div></div><div class="card"><h3>Inventory — stock on hand</h3>
+<p><small>Say “I have 20 bags of rice in stock”. Each matching sale (or stock loss) reduces the count; say a new stock count anytime to reset it.</small></p>
+<div id="lowStockAlert"></div><div id="inventoryList"><p><small>No inventory counted yet. Say “I have 20 bags of rice in stock”.</small></p></div></div>
 
-<div class="card"><h3>🏷️ My price list</h3>
+</section><section id="reports" data-view="reports"><div class="wsHead"><p class="kicker">Reports &amp; Analytics</p><h1>Your day, reconciled</h1><p class="sub">Cash, credit, stock, expenses and loss — from records on this device.</p><div class="wsStats"><div class="wsStat"><span class="ic" style="background:#8B5CF6">📈</span><span><small>Estimated net today</small><b id="wsNetToday">—</b></span></div><div class="wsStat"><span class="ic" style="background:#12B981">💵</span><span><small>Cash sales today</small><b id="wsCashToday">—</b></span></div><div class="wsStat"><span class="ic" style="background:#F59E0B">🏆</span><span><small>Best seller this week</small><b id="wsBestSeller">—</b></span></div></div></div><div class="card"><h3>End-of-day reconciliation</h3>
+<p><small>Cash vs credit vs stock vs loss, from your records on this device.</small></p>
+<div id="reconList"></div>
+<div class="row"><button class="btn" id="copySummary">📋 Copy WhatsApp/text summary</button><button class="ghost" id="whatsSummary">💬 WhatsApp summary</button></div></div>
+
+</section><section id="sales" data-view="sales invoices"><span id="invoices"></span><h2 class="sectionTitle" id="salesHeading">Sales, Orders &amp; Records</h2><p><small id="salesSub">Every sale, order and record you speak, newest first.</small></p>
+<div class="row"><button class="ghost" id="exportCsv">⬇ Export CSV</button><button class="ghost" id="exportBackup">🔐 Export encrypted backup</button><button class="ghost" id="importBackup">🔓 Import backup</button><input type="file" id="backupFile" accept=".json,application/json" hidden></div>
+<p><small>Encrypted backup uses a passphrase you choose (AES-GCM). Keep the passphrase safe — without it the backup cannot be opened.</small></p>
+<div class="wsStats" style="margin-bottom:16px"><div class="wsStat"><span class="ic" style="background:#12B981">🛒</span><span><small>Sales today</small><b id="wsSalesToday">—</b></span></div><div class="wsStat"><span class="ic" style="background:#2E9BE6">📋</span><span><small>Pending orders</small><b id="wsOrders">—</b></span></div><div class="wsStat"><span class="ic" style="background:#8B5CF6">🧾</span><span><small>Records on this device</small><b id="wsRecords">—</b></span></div></div><div class="tableWrap"><div class="tableHead"><span>Recent transactions</span><span>Amount</span></div><div id="list"></div></div>
+
+</section><div class="card priceCard" data-view="sales inventory"><h3>My price list</h3>
 <p><small>Add your goods once. Then just say “I sold five bags of rice” — Lingo multiplies quantity × your price automatically.</small></p>
-<div class="row"><input id="priceName" placeholder="Goods — e.g. bag of rice"><input id="priceUnit" placeholder="Unit — bag" style="max-width:130px"><input id="priceValue" type="number" placeholder="Price ₦" style="max-width:160px"></div>
-<div class="row"><button class="btn" id="addPrice">Add price</button><button class="ghost" id="seedPrice">Use example: bag of rice — ₦10,000</button></div><div id="priceList"></div></div>
+<div class="row"><input id="priceName" placeholder="Goods — e.g. bag of rice" aria-label="Goods name"><input id="priceUnit" placeholder="Unit — bag" style="max-width:130px" aria-label="Unit"><input id="priceValue" type="number" placeholder="Price ₹" style="max-width:160px" aria-label="Price"></div>
+<div class="row"><button class="btn" id="addPrice">Add price</button><button class="ghost" id="seedPrice">Use example: bag of rice — ₹900</button><button class="ghost" id="seedKirana">🛒 Kirana mode: seed rice/dal/atta/sugar/milk prices</button></div><div id="priceList"></div></div>
 
-<div class="card"><h3>🔊 Readback voice</h3>
+<div class="wsHead" data-view="settings"><p class="kicker">Settings</p><h1>Voice, privacy &amp; Sarvam</h1><p class="sub">Your records stay on this device. Tune readback, language and your optional Sarvam key here.</p></div><div class="card privacyCard" data-view="settings"><h3>Privacy — what stays, what leaves</h3>
+<p><small><b>Stays on this device:</b> your records, price list, credit balances, inventory and voice sample (browser storage / IndexedDB), unless you export or share them.</small></p>
+<p><small><b>Your business records are stored locally on this device.</b> Export an encrypted backup regularly to protect your data.</small></p>
+<p><small><b>Leaves this device only when a voice/AI service is used:</b> microphone audio or transcript text may be sent to Sarvam (Saaras, Sarvam-105B, Bulbul) or your browser speech service for transcription, understanding and readback. Typed records with local parsing stay local. Lingo does not sell your records.</small></p></div>
+<section id="settings" data-view="settings"><details class="card"><summary style="cursor:pointer"><h3 style="display:inline">Settings — voice, sample &amp; Sarvam API</h3></summary>
+<div class="card"><h3>Readback voice</h3>
 <p><small id="ttsLabel">Readback voice for the selected language — choose male or female and pace below. Choices are saved per language.</small></p>
 <div class="row" role="radiogroup" aria-label="Readback voice gender">
 <label style="flex:1"><input type="radio" name="voiceGender" id="genderMale" value="male" style="width:auto"> 👨 <span id="genderMaleLabel">Male — Abeo</span></label>
 <label style="flex:1"><input type="radio" name="voiceGender" id="genderFemale" value="female" style="width:auto"> 👩 <span id="genderFemaleLabel">Female — Ezinne</span></label></div>
 <select id="voicePick" aria-label="Device voice"></select>
-<div class="row"><label>Pace <span id="rateValue">1.15×</span> <input id="rate" type="range" min="0.9" max="1.4" step="0.05" aria-label="Readback pace"></label><label>Pitch <input id="pitch" type="range" min="0.7" max="1.3" step="0.02"></label></div>
+<div class="row"><label>Pace <span id="rateValue">1.15×</span> <input id="rate" type="range" min="0.9" max="1.4" step="0.05" aria-label="Readback pace"></label><label>Pitch <input id="pitch" type="range" min="0.7" max="1.3" step="0.02" aria-label="Readback pitch"></label></div>
 <div class="row"><button class="ghost" id="voicePreview">▶ Preview voice</button></div>
-<h4 style="margin:18px 0 6px">🎤 My voice sample</h4>
+<h4 style="margin:18px 0 6px">My voice sample</h4>
 <p><small>Record yourself saying: <b>“Yes, I am listening.”</b> Lingo will play your real recorded voice as its greeting when it wakes. Honest limit: this is playback of your sample only — it cannot clone your voice or speak new words yet, so record details are still read by the selected language voice above. Your sample stays on this device (IndexedDB), never uploaded.</small></p>
 <label style="display:flex;gap:10px;align-items:flex-start;text-align:left"><input type="checkbox" id="sampleConsent" style="width:auto;margin-top:3px"><small>This is my own voice and I agree to store this sample only on this device. I can delete it anytime.</small></label>
 <div class="row"><button class="ghost" id="voiceSample">🎤 Record my voice sample</button><button class="ghost" id="samplePlay" disabled>▶ Play my sample</button><button class="ghost" id="sampleDelete" disabled>🗑 Delete sample</button></div>
@@ -121,18 +404,18 @@ input[type=range]{padding:0}.switchRow{display:flex;align-items:center;justify-c
 <label style="display:flex;gap:10px;align-items:center;text-align:left;margin-top:12px"><input type="checkbox" id="useSample" checked style="width:auto;margin:0"><small>Play my voice when Lingo wakes (“Hey Lingo”)</small></label>
 <p><small id="sampleNote">No voice sample saved yet.</small></p></div>
 
-<div class="card"><h3>🇮🇳 Built with Sarvam AI</h3>
+<div class="card"><h3>Built with Sarvam AI</h3>
 <p><small><b>3 Sarvam products in this app:</b> 🎧 <b>Saaras</b> speech-to-text (saaras:v3) hears your sale · 🧠 <b>Sarvam-105B</b> understands it into product, quantity and amount · 🔊 <b>Bulbul</b> text-to-speech (bulbul:v3) reads the confirmation back.</small></p>
 <p><small><b>10 Indian languages:</b> हिन्दी Hindi · বাংলা Bengali · தமிழ் Tamil · తెలుగు Telugu · मराठी Marathi · ગુજરાતી Gujarati · ಕನ್ನಡ Kannada · മലയാളം Malayalam · ਪੰਜਾਬੀ Punjabi · ଓଡ଼ିଆ Odia — plus English (India), English (Nigeria), Spanish, French, Russian, Portuguese and Arabic. Pick your language above; listening, records and readback switch together.</small></p></div>
 
-<div class="card"><h3>⚙️ Sarvam API (optional)</h3>
-<p><small>Paste your Sarvam key to unlock Saaras speech-to-text, Bulbul readback and Sarvam-105B smart parsing. Stored only in this browser, sent only to api.sarvam.ai. Without a key, your browser's built-in voice and smart local parsing still work.</small></p>
-<input id="key" type="password" placeholder="Sarvam API key (optional)" autocomplete="off">
+<div class="card"><h3>Sarvam API (optional)</h3>
+<p><small>Optional: paste your own Sarvam key for Saaras, Bulbul and Sarvam-105B. Stored only in this browser. If the site owner configured a server key, Sarvam works with no key here; otherwise browser voice + local parsing still work.</small></p>
+<input id="key" type="password" placeholder="Sarvam API key (optional)" autocomplete="off" aria-label="Sarvam API key (optional)">
 <div class="row"><button class="ghost" id="pasteKey">📋 Paste from clipboard</button><button class="ghost" id="saveKey">Save key on this device</button><button class="ghost" id="clear">Clear all records</button></div>
 <p><small id="keyState"></small></p></div>
-<footer>Lingo · VoiceDesk AI · Built for the Sarvam Year-End Hackathon · Records stay on your device · v2026.12.25-09:05 WAT</footer>
-</div>
-
+</details></section>
+<footer>Lingo · VoiceDesk AI · Built for the Sarvam Year-End Hackathon · Records stay on this device; voice/AI audio or text may go to Sarvam/browser speech when used · v2026.12.28-12:15 WAT</footer>
+</div></div></div><nav class="bottomnav" aria-label="Mobile"><a href="#overview" data-nav="overview"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Home</a><a href="#voice" data-nav="voice"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>Voice</a><a href="#sales" data-nav="sales"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Sales</a><a href="#inventory" data-nav="inventory"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Stock</a><button type="button" id="moreBtn" aria-haspopup="true" aria-expanded="false" aria-controls="moreSheet"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>More</button></nav><div class="moreSheet" id="moreSheet" hidden role="menu" aria-label="More sections"><a href="#customers" data-nav="customers" role="menuitem">Customers &amp; Credit</a><a href="#invoices" data-nav="invoices" role="menuitem">Invoices &amp; Payments</a><a href="#reports" data-nav="reports" role="menuitem">Reports &amp; Analytics</a><a href="#settings" data-nav="settings" role="menuitem">Settings</a></div>
 <dialog id="invDlg"><div class="inv" id="invBody"></div>
 <div class="row" style="padding:0 28px 24px">
 <button class="btn" id="invShare">Share invoice</button>
@@ -162,7 +445,7 @@ const LANGS={
 'pt-PT':{label:'Portuguese',sarvam:null,bulbul:false,recorded:'Registado',today:(n,t)=>`Hoje fez ${n} venda${n>1?'s':''}, num total de ${t}.`,none:'Ainda não há vendas registadas hoje.'},
 'ar-SA':{label:'Arabic',sarvam:null,bulbul:false,recorded:'تم التسجيل',today:(n,t)=>`اليوم حققت ${n} مبيعات بمبلغ إجمالي ${t}.`,none:'لا توجد مبيعات مسجلة اليوم بعد.'}};
 let currentLanguage=localStorage.getItem('vd_language');
-if(!LANGS[currentLanguage])currentLanguage='en-NG';
+if(!LANGS[currentLanguage])currentLanguage='en-IN'; /* India-first default for Sarvam judges; saved choice still wins */
 const langCfg=()=>LANGS[currentLanguage];
 /* Male/female neural readback voice for every site language. */
 const VOICES={
@@ -214,7 +497,7 @@ function spokenNumber(phrase){
 function parseAmount(t){
  const s=String(t||'').toLowerCase().replace(/(\d),(?=\d)/g,'$1');
  let best=0;
- const digitRe=/(₦|ngn|naira)?\s*(\d+(?:\.\d+)?)\s*(k|thousand|million|m)?\s*(naira|ngn)?\b/g;
+ const digitRe=/(₦|₹|ngn|naira|inr|rs\.?|rupees?)?\s*(\d+(?:\.\d+)?)\s*(k|thousand|million|m|lakh)?\s*(naira|ngn|rupees?|inr)?\b/g;
  let m;
  while((m=digitRe.exec(s))){
   const [,prefix,num,scale,suffix]=m;
@@ -224,21 +507,23 @@ function parseAmount(t){
   if(scale&&scale!=='k'&&!prefix&&!suffix&&new RegExp('^'+UNIT+'\\b').test(after))continue;
   let value=parseFloat(num);
   if(scale==='k'||scale==='thousand')value*=1000;
+  else if(scale==='lakh')value*=100000;
   else if(scale==='million'||scale==='m')value*=1000000;
   if(value>best)best=value}
  const toks=s.replace(/[^a-z\s-]/g,' ').split(/\s+/).filter(Boolean);
  for(let i=0;i<toks.length;i++){
-  if(!['thousand','million','naira'].includes(toks[i]))continue;
+  if(!['thousand','million','naira','rupee','rupees','lakh'].includes(toks[i]))continue;
   let j=i-1;const phrase=[];
   while(j>=0&&(toks[j] in words||['hundred','and','point'].includes(toks[j]))){
    phrase.unshift(toks[j]);j--}
   if(!phrase.length)continue;
   const after=toks.slice(i+1).join(' ');
-  if(toks[i]!=='naira'&&toks[i+1]!=='naira'&&new RegExp('^'+UNIT+'\\b').test(after))continue;
+  if(!['naira','rupee','rupees'].includes(toks[i])&&!['naira','rupee','rupees'].includes(toks[i+1])&&new RegExp('^'+UNIT+'\\b').test(after))continue;
   let value=spokenNumber(phrase.join(' '));
   if(value===null)continue;
   if(toks[i]==='thousand')value*=1000;
   else if(toks[i]==='million')value*=1000000;
+  else if(toks[i]==='lakh')value*=100000;
   if(value>best)best=value}
  return Math.round(best)}
 const corrections={cartoons:'cartons',cartoon:'carton',nairaa:'naira',nairas:'naira',nara:'naira',nera:'naira',nyra:'naira',niara:'naira',ricee:'rice',bagses:'bags',mamma:'mama',ngozi:'Ngozi',ngozy:'Ngozi',ngosi:'Ngozi',chidii:'Chidi',chidy:'Chidi',aishaa:'Aisha',emekaa:'Emeka',fatimaa:'Fatima',musaa:'Musa',ibrahimm:'Ibrahim',blessin:'Blessing',tunday:'Tunde',funkeh:'Funke',adaeze:'Adaeze',chiamaka:'Chiamaka',okafor:'Okafor',adeyemi:'Adeyemi',balogun:'Balogun',suppler:'supplier',supplierss:'supplier',invoise:'invoice',ordar:'order',suger:'sugar',sooger:'sugar',milkk:'milk',garry:'garri',beanss:'beans',beenz:'beans',yamm:'yam',tomatos:'tomatoes',pepperr:'pepper',cratees:'crates',bottels:'bottles',liters:'litres',dozens:'dozen',thousend:'thousand',tousand:'thousand',thausand:'thousand',thousands:'thousand',milion:'million',millions:'million',hundread:'hundred',reminda:'remind',custmer:'customer',payement:'payment',transfar:'transfer',shawama:'shawarma',chiken:'chicken',eggz:'eggs',cementt:'cement',chargar:'charger',fone:'phone'};
@@ -333,12 +618,245 @@ function confirmationMessage(r,language='en-NG',recorded='Recorded'){
  const spokenProduct=product?product[0].toLowerCase()+product.slice(1):product;
  const item=r.qty?spokenQty(r.qty)+' of '+spokenProduct:spokenProduct;
  if(language.startsWith('en')){
-  const amount=r.amount?Number(r.amount).toLocaleString('en-NG')+(language==='en-NG'?' naira':''):'';
+  const amount=r.amount?Number(r.amount).toLocaleString(language==='en-NG'?'en-NG':'en-IN')+(language==='en-NG'?' naira':language==='en-IN'?' rupees':''):'';
   if(!amount&&r.priceMissing)return 'Recorded, '+item+', no amount yet. Add the price for '+spokenProduct+' in My price list below, then say it again.';
   return 'Recorded, '+item+(amount?', '+amount:'')+'.'}
  const amount=r.amount?Number(r.amount).toLocaleString(language):'';
  return recorded+': '+item+(amount?' — '+amount:'')+'.'}
-function parseLocal(t){t=correctTranscript(t);const s=t.trim(),l=s.toLowerCase();
+/* Credit tracking + sales questions (28 Dec, pre-final). */
+function bareAmount(t){
+ const marked=parseAmount(t);if(marked)return marked;
+ const m=String(t||'').match(/(\d[\d,]*(?:\.\d+)?)\s*$/);
+ return m?Math.round(parseFloat(m[1].replace(/,/g,''))):0}
+function parseCredit(t){
+ const s=String(t||'').trim().replace(/^(?:hey|hi)\s+(?:lingo|sarvam)[,:\s]+/i,'');
+ let m=s.match(/^([A-Za-z][A-Za-z .'-]{1,40}?)\s+owes\s+me\b[\s\S]*$/i);
+ let type='credit';
+ if(!m){m=s.match(/^([A-Za-z][A-Za-z .'-]{1,40}?)\s+paid(?:\s+me)?\b[\s\S]*$/i);type='payment'}
+ if(!m)return null;
+ const amount=bareAmount(s);if(!amount)return null;
+ const customer=m[1].trim().replace(/\s+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+ if(/^(i|we|he|she|they|it)$/i.test(customer))return null;
+ return{type,product:type==='credit'?'Credit given':'Payment received',qty:null,customer,
+  amount,raw:s,at:new Date().toISOString(),
+  id:Date.now().toString(36)+Math.random().toString(36).slice(2,6)}}
+/* Loss + inventory (28 Dec, tester-requested). Inventory is derived from
+   records in order: a stock count sets the balance, matching sales and
+   stock losses reduce it, a fresh count resets it. Undo/Edit/Delete of a
+   record therefore corrects stock automatically. */
+function titleCaseWords(x){return String(x||'').trim().replace(/\s+/g,' ')
+ .replace(/\b\w/g,c=>c.toUpperCase())}
+function stripAmountPhrases(x){
+ return String(x||'')
+  .replace(/\b(?:worth|for|at)\s+(?:₦|₹|ngn|inr|rs\.?)?\s*\d[\d,]*(?:\.\d+)?\s*(?:k|thousand|million|m|lakh)?\s*(?:naira|ngn|rupees?|inr)?\b/gi,' ')
+  .replace(/(?:[₦₹]|\b(?:ngn|inr|rs\.?))\s*\d[\d,]*(?:\.\d+)?\s*(?:k|thousand|million|m|lakh)?\b/gi,' ')
+  .replace(/\b\d[\d,]*(?:\.\d+)?\s*(?:k|thousand|million|m|lakh)?\s*(?:naira|ngn|rupees?|inr)\b/gi,' ')
+  .replace(new RegExp('\\b(?:'+NUMWORD+'|hundred|and|point|[\\s-])+\\s*(?:thousand|million|lakh)\\s*(?:naira|rupees?)?\\b','gi'),' ')
+  .replace(/\b\d[\d,]*(?:\.\d+)?\b/g,' ')}
+function parseLoss(t){
+ const s=String(t||'').trim().replace(/^(?:hey|hi)\s+(?:lingo|sarvam)[,:\s]+/i,'');
+ const l=s.toLowerCase();
+ if(!/\b(?:lost|loss|losses)\b/.test(l))return null;
+ if(/\b(?:how much|what).*\b(?:lost|loss)\b/.test(l))return null; /* a question, not a record */
+ const q=parseQuantity(l);
+ const amount=bareAmount(s);
+ if(!amount&&!q)return null; /* "I lost my phone" alone is not a business loss record */
+ let rest=' '+s+' ';
+ rest=rest.replace(/\b(?:i|we)\s+(?:have\s+|has\s+|just\s+)?lost\b/i,' ')
+  .replace(/\b(?:i|we)\s+(?:made|recorded|have|has)\s+(?:a\s+|the\s+|total\s+)?loss(?:es)?\s*(?:of|:)?\b/i,' ')
+  .replace(/\b(?:made|record|recording|a|the|total)?\s*loss(?:es)?\s*(?:of|:)?\b/i,' ')
+  .replace(/\blost\b/i,' ');
+ if(q)rest=rest.replace(new RegExp('\\b'+q.raw.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*(?:of\\s+)?','i'),' ');
+ rest=stripAmountPhrases(rest)
+  .replace(/\b(?:today|yesterday|this morning|this afternoon|this evening|worth|money|cash|inr|ngn|naira|rupees?)\b/gi,' ')
+  .replace(/^\s*(?:on|from|in|to|of)\s+/i,' ')
+  .replace(/\s+/g,' ').replace(/^[\s,.:;-]+/,'').replace(/[\s,.:;-]+$/,'').trim();
+ let product;
+ if(rest&&!/^(?:a|an|the)$/i.test(rest))product=titleCaseWords(cleanSpokenProduct(rest)||rest);
+ else product=q?'Stock loss':'Money lost';
+ return{type:'loss',product,qty:q?q.text:null,customer:null,
+  amount,raw:s,at:new Date().toISOString(),
+  id:Date.now().toString(36)+Math.random().toString(36).slice(2,6)}}
+function parseInventory(t){
+ const s=String(t||'').trim().replace(/^(?:hey|hi)\s+(?:lingo|sarvam)[,:\s]+/i,'');
+ const l=s.toLowerCase();
+ if(!/\b(?:stock|inventory)\b/.test(l))return null;
+ const q=parseQuantity(l);if(!q)return null;
+ let rest=' '+s+' ';
+ rest=rest.replace(new RegExp('\\b'+q.raw.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*(?:of\\s+)?','i'),' ');
+ rest=rest
+  .replace(/\b(?:stock|inventory)\s*(?:count|check|level|is|:)?\b/gi,' ')
+  .replace(/\b(?:i|we)\s+(?:have|has|got|counted|count)\b/gi,' ')
+  .replace(/\b(?:in|on|left|remaining|available|now|today)\b/gi,' ')
+  .replace(/\s+/g,' ').replace(/^[\s,.:;-]+/,'').replace(/[\s,.:;-]+$/,'').trim();
+ const product=rest?titleCaseWords(cleanSpokenProduct(rest)||rest):'Stock';
+ return{type:'inventory',product,qty:q.text,customer:null,
+  amount:0,raw:s,at:new Date().toISOString(),
+  id:Date.now().toString(36)+Math.random().toString(36).slice(2,6)}}
+function inventoryUnit(qty){
+ const m=String(qty||'').match(/^[\d.]+\s+(.+)$/);if(!m)return '';
+ let u=m[1].trim().toLowerCase();
+ if(u.length>3&&u.endsWith('s')&&!u.endsWith('ss'))u=u.slice(0,-1);
+ return u}
+function inventoryQtyValue(qty){
+ const m=String(qty||'').match(/^([\d.]+)\s+/);return m?parseFloat(m[1]):null}
+function inventoryKey(product,qty){
+ const unit=inventoryUnit(qty);
+ const toks=String(product||'').toLowerCase().normalize('NFKD')
+  .replace(/[^\p{L}\p{N}\s-]/gu,' ').split(/[\s-]+/).filter(Boolean)
+  .filter(w=>!['of','the','a','an','bag','carton','pack','crate','sack','bottle','litre','liter','dozen','piece','plate','cup','kg','box','tin','can','loaf','wrap','bundle','unit','item'].includes(w))
+  .map(w=>w.length>3&&w.endsWith('s')&&!w.endsWith('ss')?w.slice(0,-1):w)
+  .sort();
+ return unit+'|'+toks.join(' ')}
+function computeInventory(list){
+ const map=new Map();
+ for(const r of (list||[])){
+  const value=inventoryQtyValue(r.qty);
+  if(value===null||!r.qty)continue;
+  const key=inventoryKey(r.product,r.qty);
+  if(r.type==='inventory'){
+   map.set(key,{key,product:r.product,qty:value,unit:inventoryUnit(r.qty),at:r.at})}
+  else if((r.type==='sale'||r.type==='loss')&&map.has(key)){
+   const item=map.get(key);item.qty-=value;item.at=r.at}}
+ return [...map.values()].sort((a,b)=>String(a.product).localeCompare(String(b.product)))}
+
+/* Judge polish (28 Dec): corrections, reconciliation, invoice IDs,
+   negative-stock warning, encrypted backup crypto. Pure/DOM-free so the
+   regression tests exercise the real code. */
+function parseCorrectionCommand(t){
+ const s=String(t||'').trim().replace(/^(?:hey|hi)\s+(?:lingo|sarvam)[,:\s]+/i,'').replace(/[.!]+$/,'');
+ if(/^(?:undo|delete|cancel|remove)(?:\s+(?:the\s+)?(?:last|that|previous))?(?:\s+(?:record|sale|entry))?$/i.test(s))
+  return{action:'undo'};
+ const m=s.match(/^(?:change|correct|update|make)\s+(?:that|it|the\s+last(?:\s+(?:record|amount|sale))?|last\s+amount)(?:\s+amount)?\s+(?:to\s+)?(.+)$/i);
+ if(m){const amount=bareAmount(m[1])||parseAmount(m[1]);
+  if(amount>0)return{action:'changeAmount',amount}}
+ return null}
+function reconciliation(list,todayStr){
+ const today=todayStr||new Date().toDateString();
+ const isToday=r=>new Date(r.at).toDateString()===today;
+ const sum=(type,onlyToday)=> (list||[]).filter(r=>r.type===type&&(!onlyToday||isToday(r)))
+  .reduce((a,r)=>a+Number(r.amount||0),0);
+ const balances={};
+ (list||[]).forEach(r=>{if(r.customer&&(r.type==='credit'||r.type==='payment'))
+  balances[r.customer]=(balances[r.customer]||0)+(r.type==='credit'?1:-1)*Number(r.amount||0)});
+ const owing=Object.entries(balances).filter(([,v])=>v>0);
+ const stock=computeInventory(list||[]);
+ return{cashSalesToday:sum('sale',true),salesCountToday:(list||[]).filter(r=>r.type==='sale'&&isToday(r)).length,
+  creditGivenToday:sum('credit',true),paymentsToday:sum('payment',true),
+  creditOwed:owing.reduce((a,[,v])=>a+v,0),owingCustomers:owing.length,
+  lossToday:sum('loss',true),expensesToday:sum('expense',true),
+  expensesCountToday:(list||[]).filter(r=>r.type==='expense'&&isToday(r)).length,
+  estimatedNetToday:sum('sale',true)+sum('payment',true)-sum('expense',true)-sum('loss',true),
+  lowStock:stock.filter(x=>x.qty<=5),bestSellerWeek:weeklyBestSeller(list,todayStr?new Date(todayStr):undefined),stockItems:stock.length,
+  stockUnits:stock.reduce((a,x)=>a+Math.max(0,x.qty),0),stock}}
+function invoiceSeq(r){const m=String(r?.invoiceNo||'').match(/(\d+)$/);return m?Number(m[1]):0}
+function ensureInvoiceIds(list){
+ let next=Math.max(0,...(list||[]).map(invoiceSeq)),assigned=0;
+ for(const r of (list||[])){
+  if(['sale','order','invoice'].includes(r.type)&&!r.invoiceNo){
+   r.invoiceNo='INV-'+String(++next).padStart(4,'0');assigned++}}
+ return assigned}
+function negativeStockWarning(list,r){
+ if(!r||!['sale','loss'].includes(r.type)||!r.qty)return null;
+ const value=inventoryQtyValue(r.qty);if(value===null)return null;
+ const item=computeInventory(list||[]).find(x=>x.key===inventoryKey(r.product,r.qty));
+ if(!item||value<=item.qty)return null;
+ const verb=r.type==='loss'?'Lost':'Sold';
+ return '⚠️ Stock warning: '+verb.toLowerCase()+' '+r.qty+' of '+String(r.product).toLowerCase()+
+  ', only '+Math.max(0,item.qty)+' '+item.unit+(item.qty===1?'':'s')+' counted.'}
+const b64encode=bytes=>{let bin='';const u=new Uint8Array(bytes);
+ for(let i=0;i<u.length;i+=8192)bin+=String.fromCharCode(...u.subarray(i,i+8192));
+ return btoa(bin)};
+const b64decode=str=>Uint8Array.from(atob(str),c=>c.charCodeAt(0));
+async function backupKey(passphrase,salt){
+ const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(passphrase),
+  'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},
+  base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function encryptBackupData(data,passphrase){
+ const salt=crypto.getRandomValues(new Uint8Array(16));
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const key=await backupKey(passphrase,salt);
+ const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,
+  new TextEncoder().encode(JSON.stringify(data)));
+ return{app:'lingo-voicedesk',kind:'encrypted-backup',version:1,
+  exportedAt:new Date().toISOString(),kdf:'PBKDF2-SHA256-150000',cipher:'AES-GCM-256',
+  salt:b64encode(salt),iv:b64encode(iv),data:b64encode(cipher)}}
+async function decryptBackupData(envelope,passphrase){
+ if(!envelope||envelope.app!=='lingo-voicedesk'||envelope.kind!=='encrypted-backup')
+  throw new Error('Not a Lingo encrypted backup file.');
+ const key=await backupKey(passphrase,b64decode(envelope.salt));
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64decode(envelope.iv)},
+  key,b64decode(envelope.data));
+ return JSON.parse(new TextDecoder().decode(plain))}
+function parseExpense(t){
+ const s=String(t||'').trim().replace(/^(?:hey|hi)\s+(?:lingo|sarvam)[,:\s]+/i,'').replace(/[.!]+$/,'');
+ const l=s.toLowerCase();
+ if(/\bhow much\b/.test(l))return null;
+ let product=null;
+ let m=s.match(/^(?:i|we)\s+(?:paid|spent)\s+(.+?)\s+for\s+(.+)$/i);
+ if(m&&bareAmount(m[1]))product=m[2];
+ if(!product){m=s.match(/^(?:expense|expenses)\s*:?\s+(.+)$/i);
+  if(m)product=stripAmountPhrases(m[1]).replace(/\b(?:today|rupees?|naira|dollars?|inr|ngn|usd)\b/gi,' ')}
+ if(!product){m=s.match(/^(?:i|we)\s+spent\s+(.+?)\s+on\s+(.+)$/i);
+  if(m&&bareAmount(m[1]))product=m[2]}
+ if(!product)return null;
+ const amount=bareAmount(s)||parseAmount(s)||(()=>{const n=s.match(/\d[\d,]*(?:\.\d+)?/);return n?Math.round(parseFloat(n[0].replace(/,/g,''))):0})();if(!amount)return null;
+ product=titleCaseWords(String(product).replace(/\s+/g,' ').replace(/^[\s,.:;-]+/,'').replace(/[\s,.:;-]+$/,'').trim());
+ if(!product||/^(?:me|him|her|them)$/i.test(product))return null;
+ return{type:'expense',product,qty:null,customer:null,amount,raw:s,
+  at:new Date().toISOString(),id:Date.now().toString(36)+Math.random().toString(36).slice(2,6)}}
+function parseCustomerBalanceQuestion(t){
+ const s=String(t||'').trim().replace(/[?.!]+$/,'');
+ let m=s.match(/^how much does\s+(.+?)\s+owe(?:\s+me)?$/i)
+  ||s.match(/^what(?:'s| is)\s+(.+?)(?:'s)?\s+balance$/i)
+  ||s.match(/^(.+?)(?:'s)?\s+balance$/i);
+ if(!m)return null;
+ const name=titleCaseWords(m[1].replace(/\s+/g,' ').trim());
+ if(!name||/^(?:i|we|he|she|they|it|today|this week)$/i.test(name))return null;
+ return name}
+function customerBalance(list,name){
+ const key=String(name||'').trim().toLowerCase();let balance=0,found=false;
+ (list||[]).forEach(r=>{if(r.customer&&String(r.customer).trim().toLowerCase()===key
+  &&(r.type==='credit'||r.type==='payment')){found=true;
+  balance+=(r.type==='credit'?1:-1)*Number(r.amount||0)}});
+ return{found,balance}}
+function parseSalesQuestion(t){
+ const l=String(t||'').toLowerCase();
+ if(!/\b(how much|total|sales?)\b/.test(l)||!/\b(sell|sold|sales?)\b/.test(l))return null;
+ if(/\b(this week|week)\b/.test(l))return 'week';
+ if(/\b(today|day)\b/.test(l))return 'today';
+ return null}
+const KIRANA_ITEMS=[{name:'bag of rice',unit:'bag',price:900},{name:'dal',unit:'kg',price:120},{name:'atta',unit:'kg',price:45},{name:'sugar',unit:'kg',price:45},{name:'milk',unit:'litre',price:30}];
+function parseHinglishSale(t){
+ const s=String(t||'').trim().replace(/^(?:hey|hi)\s+(?:lingo|sarvam)[,:\s]+/i,'').replace(/[.!]+$/,'');
+ const m=s.match(/^([A-Za-z][A-Za-z .'-]{1,40}?)\s+ko\s+(.+?)\s+(?:sell\s+kiya|becha|bech\s+diya|diya)(?:\s*,?\s*total\s+(.+))?$/i);
+ if(!m)return null;
+ const q=parseQuantity(m[2].toLowerCase());
+ let product=m[2];
+ if(q)product=product.replace(new RegExp('\\b'+q.raw.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*(?:of\\s+)?','i'),' ');
+ product=titleCaseWords(cleanSpokenProduct(product).replace(/\s+/g,' ').trim());
+ if(!product)return null;
+ let amount=0;
+ if(m[3]){const phrase=m[3].replace(/\b(?:rupees?|rs\.?|inr)\b/gi,' ').replace(/[₹,]/g,' ').trim();
+  amount=/^\d/.test(phrase)?bareAmount(phrase):(spokenNumber(phrase)||parseAmount(m[3])||0)}
+ return{type:'sale',product,qty:q?q.text:null,customer:titleCaseWords(m[1]),amount:Math.round(amount),raw:s,
+  at:new Date().toISOString(),id:Date.now().toString(36)+Math.random().toString(36).slice(2,6)}}
+function parseProfitQuestion(t){
+ const l=String(t||'').toLowerCase();
+ if(!/\bprofit\b/.test(l))return null;
+ if(/\b(aaj|kitna|hua|mera)\b/.test(l))return 'hinglish';
+ if(/\b(how much|today|what)\b/.test(l))return 'english';
+ return null}
+function weeklyBestSeller(list,now){
+ const ref=now?new Date(now):new Date();const start=new Date(ref);start.setHours(0,0,0,0);
+ start.setDate(start.getDate()-((ref.getDay()+6)%7));
+ const map=new Map();
+ (list||[]).filter(r=>r.type==='sale'&&new Date(r.at)>=start).forEach(r=>{
+  const product=titleCaseWords(r.product||'Item');const key=product.toLowerCase();
+  const cur=map.get(key)||{product,amount:0,count:0};cur.amount+=Number(r.amount||0);cur.count++;map.set(key,cur)});
+ return [...map.values()].sort((a,b)=>b.amount-a.amount||b.count-a.count)[0]||null}
+function parseLocal(t){t=correctTranscript(t);const hinglish=parseHinglishSale(t);if(hinglish)return hinglish;const expense=parseExpense(t);if(expense)return expense;const credit=parseCredit(t);if(credit)return credit;const loss=parseLoss(t);if(loss)return loss;const inventory=parseInventory(t);if(inventory)return inventory;const s=t.trim(),l=s.toLowerCase();
  let type='note';
  /* Explicit command first: a message saying "your order is ready"
     is a message, not an order. */
@@ -356,12 +874,12 @@ function parseLocal(t){t=correctTranscript(t);const s=t.trim(),l=s.toLowerCase()
  let product=cleanSpokenProduct(s);
  if(q)product=product.replace(new RegExp('\\b'+q.raw.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*(?:of\\s+)?','i'),' ');
  product=product
-  .replace(/\b(?:for|at)\s+(?:₦|ngn|naira)?\s*\d[\d,]*(?:\.\d+)?\s*(?:k|thousand|million|m)?\s*(?:naira|ngn)?\b/gi,' ')
+  .replace(/\b(?:for|at)\s+(?:₦|₹|ngn|naira|rupees?)?\s*\d[\d,]*(?:\.\d+)?\s*(?:k|thousand|million|m)?\s*(?:naira|ngn|rupees?)?\b/gi,' ')
   .replace(new RegExp('\\b(?:for|at)\\s+(?:'+NUMWORD+'|hundred|and|point|\\s|-)+\\s+(?:thousand|million|naira)\\b','gi'),' ')
   .replace(new RegExp('(?:^|[,;]\\s*)(?:'+NUMWORD+'|hundred|and|point|\\s|-)+\\s+(?:thousand|million)(?:\\s+naira)?\\b','gi'),' ')
   .replace(new RegExp('(?:^|[,;]\\s*)(?:'+NUMWORD+'|hundred|and|\\s|-)+\\s+naira\\b','gi'),' ')
-  .replace(/\b(?:₦|ngn)\s*\d[\d,]*(?:\.\d+)?\b/gi,' ')
-  .replace(/\b\d[\d,]*(?:\.\d+)?\s*(?:k|thousand|million)(?:\s+(?:naira|ngn))?\b|\b\d[\d,]*(?:\.\d+)?\s+(?:naira|ngn)\b/gi,' ');
+  .replace(/\b(?:₦|₹|ngn)\s*\d[\d,]*(?:\.\d+)?\b/gi,' ')
+  .replace(/\b\d[\d,]*(?:\.\d+)?\s*(?:k|thousand|million)(?:\s+(?:naira|ngn|rupees?))?\b|\b\d[\d,]*(?:\.\d+)?\s+(?:naira|ngn|rupees?)\b/gi,' ');
  if(customer)product=product
   .replace(new RegExp('\\b(?:for|to)\\s+'+customer.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i'),' ')
   .replace(new RegExp('^'+customer.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s+(?:for\\s+)?','i'),' ');
@@ -394,7 +912,7 @@ function recentFragmentMatch(t,recentRecords,now=Date.now()){
  return null}
 /* A voice NOTE needs an action verb or an amount. Bare product fragments
    ("bags of rice") are recognition leftovers, not records. */
-const RECORD_VERB_RE=/\b(sold|sell|sells|sale|bought|buy|buys|order|ordered|invoice|invoiced|remind|reminder|message|tell|send|sent|call|called|pay|paid|payment|receive|received|deliver|delivered|delivery|collect|collected|return|returned|refund|refunded|stock|count|check|write|note|remember|add|record|give|gave|take|took|bring|brought|keep|kept|need|needs|want|wants|finish|finished|start|started|meet|meeting|visit|go|going|come|coming)\b/i;
+const RECORD_VERB_RE=/\b(sold|sell|sells|sale|lost|loss|bought|buy|buys|order|ordered|invoice|invoiced|remind|reminder|message|tell|send|sent|call|called|pay|paid|payment|receive|received|deliver|delivered|delivery|collect|collected|return|returned|refund|refunded|stock|count|check|write|note|remember|add|record|give|gave|take|took|bring|brought|keep|kept|need|needs|want|wants|finish|finished|start|started|meet|meeting|visit|go|going|come|coming)\b/i;
 function hasVerbOrAmount(t){
  return parseAmount(t)>0||RECORD_VERB_RE.test(String(t||''))}
 /* PARSE-LOGIC-END */
@@ -423,19 +941,19 @@ function getKey(){
 let lastSarvamError='';
 function cleanProduct(x){const p=cleanSpokenProduct(x);return p?p[0].toUpperCase()+p.slice(1):p}
 async function parseSmart(t){t=correctTranscript(t);
- const key=getKey();if(!key)return null;
+ const key=getKey(); /* no personal key: try server proxy /api/sarvam, fall back local */
  lastSarvamError='';
  const body={model:'sarvam-105b',temperature:0,max_tokens:800,reasoning_effort:null,messages:[
-    {role:'system',content:`You parse spoken small-business records in ${langCfg().label} into JSON only, no markdown. Preserve product and customer names in the spoken language. Product must be item only, never include currency words like naira. Nigerian English: "sought/sort" before a quantity means sold; "bags of price" means bags of rice; "cartoons" means cartons. Quantity is never money: "10 bags" has amount 0 unless naira, k, thousand or million is spoken. Schema: {"type":"sale|order|invoice|reminder|message|note","product":"short item or task","qty":"e.g. 5 bags or null","customer":"name or null","amount":number, 0 if none}. "120k"=120000, "45 thousand naira"=45000.`},
+    {role:'system',content:`You parse spoken small-business records in ${langCfg().label} into JSON only, no markdown. Preserve product and customer names in the spoken language. Product must be item only, never include currency words like naira. Nigerian English: "sought/sort" before a quantity means sold; "bags of price" means bags of rice; "cartoons" means cartons. Quantity is never money: "10 bags" has amount 0 unless naira, k, thousand or million is spoken. Schema: {"type":"sale|order|invoice|credit|payment|expense|loss|inventory|reminder|message|note","product":"short item or task","qty":"e.g. 5 bags or null","customer":"name or null","amount":number, 0 if none}. "120k"=120000, "45 thousand naira"=45000.`},
     {role:'user',content:t}]};
- for(const url of ['https://api.sarvam.ai/v2/chat/completions','https://api.sarvam.ai/v1/chat/completions']){
+ for(const url of key?['https://api.sarvam.ai/v2/chat/completions','https://api.sarvam.ai/v1/chat/completions']:['/api/sarvam']){
   const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),20000);
   try{
    const r=await fetch(url,{method:'POST',signal:ctrl.signal,
     /* Official auth: api-subscription-key header (preferred). Bearer is only
        an alternative for OpenAI tooling; sending both can be rejected. */
-    headers:{'Content-Type':'application/json','api-subscription-key':key},
-    body:JSON.stringify(body)});
+    headers:key?{'Content-Type':'application/json','api-subscription-key':key}:{'Content-Type':'application/json'},
+    body:JSON.stringify(key?body:{action:'chat',messages:body.messages})});
    const j=await r.json().catch(()=>({}));
    if(!r.ok){const code=j.error?.code||'';
     lastSarvamError='Sarvam '+r.status+(code?' '+code:'')+': '+(j.error?.message||j.message||'request failed');
@@ -456,7 +974,7 @@ async function parseSmart(t){t=correctTranscript(t);
    const amount=english?parseAmount(t):(Number(parsed.amount)||0);
    let product=cleanProduct(parsed.product);
    if(english&&/\b(sought|sort|price|cartoons|sold|just)\b/i.test(product))product=local.product;
-   return{type:['sale','order','invoice','reminder','message','note'].includes(parsed.type)&&parsed.type!=='note'?parsed.type:local.type,
+   return{type:['sale','order','invoice','credit','payment','expense','loss','inventory','reminder','message','note'].includes(parsed.type)&&parsed.type!=='note'?parsed.type:local.type,
     product:product||local.product,
     qty:local.qty||(parsed.qty?String(parsed.qty):null),
     customer:local.customer||(parsed.customer?String(parsed.customer):null),
@@ -467,7 +985,12 @@ async function parseSmart(t){t=correctTranscript(t);
  return null}
 let records=JSON.parse(localStorage.getItem('vd_records')||'[]');
 records.forEach((r,i)=>{if(!r.id)r.id='legacy'+i});
-const fmt=n=>'₦'+Number(n||0).toLocaleString('en-NG');
+const CURRENCIES={INR:{symbol:'₹',locale:'en-IN',word:'rupees'},NGN:{symbol:'₦',locale:'en-NG',word:'naira'},USD:{symbol:'$',locale:'en-US',word:'dollars'}};
+let currentCurrency=localStorage.getItem('vd_currency');
+if(!CURRENCIES[currentCurrency])currentCurrency=currentLanguage==='en-NG'?'NGN':'INR';
+const currencyCfg=()=>CURRENCIES[currentCurrency];
+const currencySymbol=()=>currencyCfg().symbol;
+const fmt=n=>currencySymbol()+Number(n||0).toLocaleString(currencyCfg().locale);
 const save=()=>localStorage.setItem('vd_records',JSON.stringify(records));
 /* PRICE-LOGIC-START */
 const PRICE_UNITS=['bag','carton','pack','crate','sack','bottle','litre','liter','dozen','piece','plate','cup','kg','gram','box','tin','can','loaf','wrap','bundle','unit','each','item'];
@@ -483,7 +1006,7 @@ function normalizePriceUnit(unit,name){
   return priceUnitOf(name)||'unit';
  return priceUnitOf(raw)||raw.replace(/^per\s+/,'')}
 function normalizePriceEntry(x){
- const price=Number(String(x?.price??'').replace(/[₦,\s]/g,''));
+ const price=Number(String(x?.price??'').replace(/[₦₹,\s]/g,''));
  const name=String(x?.name||'').trim();
  if(!name||!Number.isFinite(price)||price<=0)return null;
  return{name,unit:normalizePriceUnit(x?.unit,name),price}}
@@ -491,8 +1014,8 @@ function loadPrices(){try{const raw=JSON.parse(localStorage.getItem('vd_prices')
  return Array.isArray(raw)?raw.map(normalizePriceEntry).filter(Boolean):[]}catch(e){return[]}}
 let prices=loadPrices();
 const savePrices=()=>localStorage.setItem('vd_prices',JSON.stringify(prices));
-function renderPrices(){$('priceList').innerHTML=prices.length?prices.map((x,i)=>`<div class="priceRow"><span><b>${esc(x.name)}</b> <small>per ${esc(normalizePriceUnit(x.unit,x.name))}</small></span><span class="amt">${fmt(x.price)} <button class="ghost" data-price-del="${i}" style="padding:4px 10px">✕</button></span></div>`).join(''):'<p><small><b>No price saved yet.</b> Add “bag of rice”, unit “bag”, price 10000 — or tap the example button above. Without a saved price, a sale records ₦0.</small></p>'}
-function applyPrice(r){if(!['sale','order','invoice'].includes(r.type))return r;
+function renderPrices(){$('priceList').innerHTML=prices.length?prices.map((x,i)=>`<div class="priceRow"><span><b>${esc(x.name)}</b> <small>per ${esc(normalizePriceUnit(x.unit,x.name))}</small></span><span class="amt">${fmt(x.price)} <button class="ghost" data-price-del="${i}" style="padding:4px 10px">✕</button></span></div>`).join(''):'<p><small><b>No price saved yet.</b> Add “bag of rice”, unit “bag”, price 900 — or tap the example button above. Without a saved price, a sale records ₹0.</small></p>'}
+function applyPrice(r){if(!['sale','order','invoice','loss'].includes(r.type))return r;
  if(r.amount){r.priceMissing=false;return r}
  const hayTokens=new Set(priceTokens((r.product||'')+' '+(r.raw||'')));
  const qtyUnit=priceUnitOf(r.qty||'');
@@ -513,22 +1036,64 @@ function applyPrice(r){if(!['sale','order','invoice'].includes(r.type))return r;
  r.priceNote=`${q} × ${fmt(hit.price)} (${hit.name})`;return r}
 /* PRICE-LOGIC-END */
 let editingId=null;
-function render(){const today=new Date().toDateString();
+function render(){renderWeeklyChart();const today=new Date().toDateString();
+ if(ensureInvoiceIds(records))save();
+ const recon=reconciliation(records,today);
+ $('cashTotal').textContent=fmt(recon.cashSalesToday);
+ $('cashCount').textContent=recon.salesCountToday+' cash sale'+(recon.salesCountToday===1?'':'s')+' today · credit excluded';
+ $('creditOwedTotal').textContent=fmt(recon.creditOwed);
+ $('creditOwedCount').textContent=recon.owingCustomers+' customer'+(recon.owingCustomers===1?'':'s')+' owing';
+ $('reconList').innerHTML=[['💵 Cash sales today',fmt(recon.cashSalesToday)],
+  ['🤝 Credit given today',fmt(recon.creditGivenToday)],
+  ['💸 Payments received today',fmt(recon.paymentsToday)],
+  ['📒 Credit still owed',fmt(recon.creditOwed)+' ('+recon.owingCustomers+' owing)'],
+  ['📦 Stock on hand',recon.stockItems+' item'+(recon.stockItems===1?'':'s')+' · '+recon.stockUnits+' units'],
+  ['🧾 Expenses today',fmt(recon.expensesToday)],
+  ['📉 Loss today',fmt(recon.lossToday)],
+  ['📊 Estimated net today',fmt(recon.estimatedNetToday)+' (estimate)'],
+  ['🏆 Best seller this week',recon.bestSellerWeek?recon.bestSellerWeek.product+' · '+fmt(recon.bestSellerWeek.amount)+' ('+recon.bestSellerWeek.count+' sale'+(recon.bestSellerWeek.count===1?'':'s')+')':'none yet'],
+  ['⚠️ Low stock (≤5)',recon.lowStock.length?recon.lowStock.map(x=>x.product+' '+Math.max(0,x.qty)+' '+x.unit+(x.qty===1?'':'s')).join(', '):'none']]
+  .map(([k,v])=>`<div class="priceRow"><span>${k}</span><span class="amt">${esc(v)}</span></div>`).join('');
+ $('bizDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const topMap={};records.filter(r=>r.type==='sale').forEach(r=>{const k=String(r.product||'Item');topMap[k]=(topMap[k]||0)+Number(r.amount||0)});
+ const top=Object.entries(topMap).sort((a,b)=>b[1]-a[1]).slice(0,4);
+ $('overviewTop').innerHTML=top.length?top.map(([k,v])=>`<div class="priceRow"><span><b>${esc(k)}</b></span><span class="amt">${fmt(v)}</span></div>`).join(''):'<p><small>No sales yet. Speak your first sale above.</small></p>';
+ $('overviewLow').innerHTML=recon.lowStock.length?recon.lowStock.map(x=>`<div class="priceRow"><span><b>${esc(x.product)}</b></span><span class="amt">${Math.max(0,x.qty)} ${esc(x.unit)}${x.qty===1?'':'s'} left</span></div>`).join(''):'<p><small>No low stock. Stock alerts appear at 5 or fewer.</small></p>';
+ const owingTop=Object.entries(records.reduce((a,r)=>{if(r.customer&&(r.type==='credit'||r.type==='payment'))a[r.customer]=(a[r.customer]||0)+(r.type==='credit'?1:-1)*Number(r.amount||0);return a},{})).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).slice(0,4);
+ $('overviewOwing').innerHTML=owingTop.length?owingTop.map(([k,v])=>`<div class="priceRow"><span><b>${esc(k)}</b></span><span class="amt">${fmt(v)}</span></div>`).join(''):'<p><small>No outstanding payments.</small></p>';
  const sales=records.filter(r=>r.type==='sale'&&new Date(r.at).toDateString()===today);
  $('salesTotal').textContent=fmt(sales.reduce((a,r)=>a+Number(r.amount||0),0));
  $('salesCount').textContent=sales.length+' sales today · accumulated total above';
+ const losses=records.filter(r=>r.type==='loss'&&new Date(r.at).toDateString()===today);
+ $('lossTotal').textContent=fmt(losses.reduce((a,r)=>a+Number(r.amount||0),0));
+ $('lossCount').textContent=losses.length+' loss'+(losses.length===1?'':'es')+' today';
+ $('expenseTotal').textContent=fmt(recon.expensesToday);
+ $('expenseCount').textContent=recon.expensesCountToday+' expense'+(recon.expensesCountToday===1?'':'s')+' today';
+ $('netTotal').textContent=fmt(recon.estimatedNetToday);
  $('orderCount').textContent=records.filter(r=>r.type==='order').length;
+ const stock=computeInventory(records);
+ $('lowStockAlert').innerHTML=recon.lowStock.length?'<p><b style="color:#ffd166">⚠️ Low stock alert (≤5): '+recon.lowStock.map(x=>esc(x.product)+' '+Math.max(0,x.qty)+' '+esc(x.unit)+(x.qty===1?'':'s')).join(', ')+'</b></p>':'';
+ $('inventoryList').innerHTML=stock.length?stock.map(x=>
+  `<div class="priceRow"><span><b>${esc(x.product)}</b></span><span class="amt">${x.qty>0?esc(x.qty+' '+x.unit+(x.qty===1?'':'s')):'0 '+esc(x.unit)+'s'}${x.qty<0?' <small>(sold '+esc(Math.abs(x.qty))+' more than counted)</small>':''}</span></div>`).join('')
+  :'<p><small>No inventory counted yet. Say “I have 20 bags of rice in stock”.</small></p>';
  $('recCount').textContent=records.length;
- $('keyState').textContent=getKey()?'🔑 Sarvam key active — Saaras + Bulbul + 105B parsing on.':'No key — browser voice + local parsing.';
+ $('keyState').textContent=getKey()?'🔑 Your Sarvam key active — Saaras + Bulbul + 105B parsing on.':'No personal key — server Sarvam if configured, else browser voice + local parsing.';
+ const balances={};
+ records.forEach(r=>{if(r.customer&&(r.type==='credit'||r.type==='payment'))
+  balances[r.customer]=(balances[r.customer]||0)+(r.type==='credit'?1:-1)*Number(r.amount||0)});
+ const owing=Object.entries(balances).filter(([,v])=>v!==0).sort((a,b)=>b[1]-a[1]);
+ $('creditList').innerHTML=owing.length?owing.map(([name,v])=>
+  `<div class="priceRow"><span><b>${esc(name)}</b></span><span class="amt">${v>0?'owes you '+fmt(v):'paid extra '+fmt(-v)}</span></div>`).join('')
+  :'<p><small>No credit balances yet. Say “Rahul owes me ₹5,000”.</small></p>';
  $('list').innerHTML=records.length?records.slice().reverse().map(r=>`
-  <div class="rec"><div style="flex:1"><span class="tag">${esc(r.type)}</span> <b>${esc(r.product)}</b>${r.qty?` <small>· ${esc(r.qty)}</small>`:''}${r.customer?` <small>· for ${esc(r.customer)}</small>`:''}${r.ai?' <span class="ai">✦ AI parsed</span>':''}${r.aiError?` <span class="ai">⚠️ ${esc(r.aiError)}</span>`:''}${r.priceNote?` <span class="ai">🏷️ ${esc(r.priceNote)}</span>`:''}
+  <div class="rec"><div style="flex:1"><span class="tag">${esc(r.type)}</span>${r.invoiceNo?` <span class="tag">${esc(r.invoiceNo)}</span>`:''} <b>${esc(r.product)}</b>${r.qty?` <small>· ${esc(r.qty)}</small>`:''}${r.customer?` <small>· for ${esc(r.customer)}</small>`:''}${r.ai?' <span class="ai">✦ AI parsed</span>':''}${r.aiError?` <span class="ai">⚠️ ${esc(r.aiError)}</span>`:''}${r.priceNote?` <span class="ai">🏷️ ${esc(r.priceNote)}</span>`:''}
   <br><small>${new Date(r.at).toLocaleString()} · “${esc(r.raw)}”</small>
   ${editingId===r.id?`<div class="editbox">
     <input id="e-product" value="${esc(r.product)}" aria-label="Product">
     <div class="row" style="margin-top:0"><input id="e-qty" value="${esc(r.qty||'')}" placeholder="Quantity" aria-label="Quantity">
     <input id="e-amount" type="number" value="${Number(r.amount||0)}" aria-label="Amount"></div>
     <div class="row" style="margin-top:0"><input id="e-customer" value="${esc(r.customer||'')}" placeholder="Customer" aria-label="Customer">
-    <select id="e-type" aria-label="Type">${['sale','order','invoice','reminder','message','note'].map(t=>`<option ${t===r.type?'selected':''}>${t}</option>`).join('')}</select></div>
+    <select id="e-type" aria-label="Type">${['sale','order','invoice','credit','payment','expense','loss','inventory','reminder','message','note'].map(t=>`<option ${t===r.type?'selected':''}>${t}</option>`).join('')}</select></div>
     <div class="acts"><button data-act="save" data-id="${r.id}">💾 Save</button><button data-act="cancel" data-id="${r.id}">Cancel</button></div></div>`
   :`<div class="acts">
     ${(r.type==='invoice'||r.type==='sale'||r.type==='order')?`<button data-act="invoice" data-id="${r.id}">🧾 Invoice</button>`:''}
@@ -548,9 +1113,9 @@ $('list').onclick=e=>{const b=e.target.closest('button[data-act]');if(!b)return;
  else if(b.dataset.act==='invoice')showInvoice(r)};
 /* Invoice: share sheet / WhatsApp text / print-to-PDF */
 let invRecord=null;
-function invoiceText(r){return `🧾 INVOICE — Lingo\n${r.customer?'Customer: '+r.customer+'\n':''}Item: ${r.product}${r.qty?' ('+r.qty+')':''}\nAmount: ${fmt(r.amount)}\nDate: ${new Date(r.at).toLocaleDateString('en-NG')}\nThank you for your business!`}
+function invoiceText(r){return `🧾 INVOICE ${r.invoiceNo||''} — Lingo\n${r.customer?'Customer: '+r.customer+'\n':''}Item: ${r.product}${r.qty?' ('+r.qty+')':''}\nAmount: ${fmt(r.amount)}\nDate: ${new Date(r.at).toLocaleDateString(currentLanguage==='en-NG'?'en-NG':'en-IN')}\nThank you for your business!`}
 function showInvoice(r){invRecord=r;
- $('invBody').innerHTML=`<h2>🧾 Invoice</h2><small>Lingo · VoiceDesk AI · ${new Date(r.at).toLocaleString()}</small>
+ $('invBody').innerHTML=`<h2>Invoice ${esc(r.invoiceNo||'')}</h2><small>Lingo · VoiceDesk AI · ${new Date(r.at).toLocaleString()}</small>
  <table>
  ${r.customer?`<tr><td>Customer</td><td>${esc(r.customer)}</td></tr>`:''}
  <tr><td>Item</td><td>${esc(r.product)}</td></tr>
@@ -667,7 +1232,7 @@ async function fetchWithTimeout(url,options,ms){
 const BULBUL_SPEAKERS={'en-IN':{male:'ratan',female:'ishita'},'hi-IN':{male:'shubh',female:'priya'},'bn-IN':{male:'rehan',female:'roopa'},'ta-IN':{male:'ratan',female:'ishita'},'te-IN':{male:'shubh',female:'neha'},'kn-IN':{male:'shubh',female:'ishita'},'mr-IN':{male:'shubh',female:'priya'},'gu-IN':{male:'shubh',female:'priya'},'ml-IN':{male:'shubh',female:'priya'},'pa-IN':{male:'shubh',female:'priya'},'od-IN':{male:'shubh',female:'priya'}};
 function bulbulSpeaker(code){const m=BULBUL_SPEAKERS[code]||BULBUL_SPEAKERS['en-IN'];return m[voiceGender()]}
 async function readback(rawText){
- const text=String(rawText||'').replace(/₦/g,'').replace(/\s+/g,' ').trim();
+ const text=String(rawText||'').replace(/[₦₹]/g,'').replace(/\s+/g,' ').trim();
  if(!text)return false;
  const seq=++readbackSeq;
  cancelReadbackAudio();
@@ -691,11 +1256,11 @@ async function readback(rawText){
      return await playReadbackAudio(URL.createObjectURL(blob),seq,true,1)}
    }catch(e){if(seq!==readbackSeq)return false}}
   const key=getKey(),cfg=langCfg();
-  if(key&&cfg.bulbul&&(currentLanguage!=='en-NG'||localStorage.getItem('vd_bulbul')==='1')){
+  if(cfg.bulbul&&(currentLanguage!=='en-NG'||localStorage.getItem('vd_bulbul')==='1')){
    try{
-    const r=await fetchWithTimeout('https://api.sarvam.ai/text-to-speech',{method:'POST',
-     headers:{'Content-Type':'application/json','api-subscription-key':key},
-     body:JSON.stringify({text,target_language_code:cfg.sarvam,speaker:bulbulSpeaker(cfg.sarvam),model:'bulbul:v3'})},9000);
+    const r=await fetchWithTimeout(key?'https://api.sarvam.ai/text-to-speech':'/api/sarvam',{method:'POST',
+     headers:key?{'Content-Type':'application/json','api-subscription-key':key}:{'Content-Type':'application/json'},
+     body:JSON.stringify({action:'tts',text,target_language_code:cfg.sarvam,speaker:bulbulSpeaker(cfg.sarvam),model:'bulbul:v3'})},9000);
     if(seq!==readbackSeq)return false;
     const j=await r.json();
     if(seq!==readbackSeq)return false;
@@ -705,8 +1270,60 @@ async function readback(rawText){
   return await speakOnce(text,seq);
  }finally{releaseWake()}}
 /* READBACK-LOGIC-END */
+function showConfirm(r){
+ const card=$('confirmCard');if(!card)return;
+ card.hidden=false;
+ card.innerHTML=`<b>✅ Confirm this record</b><br>
+  Item: <b>${esc(r.product)}</b>${r.qty?` · Quantity: <b>${esc(r.qty)}</b>`:''}<br>
+  Amount: <b>${fmt(r.amount||0)}</b>${r.customer?` · Customer: <b>${esc(r.customer)}</b>`:''} · Type: ${esc(r.type)}${r.invoiceNo?` · ${esc(r.invoiceNo)}`:''}
+  ${r.stockWarning?`<br><b style="color:#ffd166">${esc(r.stockWarning)}</b>`:''}
+  <div class="row"><button class="btn" id="confirmSave">Save</button>
+  <button class="ghost" id="confirmEdit">Edit</button>
+  <button class="ghost" id="confirmUndo">Undo</button></div>`;
+ $('confirmSave').onclick=()=>{card.hidden=true;$('status').textContent='✅ Saved: '+r.product+' '+fmt(r.amount||0)};
+ $('confirmEdit').onclick=()=>{card.hidden=true;editingId=r.id;render();
+  document.getElementById('e-product')?.focus();
+  document.getElementById('list')?.scrollIntoView({behavior:'smooth'})};
+ $('confirmUndo').onclick=()=>{records=records.filter(x=>x.id!==r.id);save();render();
+  card.hidden=true;$('status').textContent='↩️ Undone — record removed.'}}
+function answerSalesQuestion(period){
+ const now=new Date();let start=new Date(now);start.setHours(0,0,0,0);
+ if(period==='week'){const dow=(now.getDay()+6)%7;start.setDate(start.getDate()-dow)}
+ const sales=records.filter(r=>r.type==='sale'&&new Date(r.at)>=start);
+ const total=sales.reduce((a,r)=>a+Number(r.amount||0),0);
+ const label=period==='week'?'this week':'today';
+ const msg=sales.length?`You sold ${fmt(total)} ${label} across ${sales.length} sale${sales.length>1?'s':''}.`
+  :`No sales recorded ${label} yet.`;
+ $('status').textContent='💰 '+msg;$('text').value='';readback(msg);return msg}
 async function addRecord(t,opts={}){if(!t||!t.trim())return null;
  t=correctTranscript(t.trim());
+ const correction=parseCorrectionCommand(t);
+ if(correction){
+  if(!records.length){$('status').textContent='Nothing to correct yet — no records saved.';return null}
+  if(correction.action==='undo'){const removed=records.pop();save();render();
+   $('confirmCard').hidden=true;$('text').value='';
+   const msg='Undone last record: '+removed.product+(removed.amount?', '+fmt(removed.amount):'')+'.';
+   $('status').textContent='↩️ '+msg;await readback(msg);return removed}
+  const last=records[records.length-1];last.amount=correction.amount;last.priceMissing=false;
+  save();render();showConfirm(last);$('text').value='';
+  const msg='Changed last amount to '+fmt(correction.amount)+' for '+last.product+'.';
+  $('status').textContent='✅ '+msg;await readback(msg);return last}
+ const balanceName=parseCustomerBalanceQuestion(t);
+ if(balanceName){const b=customerBalance(records,balanceName);
+  const msg=!b.found?balanceName+' has no credit balance recorded yet.'
+   :b.balance>0?balanceName+' owes you '+fmt(b.balance)+'.'
+   :b.balance<0?balanceName+' has paid extra '+fmt(-b.balance)+'.'
+   :balanceName+' owes you nothing. Balance is '+fmt(0)+'.';
+  $('status').textContent='🤝 '+msg;$('text').value='';await readback(msg);return null}
+ const profitQ=parseProfitQuestion(t);
+ if(profitQ){const r=reconciliation(records);
+  const detail='Cash '+fmt(r.cashSalesToday)+' + payments '+fmt(r.paymentsToday)+' − expenses '+fmt(r.expensesToday)+' − loss '+fmt(r.lossToday)+'.';
+  const msg=profitQ==='hinglish'
+   ?'Aaj ka estimated profit '+fmt(r.estimatedNetToday)+' hai (estimate). '+detail
+   :'Your estimated profit today is '+fmt(r.estimatedNetToday)+' (estimate). '+detail;
+  $('status').textContent='📊 '+msg;$('text').value='';await readback(msg);return null}
+ const question=parseSalesQuestion(t);
+ if(question){answerSalesQuestion(question);return null}
  if(opts.voice&&wordCount(t)<2){$('status').textContent='Too short to record — say the full record.';return null}
  if(opts.voice){
   /* Suppress exact repeats and tail fragments of a command saved in the
@@ -723,15 +1340,32 @@ async function addRecord(t,opts={}){if(!t||!t.trim())return null;
    if(opts.wake)wakeDebug('Ignored fragment “'+t.trim()+'” — say the full record.');
    return null}}
  $('add').disabled=true;
- if(getKey())$('status').textContent='✦ Understanding with Sarvam-105B…';
- const smart=await parseSmart(t);const r=applyPrice(smart||parseLocal(t));
+ $('status').textContent='✦ Understanding…';
+ const localFirst=parseHinglishSale(t)||parseExpense(t)||parseCredit(t)||parseLoss(t)||parseInventory(t);
+ const smart=localFirst?null:await parseSmart(t);const r=applyPrice(smart||parseLocal(t));
  if(!smart&&getKey()&&lastSarvamError)r.aiError=lastSarvamError;
- records.push(r);save();render();$('text').value='';$('add').disabled=false;
+ r.stockWarning=negativeStockWarning(records,r);
+ records.push(r);ensureInvoiceIds(records);save();render();showConfirm(r);$('text').value='';$('add').disabled=false;
  const todaySales=records.filter(x=>x.type==='sale'&&new Date(x.at).toDateString()===new Date().toDateString());
  const todayTotal=todaySales.reduce((a,x)=>a+Number(x.amount||0),0);
  const baseMsg=confirmationMessage(r,currentLanguage,langCfg().recorded);
- const msg=r.type==='sale'&&currentLanguage.startsWith('en')
-  ?baseMsg+' Today\'s sales total is '+todayTotal.toLocaleString('en-NG')+(currentLanguage==='en-NG'?' naira':'')+'.':baseMsg;
+ const moneyWords=n=>n.toLocaleString(currencyCfg().locale)+' '+currencyCfg().word;
+ let msg=baseMsg;
+ if(currentLanguage.startsWith('en')){
+  if(r.type==='sale'){
+   msg=baseMsg+' Today\'s sales total is '+moneyWords(todayTotal)+'.';
+   const item=computeInventory(records).find(x=>x.key===inventoryKey(r.product,r.qty));
+   if(item&&r.qty)msg+=' Stock left: '+Math.max(0,item.qty)+' '+item.unit+(item.qty===1?'':'s')+' of '+String(r.product).toLowerCase()+'.'}
+  else if(r.type==='loss'){
+   const lossTotal=records.filter(x=>x.type==='loss'&&new Date(x.at).toDateString()===new Date().toDateString())
+    .reduce((a,x)=>a+Number(x.amount||0),0);
+   msg='Loss recorded'+(r.qty?', '+spokenQty(r.qty)+' of '+String(r.product).toLowerCase():'')+(r.amount?', '+moneyWords(Number(r.amount)):'')+'. Today\'s loss total is '+moneyWords(lossTotal)+'.'}
+  else if(r.type==='expense'){
+   const expTotal=reconciliation(records).expensesToday;
+   msg='Expense recorded: '+String(r.product).toLowerCase()+', '+moneyWords(Number(r.amount))+'. Today\'s expenses total '+moneyWords(expTotal)+'.'}
+  else if(r.type==='inventory'){
+   msg='Inventory updated: '+spokenQty(r.qty)+' of '+String(r.product).toLowerCase()+' in stock.'}}
+ if(r.stockWarning)msg+=' '+r.stockWarning.replace('⚠️ ','');
  $('status').textContent='✅ '+msg+(r.priceNote?' 🏷️ '+r.priceNote:'')+(r.ai?' ✦ AI parsed':r.aiError?' ⚠️ '+r.aiError+' — saved locally':'');
  if(opts.wake)wakeDebug('Saved ✓ “'+t.trim()+'”');
  await readback(msg);return r}
@@ -743,6 +1377,56 @@ $('speakSummary').onclick=()=>{const today=new Date().toDateString();
  const total=sales.reduce((a,r)=>a+Number(r.amount||0),0);
  readback(sales.length?`${langCfg().today(sales.length,total.toLocaleString(currentLanguage))} ${sales.map(r=>r.product+', '+Number(r.amount).toLocaleString(currentLanguage)).join('. ')}`
   :langCfg().none)};
+$('exportCsv').onclick=()=>{
+ const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const rows=[['date','invoice_no','type','product','quantity','customer','amount','raw'],
+  ...records.map(r=>[r.at,r.invoiceNo||'',r.type,r.product,r.qty||'',r.customer||'',r.amount||0,r.raw||''])];
+ const blob=new Blob([rows.map(row=>row.map(cell).join(',')).join('\n')],{type:'text/csv'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download='lingo-records.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ $('status').textContent='⬇ CSV exported: '+records.length+' records.'};
+
+function summaryText(){
+ const r=reconciliation(records);
+ const stockLines=r.stock.length?r.stock.map(x=>'• '+x.product+': '+Math.max(0,x.qty)+' '+x.unit+(x.qty===1?'':'s')).join('\n'):'• No stock counted';
+ return '🧾 Lingo end-of-day summary — '+new Date().toLocaleDateString(currentLanguage==='en-NG'?'en-NG':'en-IN')+
+ '\n💵 Cash sales today: '+fmt(r.cashSalesToday)+' ('+r.salesCountToday+' sales)'+
+ '\n🤝 Credit given today: '+fmt(r.creditGivenToday)+
+ '\n💸 Payments received today: '+fmt(r.paymentsToday)+
+ '\n📒 Credit still owed: '+fmt(r.creditOwed)+' ('+r.owingCustomers+' owing)'+
+ '\n🧾 Expenses today: '+fmt(r.expensesToday)+
+ '\n📉 Loss today: '+fmt(r.lossToday)+
+ '\n📊 Estimated net today: '+fmt(r.estimatedNetToday)+' (estimate)'+
+ (r.bestSellerWeek?'\n🏆 Best seller this week: '+r.bestSellerWeek.product+' · '+fmt(r.bestSellerWeek.amount)+' ('+r.bestSellerWeek.count+' sales)':'')+
+ (r.lowStock.length?'\n⚠️ Low stock (≤5): '+r.lowStock.map(x=>x.product+' '+Math.max(0,x.qty)+' '+x.unit+(x.qty===1?'':'s')).join(', '):'')+
+ '\n📦 Stock on hand ('+r.stockItems+' items, '+r.stockUnits+' units):\n'+stockLines}
+$('copySummary').onclick=async()=>{
+ try{await navigator.clipboard.writeText(summaryText());
+  $('status').textContent='📋 Summary copied — paste it into WhatsApp or any chat.'}
+ catch(e){window.open('https://wa.me/?text='+encodeURIComponent(summaryText()),'_blank')}};
+$('whatsSummary').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(summaryText()),'_blank');
+$('exportBackup').onclick=async()=>{
+ const pass=prompt('Choose a passphrase for this encrypted backup. You will need it to restore:');
+ if(!pass)return;
+ if(pass.length<6){$('status').textContent='⚠️ Passphrase too short — use at least 6 characters.';return}
+ try{const envelope=await encryptBackupData({records,prices},pass);
+  const blob=new Blob([JSON.stringify(envelope,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='lingo-encrypted-backup.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  $('status').textContent='🔐 Encrypted backup exported: '+records.length+' records. Keep your passphrase safe.'}
+ catch(e){$('status').textContent='⚠️ Backup failed: '+e.message}};
+$('importBackup').onclick=()=>$('backupFile').click();
+$('backupFile').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ const pass=prompt('Enter the passphrase for this backup:');if(!pass)return;
+ try{const data=await decryptBackupData(JSON.parse(await file.text()),pass);
+  if(!Array.isArray(data.records))throw new Error('Backup has no records.');
+  if(!confirm('Restore '+data.records.length+' records? This replaces records on this device.'))return;
+  records=data.records;if(Array.isArray(data.prices)){prices=data.prices.map(normalizePriceEntry).filter(Boolean);savePrices();renderPrices()}
+  ensureInvoiceIds(records);save();render();
+  $('status').textContent='🔓 Backup restored: '+records.length+' records.'}
+ catch(err){$('status').textContent='⚠️ Could not open backup — wrong passphrase or file.'}};
 $('pasteKey').onclick=async()=>{
  const field=$('key');field.value='';field.focus();
  if(!navigator.clipboard?.readText){$('status').textContent='⚠️ Clipboard paste is not available in this browser — long-press the key field and choose Paste.';return}
@@ -794,7 +1478,8 @@ function mergedTranscript(){const finalText=finalSegments.join(' ').trim();
  if(nf===ni||nf.endsWith(' '+ni))return finalText;
  if(ni.startsWith(nf+' '))return interim;
  return (finalText+' '+interim).trim()}
-function setListening(on,msg){listening=on;$('mic').classList.toggle('rec',on);
+function setVoiceMode(mode,label){const el=$('voiceModeState');if(!el)return;el.className='voiceStatePill '+mode;el.querySelector('span').textContent=label}
+function setListening(on,msg){setVoiceMode(on?'listening':'processing',on?'Listening':'Processing');listening=on;$('mic').classList.toggle('rec',on);
  $('mic').setAttribute('aria-label',on?'Stop recording':'Record voice');
  $('wave').classList.toggle('on',on);$('language').disabled=on;if(msg)$('status').textContent=msg;
  if(!on){clearTimeout(silenceTimer);clearTimeout(restartTimer);$('live').textContent=''}}
@@ -832,6 +1517,9 @@ function startBrowserRecognition(){
   rec=null;restartTimer=setTimeout(()=>{if(listening&&!stopRequested)startBrowserRecognition()},250)};
  try{rec.start()}catch(e){restartTimer=setTimeout(()=>{if(listening&&!stopRequested)startBrowserRecognition()},400)}}
 $('language').value=currentLanguage;
+$('currency').value=currentCurrency;
+$('currency').onchange=e=>{currentCurrency=e.target.value;localStorage.setItem('vd_currency',currentCurrency);
+ render();renderPrices();$('status').textContent='💱 Currency set to '+currentCurrency+' ('+currencySymbol()+'). Amounts now show in '+currentCurrency+'.'};
 $('language').onchange=e=>{currentLanguage=e.target.value;localStorage.setItem('vd_language',currentLanguage);
  document.documentElement.lang=currentLanguage;syncGenderUI();syncRateUI();syncPitchUI();fillVoices();updateVoiceState();
  $('status').textContent=`Language set to ${langCfg().label}. Tap the mic and speak.`;
@@ -845,10 +1533,12 @@ $('mic').onclick=async()=>{
    return}
  finalSegments=[];interimText='';lastSpeechAt=0;startedAt=Date.now();stopRequested=false;
  const key=getKey(),cfg=langCfg();
+ let proxyOk=false;
+ if(!key&&cfg.sarvam){try{const pr=await fetch('/api/sarvam');proxyOk=pr.ok&&(await pr.json()).configured===true}catch(e){}}
  /* Sarvam Saaras STT (saaras:v3) for English + the 10 Indian languages
      above (cfg.sarvam set); Spanish/French/Russian/Portuguese/Arabic use
      browser recognition, then Sarvam-105B still parses when a key is set. */
- if(key&&cfg.sarvam){try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+ if((key||proxyOk)&&cfg.sarvam){try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});
   media=new MediaRecorder(stream);chunks=[];media.ondataavailable=e=>chunks.push(e.data);
   const ctx=new AudioContext(),src=ctx.createMediaStreamSource(stream),an=ctx.createAnalyser();
   an.fftSize=512;src.connect(an);const buf=new Uint8Array(an.frequencyBinCount);
@@ -859,11 +1549,12 @@ $('mic').onclick=async()=>{
    else if(heard&&Date.now()-quietSince>=SILENCE_MS&&media?.state!=='inactive')media.stop();
    else if(!heard&&Date.now()-startedAt>=NO_SPEECH_MS&&media?.state!=='inactive')media.stop()},150);
   media.onstop=async()=>{clearInterval(watch);ctx.close();
-   setListening(false,'Transcribing with Sarvam Saaras…');
+   setListening(false,'Transcribing with Sarvam Saaras…');setVoiceMode('processing','Processing with Sarvam');
    const fd=new FormData();fd.append('file',new Blob(chunks,{type:'audio/webm'}),'audio.webm');
    fd.append('model','saaras:v3');fd.append('language_code',cfg.sarvam);
-   try{const r=await fetch('https://api.sarvam.ai/speech-to-text',{method:'POST',
-    headers:{'api-subscription-key':key},body:fd});const j=await r.json();
+   if(!key)fd.append('action','stt');
+   try{const r=await fetch(key?'https://api.sarvam.ai/speech-to-text':'/api/sarvam',{method:'POST',
+    headers:key?{'api-subscription-key':key}:{},body:fd});const j=await r.json();
     const t=correctTranscript(j.transcript||'');
     if(wordCount(t)>=2)addRecord(t,{voice:true});
     else $('status').textContent=t?'Too short to record — tap the mic and say the full record.':'No transcript — try again or type it.';
@@ -879,13 +1570,15 @@ function upsertPrice(entry){const clean=normalizePriceEntry(entry);if(!clean)ret
  const i=prices.findIndex(x=>priceCoreTokens(x.name).join(' ')+'|'+(priceUnitOf(normalizePriceUnit(x.unit,x.name))||priceUnitOf(x.name))===key);
  if(i>=0)prices[i]=clean;else prices.push(clean);
  savePrices();renderPrices();return clean}
-$('addPrice').onclick=()=>{const name=$('priceName').value.trim(),price=Number(String($('priceValue').value).replace(/[₦,\s]/g,''));
- if(!name||!price){$('status').textContent='Add goods name and price first — e.g. bag of rice, bag, 10000.';return}
+$('addPrice').onclick=()=>{const name=$('priceName').value.trim(),price=Number(String($('priceValue').value).replace(/[₦₹,\s]/g,''));
+ if(!name||!price){$('status').textContent='Add goods name and price first — e.g. bag of rice, bag, 900.';return}
  const saved=upsertPrice({name,unit:$('priceUnit').value.trim(),price});
  $('priceName').value=$('priceUnit').value=$('priceValue').value='';
  $('status').textContent=`🏷️ Saved: ${saved.name} — ${fmt(saved.price)} per ${saved.unit}. Now say “I just sold five bags of rice”.`};
-$('seedPrice').onclick=()=>{const saved=upsertPrice({name:'bag of rice',unit:'bag',price:10000});
- $('status').textContent=`🏷️ Example saved: ${saved.name} — ${fmt(saved.price)} per bag. Now say “I just sold five bags of rice” and Lingo records ₦50,000.`};
+$('seedPrice').onclick=()=>{const saved=upsertPrice({name:'bag of rice',unit:'bag',price:900});
+ $('status').textContent=`🏷️ Example saved: ${saved.name} — ${fmt(saved.price)} per bag. Now say “I just sold five bags of rice” and Lingo records ₹4,500.`};
+$('seedKirana').onclick=()=>{KIRANA_ITEMS.forEach(x=>upsertPrice(x));
+ $('status').textContent='🛒 Kirana mode ready: bag of rice ₹900/bag, dal ₹120/kg, atta ₹45/kg, sugar ₹45/kg, milk ₹30/litre. Edit any price below.'};
 $('priceList').onclick=e=>{const b=e.target.closest('[data-price-del]');if(!b)return;prices.splice(+b.dataset.priceDel,1);savePrices();renderPrices()};
 renderPrices();
 /* Voice picker */
@@ -1030,7 +1723,7 @@ const wakeCollector=createWakeCollector({
 function setWake(on){wakeOn=on;clearTimeout(wakeRestart);
  $('wakeToggle').textContent=on?'🖐️ Hands-free: ON — say “Hey Lingo”':'🖐️ Hands-free: OFF — say “Hey Lingo”';
  $('wakeToggle').classList.toggle('wakeOn',on);
- $('wakeState').textContent=on?'Listening for “Hey Lingo” while this page is open. Say: “Hey Lingo, I sold shawarma for ten thousand naira.” It saves automatically when you pause. Tap to turn off.':'Hands-free off. When on, this page listens for “Hey Lingo” only while open and awake.';
+ $('wakeState').textContent=on?'Listening for “Hey Lingo” while this page is open. Say: “Hey Lingo, I sold five bags of rice for ₹4,500.” It saves automatically when you pause. Tap to turn off.':'Hands-free off. When on, this page listens for “Hey Lingo” only while open and awake.';
  if(on){wakeDebug('listening… say Hey Lingo');startWake()}
  else{wakeCollector.reset();wakeDebug('—');stopWakeRec()}}
 function scheduleWakeRestart(ms){clearTimeout(wakeRestart);
@@ -1134,4 +1827,101 @@ $('voiceSample').onclick=async()=>{
  }catch(e){$('sampleNote').textContent='Microphone permission was blocked — allow it in Chrome site settings, then try again.'}};
 loadSample();
 render();
+
+function renderWeeklyChart(){const el=$('weeklyChart');if(!el)return;const days=[];const now=new Date();
+for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);const key=d.toDateString();
+const total=records.filter(r=>r.type==='sale'&&new Date(r.at||r.date||0).toDateString()===key).reduce((s,r)=>s+(+r.amount||0),0);
+days.push({label:d.toLocaleDateString(undefined,{weekday:'short'}),total,today:i===0})}
+const max=Math.max(...days.map(d=>d.total),1);
+el.innerHTML=days.map(d=>`<div class="barCol${d.today?' today':''}"><span class="val">${d.total?fmt(d.total):''}</span><div class="bar" style="height:${Math.max(2,Math.round(d.total/max*118))}px"></div></div>`).join('');
+$('weeklyDays').innerHTML=days.map(d=>`<span>${d.today?'Today':d.label}</span>`).join('')}
+document.addEventListener('input',e=>{if(e.target.id!=='globalSearch')return;const q=e.target.value.toLowerCase();
+if(q)showView('sales');document.querySelectorAll('#list .rec').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?'':'none')});
+const VIEW_TITLES={overview:'Overview',voice:'Voice Assistant',sales:'Sales & Orders',customers:'Customers & Credit',inventory:'Inventory',invoices:'Invoices & Payments',reports:'Reports & Analytics',settings:'Settings'};
+function showView(v){if(!VIEW_TITLES[v])v='overview';document.body.dataset.currentView=v;
+document.querySelectorAll('[data-view]').forEach(el=>{const on=el.dataset.view.split(' ').includes(v);el.hidden=!on;if(on){el.classList.remove('viewEnter');void el.offsetWidth;el.classList.add('viewEnter')}});
+document.querySelectorAll('[data-nav]').forEach(x=>x.classList.toggle('active',x.dataset.nav===v));const ms=$('moreSheet'),mb=$('moreBtn');if(ms)ms.hidden=true;if(mb){mb.setAttribute('aria-expanded','false');mb.classList.toggle('active',['customers','invoices','reports','settings'].includes(v))}
+const t=$('viewTitle');if(t)t.textContent=VIEW_TITLES[v];const sh=$('salesHeading'),ss=$('salesSub');if(sh)sh.textContent=v==='invoices'?'Invoices & Payments':'Sales, Orders & Records';if(ss)ss.textContent=v==='invoices'?'Invoice numbers, share/print/PDF and payment records — tap Invoice on any sale, order or invoice below.':'Every sale, order and record you speak, newest first.';
+if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);window.scrollTo({top:0,behavior:'smooth'})}
+window.showView=showView;
+document.addEventListener('click',e=>{const a=e.target.closest('[data-nav]');if(!a)return;e.preventDefault();showView(a.dataset.nav)});
+window.addEventListener('hashchange',()=>showView((location.hash||'#overview').slice(1)));
+$('moreBtn')?.addEventListener('click',e=>{e.stopPropagation();const ms=$('moreSheet');const open=ms.hidden;ms.hidden=!open;$('moreBtn').setAttribute('aria-expanded',String(open))});
+document.addEventListener('click',e=>{const ms=$('moreSheet');if(ms&&!ms.hidden&&!e.target.closest('#moreSheet,#moreBtn')){ms.hidden=true;$('moreBtn')?.setAttribute('aria-expanded','false')}});
+function spark(id,vals){const el=$(id);if(!el)return;const max=Math.max(...vals,1);const pts=vals.map((v,i)=>`${(i/(vals.length-1)*100).toFixed(1)},${(26-(v/max*22)).toFixed(1)}`).join(' ');
+el.innerHTML=`<polygon points="0,28 ${pts} 100,28"></polygon><polyline points="${pts}"></polyline>`}
+function renderSparks(){const days=[];const now=new Date();for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);days.push(d.toDateString())}
+const sum=(types,day)=>records.filter(r=>types.includes(r.type)&&new Date(r.at||r.date||0).toDateString()===day).reduce((s,r)=>s+(+r.amount||0),0);
+spark('sparkSales',days.map(d=>sum(['sale'],d)));spark('sparkCash',days.map(d=>sum(['sale','payment'],d)));
+spark('sparkCredit',days.map(d=>sum(['credit'],d)));spark('sparkLoss',days.map(d=>sum(['loss','expense'],d)))}
+const _renderWeekly=renderWeeklyChart;renderWeeklyChart=function(){_renderWeekly();renderSparks()};
+renderSparks();showView((location.hash||'#overview').slice(1));
+new MutationObserver(()=>{const t=$('status').textContent;if(listening)return;if(t.startsWith('✅'))setVoiceMode('success','Saved');else if(t.startsWith('⚠️')||/blocked|Did not catch|Too short/i.test(t))setVoiceMode('error','Needs attention');else if(/Transcribing|Understanding/i.test(t))setVoiceMode('processing','Processing')}).observe($('status'),{childList:true,characterData:true,subtree:true});
+
+/* V4 overview render */
+function trendEl(id,cur,prev){const el=$(id);if(!el)return;if(!prev&&!cur){el.textContent='→ 0%';el.className='trend flat';return}
+ if(!prev){el.textContent='↑ new';el.className='trend up';return}
+ const pc=Math.round((cur-prev)/prev*100);el.textContent=(pc>0?'↑ ':pc<0?'↓ ':'→ ')+Math.abs(pc)+'%';el.className='trend '+(pc>0?'up':pc<0?'down':'flat')}
+function daySum(types,offset){const d=new Date();d.setDate(d.getDate()-offset);const k=d.toDateString();
+ return records.filter(r=>types.includes(r.type)&&new Date(r.at||r.date||0).toDateString()===k).reduce((s,r)=>s+(+r.amount||0),0)}
+function renderOverviewExtra(){
+ const h=new Date().getHours();$('greeting').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', Tobexrail! 👋';
+ trendEl('trendSales',daySum(['sale'],0),daySum(['sale'],1));
+ trendEl('trendCash',daySum(['sale','payment'],0),daySum(['sale','payment'],1));
+ trendEl('trendCredit',daySum(['credit'],0),daySum(['credit'],1));
+ trendEl('trendLoss',daySum(['loss'],0),daySum(['loss'],1));
+ trendEl('trendNet',daySum(['sale','payment'],0)-daySum(['expense','loss'],0),daySum(['sale','payment'],1)-daySum(['expense','loss'],1));
+ const ord=records.filter(r=>r.type==='order').length;$('trendOrders').textContent='→ '+ord+' open';
+ const recon=reconciliation(records,new Date().toDateString());
+ const owing=Object.entries(records.reduce((a,r)=>{if(r.customer&&(r.type==='credit'||r.type==='payment'))a[r.customer]=(a[r.customer]||0)+(r.type==='credit'?1:-1)*(+r.amount||0);return a},{})).filter(([,v])=>v>0);
+ $('bellBadge').textContent=recon.lowStock.length+owing.length;
+ const wk=daySum(['sale'],0)+daySum(['sale'],1)+daySum(['sale'],2)+daySum(['sale'],3)+daySum(['sale'],4)+daySum(['sale'],5)+daySum(['sale'],6);
+ const prevWk=[7,8,9,10,11,12,13].reduce((s,o)=>s+daySum(['sale'],o),0);
+ const salesLine=prevWk?`Sales ${wk>=prevWk?'up':'down'} ${Math.abs(Math.round((wk-prevWk)/prevWk*100))}% compared to last week`:(wk?'Sales recorded this week: '+fmt(wk):'No sales yet — speak your first sale');
+ $('ovInsights').innerHTML=
+  `<div class="insightRow"><span class="ic" style="background:#E8F5EF;color:#087F5B">↗</span><span><b>${esc(salesLine)}</b></span></div>`+
+  (recon.lowStock.length?recon.lowStock.slice(0,2).map(x=>`<div class="insightRow"><span class="ic" style="background:#FEF3C7;color:#D97706">⚠</span><span><b>Low Stock Alert</b><br>Only ${Math.max(0,x.qty)} ${esc(x.unit)}s of ${esc(x.product)} left<br><a href="#inventory" data-nav="inventory">Restock →</a></span></div>`).join(''):'<div class="insightRow"><span class="ic" style="background:#E8F5EF;color:#087F5B">✓</span><span><b>Stock healthy</b><br>No low-stock alerts.</span></div>')+
+  (owing.length?`<div class="insightRow"><span class="ic" style="background:#E0F2FE;color:#0284C7">i</span><span><b>${owing.length} customer${owing.length===1?'':'s'} owe you</b><br>${fmt(owing.reduce((s,[,v])=>s+v,0))} in credit<br><a href="#customers" data-nav="customers">View Details →</a></span></div>`:'<div class="insightRow"><span class="ic" style="background:#E0F2FE;color:#0284C7">i</span><span><b>No outstanding credit</b></span></div>');
+ const recent=records.slice().reverse().slice(0,5);
+ $('ovRecent').innerHTML=recent.length?`<table class="txTable"><tr><th>Time</th><th>Product</th><th>Qty</th><th>Amount</th><th>Payment</th><th>Status</th></tr>${recent.map(r=>`<tr><td>${new Date(r.at||Date.now()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</td><td><b>${esc(r.product||r.type)}</b></td><td>${esc(r.qty||'—')}</td><td>${fmt(r.amount)}</td><td>${esc(r.type==='credit'?'Credit':r.type==='payment'?'Payment':'Cash')}</td><td><span class="pillDone">Completed</span></td></tr>`).join('')}</table>`:'<p><small>No transactions yet. Tap the mic and speak your first sale.</small></p>';
+ const topMap={};records.filter(r=>r.type==='sale').forEach(r=>{const k=String(r.product||'Item');topMap[k]=(topMap[k]||0)+(+r.amount||0)});
+ const top=Object.entries(topMap).sort((a,b)=>b[1]-a[1]).slice(0,3);const tot=top.reduce((s,[,v])=>s+v,0)||1;
+ $('overviewTop').innerHTML=top.length?top.map(([k,v])=>`<div><b>${esc(k)}</b> <small>${fmt(v)} · ${Math.round(v/tot*100)}%</small><div class="prodBar"><i style="width:${Math.round(v/tot*100)}%"></i></div></div>`).join(''):'<p><small>No sales yet.</small></p>';
+ $('ovAlerts').innerHTML=
+  (recon.lowStock.length?recon.lowStock.slice(0,2).map(x=>`<div class="insightRow"><span class="ic" style="background:#FEE2E2;color:#DC2626">!</span><span><b>Low stock: ${esc(x.product)}</b><br>Only ${Math.max(0,x.qty)} units left</span></div>`).join(''):'')+
+  (owing.length?`<div class="insightRow"><span class="ic" style="background:#FEF3C7;color:#D97706">₹</span><span><b>Pending payments</b><br>${fmt(owing.reduce((s,[,v])=>s+v,0))} from ${owing.length} customer${owing.length===1?'':'s'}</span></div>`:'')+
+  `<div class="insightRow"><span class="ic" style="background:#E8F5EF;color:#087F5B">✓</span><span><b>End of Day Summary Ready</b><br><a href="#reports" data-nav="reports">Tap to view report</a></span></div>`;
+}
+renderWeeklyChart=function(){const days=[];const now=new Date();
+ for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);
+  days.push({d,total:records.filter(r=>r.type==='sale'&&new Date(r.at||r.date||0).toDateString()===d.toDateString()).reduce((s,r)=>s+(+r.amount||0),0),today:i===0})}
+ const max=Math.max(...days.map(x=>x.total),1);const W=640,H=210,P=34;
+ if(!days.some(x=>x.total>0)){$('weeklyChart').innerHTML='<div class="chartEmpty"><div class="ceIc">📊</div><b>No sales recorded yet.</b><p>Your sales performance will appear here. Speak your first sale and Lingo will chart the last 7 days from your real records.</p><button type="button" onclick="showView(\'voice\')">🎙 Speak your first sale</button></div>';$('weeklyDays').innerHTML='';renderSparks();return}
+ const pts=days.map((x,i)=>[P+i*(W-2*P)/6,H-28-(x.total/max)*(H-70)]);
+ const line=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+ const peak=days.reduce((a,x,i)=>x.total>days[a].total?i:a,0);
+ $('weeklyChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="Sales performance last 7 days">
+ ${[0,.5,1].map(f=>`<line x1="${P}" x2="${W-P}" y1="${H-28-f*(H-70)}" y2="${H-28-f*(H-70)}" stroke="#E5EBE7"/><text x="2" y="${H-24-f*(H-70)}" font-size="11" fill="#718079">${f?fmt(max*f):'0'}</text>`).join('')}
+ <path d="${line} L${pts[6][0]} ${H-28} L${pts[0][0]} ${H-28} Z" fill="rgba(18,185,129,.16)"/>
+ <path d="${line}" fill="none" stroke="#087F5B" stroke-width="3" stroke-linecap="round"/>
+ ${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i===peak?6:4}" fill="#fff" stroke="#087F5B" stroke-width="3"/>`).join('')}
+ ${days[peak].total?`<g><rect x="${pts[peak][0]-38}" y="${pts[peak][1]-42}" width="76" height="26" rx="8" fill="#064E3B"/><text x="${pts[peak][0]}" y="${pts[peak][1]-25}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${fmt(days[peak].total)}</text></g>`:''}
+ </svg>`;
+ $('weeklyDays').innerHTML=days.map(x=>`<span>${x.today?'Today':x.d.toLocaleDateString(undefined,{weekday:'short'})}<br><small>${x.d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}</small></span>`).join('');
+ renderSparks()};
+function renderWorkspaceExtra(){
+ const recon=reconciliation(records,new Date().toDateString());
+ const set=(id,v)=>{const el=$(id);if(el)el.textContent=v};
+ const payments=records.filter(r=>r.type==='payment').reduce((s,r)=>s+(+r.amount||0),0);
+ set('wsCreditTotal',fmt(recon.creditOwed));set('wsCreditCount',recon.owingCustomers);
+ set('wsPaymentsTotal',fmt(payments));
+ set('wsStockItems',recon.stockItems);set('wsStockUnits',recon.stockUnits);set('wsLowCount',recon.lowStock.length);
+ set('wsNetToday',fmt(recon.estimatedNetToday));set('wsCashToday',fmt(recon.cashSalesToday));
+ set('wsBestSeller',recon.bestSellerWeek?recon.bestSellerWeek.product:'None yet');
+ set('wsSalesToday',fmt(daySum(['sale'],0)));
+ set('wsOrders',records.filter(r=>r.type==='order').length);set('wsRecords',records.length);
+}
+const _renderV4=render;render=function(){_renderV4();renderOverviewExtra();renderWorkspaceExtra()};
+document.getElementById('ovMic').addEventListener('click',()=>{showView('voice');setTimeout(()=>document.getElementById('mic').click(),350)});
+renderOverviewExtra();renderWorkspaceExtra();renderWeeklyChart();
 </script></body></html>

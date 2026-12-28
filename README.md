@@ -35,6 +35,7 @@ Plus English (India), English (Nigeria), Spanish, French, Russian, Portuguese an
 - **Invoices** — share sheet / WhatsApp text / print-to-PDF per sale, order or invoice
 - **Forgiving speech handling** — Nigerian-English mishear corrections (sought/sort → sold, cartoons → cartons), quantity is never mistaken for money, duplicate-fragment guard, 4-second pause tolerance
 - **Private by design** — records, prices, voice sample and API key stay on the device (localStorage / IndexedDB)
+- **Light/dark theme toggle** — moon/sun in the top bar, saved on device
 - **Simple command guide** built into the app: *"I just sold five bags of rice."*
 
 ## 🧪 Try it in 30 seconds
@@ -52,7 +53,7 @@ Single-file web app (`index.html`, no build step) + two Cloudflare Pages Functio
 ## ✅ Tests
 
 ```bash
-node test-voicedesk.mjs   # 402 checks: parsing, money, price list, readback gender, key handling, 10 Indian languages, 3 Sarvam products
+node test-voicedesk.mjs   # 411 checks: parsing, money, price list, readback gender, key handling, 10 Indian languages, 3 Sarvam products
 node test-wake.mjs        # 11 checks: Hey Lingo wake-word collector
 ```
 
@@ -161,6 +162,7 @@ Reconstructed Overview to Tobex reference: dark sidebar+profile, top search/bell
 
 ## Final release candidate (28 Dec 2026)
 - Overview design approved (desktop + mobile screenshots); all 8 workspaces verified switching.
-- Regression: 402 VoiceDesk + 11 wake checks pass. Sarvam proxy live: `/api/sarvam` configured (Saaras v3, Sarvam-105B, Bulbul v3).
+- Regression: 411 VoiceDesk + 11 wake checks pass. Sarvam proxy live: `/api/sarvam` configured (Saaras v3, Sarvam-105B, Bulbul v3).
 - Security review 28 Dec: no real API keys in repo/code (only fake test fixtures); server key only as Cloudflare secret; `.env*`/`.dev.vars`/`.wrangler/` gitignored; encrypted backup PBKDF2-SHA256 + AES-GCM-256.
 - Feature freeze for final submission.
+- v2026.12.28-13:10 WAT: light/dark theme toggle in top bar (moon/sun, persisted on device via `vd_theme`, approved light design remains default, dark emerald variant). Tests: 411 + 11 checks.

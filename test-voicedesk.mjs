@@ -13,10 +13,10 @@ const ok=(value,msg)=>eq(Boolean(value),true,msg);
 /* Whole inline script must parse — an orphan duplicate block once shipped
    a SyntaxError while extracted-logic tests still passed. */
 {
- const script=html.match(/<script[^>]*>([\s\S]*?)<\/script>/)[1];
- let parses=true;try{new Function(script)}catch(e){parses=false;console.error(e)}
+ const scripts=[...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+ let parses=scripts.length>=2;try{scripts.forEach(s=>new Function(s))}catch(e){parses=false;console.error(e)}
  ok(parses,'entire inline script parses (no syntax error)');
- ok(html.includes('v2026.12.28-12:15 WAT'),'visible cache-bust version stamp present');
+ ok(html.includes('v2026.12.28-13:10 WAT'),'visible cache-bust version stamp present');
 }
 
 /* ---- Parse logic ---- */
@@ -431,6 +431,9 @@ ok(html.includes('No sales recorded yet.')&&html.includes('Your sales performanc
 ok(html.includes('wsHead')&&html.includes('wsStats')&&html.includes('renderWorkspaceExtra'),'v5: workspace headers + summary strips');
 for(const id of ['wsCreditTotal','wsStockUnits','wsNetToday','wsSalesToday'])ok(html.includes('id="'+id+'"'),'v5: real-data summary '+id);
 ok(html.includes('Who owes you, at a glance')&&html.includes('Stock on hand')&&html.includes('Your day, reconciled')&&html.includes('Voice, privacy'),'v5: all workspace views titled');
+ok(html.includes('data-theme="light"')&&html.includes('id="themeToggle"'),'theme: light approved default + toggle in topbar');
+ok(html.includes("localStorage.getItem('vd_theme')")&&html.includes("localStorage.setItem('vd_theme',next)"),'theme: persisted on device via vd_theme');
+ok(html.includes('html[data-theme="dark"]')&&html.includes('--bg:#071F17')&&html.includes('aria-pressed'),'theme: dark emerald variant + accessible toggle state');
 console.log(`\nAll ${pass} VoiceDesk checks passed`);
 
 
@@ -471,6 +474,9 @@ ok(html.includes('No sales recorded yet.')&&html.includes('Your sales performanc
 ok(html.includes('wsHead')&&html.includes('wsStats')&&html.includes('renderWorkspaceExtra'),'v5: workspace headers + summary strips');
 for(const id of ['wsCreditTotal','wsStockUnits','wsNetToday','wsSalesToday'])ok(html.includes('id="'+id+'"'),'v5: real-data summary '+id);
 ok(html.includes('Who owes you, at a glance')&&html.includes('Stock on hand')&&html.includes('Your day, reconciled')&&html.includes('Voice, privacy'),'v5: all workspace views titled');
+ok(html.includes('data-theme="light"')&&html.includes('id="themeToggle"'),'theme: light approved default + toggle in topbar');
+ok(html.includes("localStorage.getItem('vd_theme')")&&html.includes("localStorage.setItem('vd_theme',next)"),'theme: persisted on device via vd_theme');
+ok(html.includes('html[data-theme="dark"]')&&html.includes('--bg:#071F17')&&html.includes('aria-pressed'),'theme: dark emerald variant + accessible toggle state');
 console.log(`\nAll ${pass} VoiceDesk checks passed`);
 
 /* ---- Key sanitising: pasted smart chars must not break fetch headers ---- */
@@ -669,4 +675,7 @@ ok(html.includes('No sales recorded yet.')&&html.includes('Your sales performanc
 ok(html.includes('wsHead')&&html.includes('wsStats')&&html.includes('renderWorkspaceExtra'),'v5: workspace headers + summary strips');
 for(const id of ['wsCreditTotal','wsStockUnits','wsNetToday','wsSalesToday'])ok(html.includes('id="'+id+'"'),'v5: real-data summary '+id);
 ok(html.includes('Who owes you, at a glance')&&html.includes('Stock on hand')&&html.includes('Your day, reconciled')&&html.includes('Voice, privacy'),'v5: all workspace views titled');
+ok(html.includes('data-theme="light"')&&html.includes('id="themeToggle"'),'theme: light approved default + toggle in topbar');
+ok(html.includes("localStorage.getItem('vd_theme')")&&html.includes("localStorage.setItem('vd_theme',next)"),'theme: persisted on device via vd_theme');
+ok(html.includes('html[data-theme="dark"]')&&html.includes('--bg:#071F17')&&html.includes('aria-pressed'),'theme: dark emerald variant + accessible toggle state');
 console.log(`\nAll ${pass} VoiceDesk checks passed`);

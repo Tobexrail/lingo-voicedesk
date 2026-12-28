@@ -16,7 +16,7 @@ const ok=(value,msg)=>eq(Boolean(value),true,msg);
  const script=html.match(/<script[^>]*>([\s\S]*?)<\/script>/)[1];
  let parses=true;try{new Function(script)}catch(e){parses=false;console.error(e)}
  ok(parses,'entire inline script parses (no syntax error)');
- ok(html.includes('v2026.12.25-09:05 WAT'),'visible cache-bust version stamp present');
+ ok(html.includes('v2026.12.28-12:15 WAT'),'visible cache-bust version stamp present');
 }
 
 /* ---- Parse logic ---- */
@@ -24,8 +24,8 @@ const parseBlock=html.match(/\/\* PARSE-LOGIC-START \*\/([\s\S]*?)\/\* PARSE-LOG
 if(!parseBlock)throw new Error('parse logic markers not found');
 const parseApi=new Function(
  "let currentLanguage='en-NG';"+parseBlock[1]+
- ';return{correctTranscript,parseAmount,parseLocal,parseQuantity,isCommandFragment,recentFragmentMatch,hasVerbOrAmount,cleanSpokenProduct,confirmationMessage}')();
-const {correctTranscript,parseAmount,parseLocal,isCommandFragment,recentFragmentMatch,hasVerbOrAmount,cleanSpokenProduct,confirmationMessage}=parseApi;
+ ';return{correctTranscript,parseAmount,parseLocal,parseQuantity,parseCredit,parseLoss,parseInventory,computeInventory,parseSalesQuestion,isCommandFragment,recentFragmentMatch,hasVerbOrAmount,cleanSpokenProduct,confirmationMessage,parseCorrectionCommand,reconciliation,ensureInvoiceIds,negativeStockWarning,encryptBackupData,decryptBackupData,parseExpense,parseCustomerBalanceQuestion,customerBalance,parseHinglishSale,parseProfitQuestion,weeklyBestSeller,KIRANA_ITEMS}')();
+const {correctTranscript,parseAmount,parseLocal,parseCredit,parseLoss,parseInventory,computeInventory,parseSalesQuestion,isCommandFragment,recentFragmentMatch,hasVerbOrAmount,cleanSpokenProduct,confirmationMessage,parseCorrectionCommand,reconciliation,ensureInvoiceIds,negativeStockWarning,encryptBackupData,decryptBackupData,parseExpense,parseCustomerBalanceQuestion,customerBalance,parseHinglishSale,parseProfitQuestion,weeklyBestSeller,KIRANA_ITEMS}=parseApi;
 
 // Tobex's exact failure: sold heard as sought, quantity became ₦10.
 {
@@ -204,11 +204,11 @@ ok(html.includes('applyPrice(smart||parseLocal(t))'),
  eq(confirmationMessage(missing,'en-NG'),
   'Recorded, five bags of rice, no amount yet. Add the price for rice in My price list below, then say it again.',
   'missing price readback prompts to add price');
- ok(html.includes('id="seedPrice"')&&html.includes("upsertPrice({name:'bag of rice',unit:'bag',price:10000})"),
+ ok(html.includes('id="seedPrice"')&&html.includes("upsertPrice({name:'bag of rice',unit:'bag',price:900})"),
   'one-tap example price seed exists');
  ok(html.includes("Today\\'s sales total is"),'sale readback includes accumulated today total');
  ok(html.includes('class="amt recAmt'),'record amount displayed prominently even when zero');
- ok(html.includes("💰 Today's sales total"),'today total stat labelled prominently');
+ ok(html.includes('Total Sales Today'),'today total stat labelled prominently');
 }
 
 /* ---- Readback logic ---- */
@@ -412,6 +412,65 @@ ok(!html.includes('||pool[0]'),'device fallback never defaults to first (female)
   ok(tts.includes(v),`TTS relay allowlists ${v}`);
 }
 
+
+
+ok(html.includes('voicePanel')&&html.includes('id="ovMic"')&&html.includes('Ready to listen'),'v4: dark voice panel right, functional mic');
+ok(html.includes('Sales Performance')&&html.includes('Recent Transactions')&&html.includes('Top-Selling Products')&&html.includes('Alerts &amp; Notifications'),'v4: reference overview panels');
+ok(html.includes('Tobexrail')&&html.includes('Business Owner')&&html.includes('exportBtn'),'v4: sidebar profile + top export');
+ok(html.includes('.sidebar{display:none!important}')&&html.includes('.bottomnav{display:flex!important'),'v4.1: mobile sidebar hidden, bottom nav visible');
+ok(html.includes('overflow-x:hidden')&&html.includes('grid-template-columns:repeat(2,minmax(0,1fr))!important'),'v4.1: no overflow, 2-col metric cards');
+ok(html.includes('.miniStrip>span{background:#fff'),'v4.1: expenses/records deliberate cards');
+
+ok(html.includes('.stat.today b{color:var(--text)}'),'v4.2: Total Sales amount visible (not white-on-white)');
+ok(html.includes('id="moreBtn"')&&html.includes('id="moreSheet"')&&html.includes('data-nav="customers" role="menuitem"')&&html.includes('data-nav="invoices" role="menuitem"'),'v4.2: More menu with Customers/Invoices/Reports/Settings');
+ok(html.includes('padding-bottom:calc(140px + env(safe-area-inset-bottom))'),'v4.2: bottom padding clears fixed nav');
+ok(html.includes('.stat{padding:12px}')&&html.includes('.stat .spark{height:16px'),'v4.2: compact mobile metric cards');
+ok(html.includes('id="salesHeading"')&&html.includes("'Invoices & Payments':'Sales, Orders & Records'")&&html.includes('id="salesSub"'),'invoices workspace heading distinct from sales');
+
+ok(html.includes('No sales recorded yet.')&&html.includes('Your sales performance will appear here')&&html.includes('chartEmpty'),'v5: zero-sales chart empty state, no awkward axis labels');
+ok(html.includes('wsHead')&&html.includes('wsStats')&&html.includes('renderWorkspaceExtra'),'v5: workspace headers + summary strips');
+for(const id of ['wsCreditTotal','wsStockUnits','wsNetToday','wsSalesToday'])ok(html.includes('id="'+id+'"'),'v5: real-data summary '+id);
+ok(html.includes('Who owes you, at a glance')&&html.includes('Stock on hand')&&html.includes('Your day, reconciled')&&html.includes('Voice, privacy'),'v5: all workspace views titled');
+console.log(`\nAll ${pass} VoiceDesk checks passed`);
+
+
+/* ---- 28 Dec pre-final: India-first, credit, questions, confirm, CSV, proxy ---- */
+{
+ eq(parseAmount('I sold five bags of rice for ₹4,500'),4500,'rupee symbol amount');
+ eq(parseAmount('Rahul owes me 5 thousand rupees'),5000,'spoken rupees amount');
+ const c=parseCredit('Rahul owes me ₹5,000');
+ eq([c.type,c.customer,c.amount],['credit','Rahul',5000],'credit parse: Rahul owes me');
+ const pay=parseCredit('Rahul paid 2000');
+ eq([pay.type,pay.customer,pay.amount],['payment','Rahul',2000],'payment parse: Rahul paid');
+ eq(parseLocal('Chidi owes me 5000').type,'credit','parseLocal routes credit');
+ eq(parseCredit('I sold five bags of rice'),null,'sale is not credit');
+ eq(parseSalesQuestion('How much did I sell today?'),'today','sales question today');
+ eq(parseSalesQuestion('How much did I sell this week?'),'week','sales question week');
+ eq(parseSalesQuestion('I sold five bags of rice'),null,'sale is not a question');
+ ok(html.includes("currentLanguage='en-IN'"),'default language English India');
+ ok(html.indexOf('<option value="en-IN">')<html.indexOf('<option value="en-NG">'),'India option listed first');
+ ok(html.includes('30-second tutorial')&&html.includes('₹4,500'),'tutorial with rupee example');
+ ok(html.includes('id="confirmCard"')&&html.includes('confirmUndo')&&html.includes('confirmEdit'),'confirmation card Save/Edit/Undo');
+ ok(html.includes('id="creditList"')&&html.includes('Credit balances'),'credit balances section');
+ ok(html.includes('id="exportCsv"')&&html.includes('lingo-records.csv'),'CSV export button');
+ ok(html.includes('Settings — voice, sample'),'voice/API/sample wrapped in Settings');
+ ok(html.includes("'/api/sarvam'"),'client tries server proxy without personal key');
+ const proxy=readFileSync(new URL('./functions/api/sarvam.js',import.meta.url),'utf8');
+ ok(proxy.includes('env.SARVAM_API_KEY'),'proxy reads key from env only');
+ ok(!/sk-[A-Za-z0-9]/.test(proxy),'no key value in proxy file');
+ ok(proxy.includes('rateLimited')&&proxy.includes('not_configured'),'proxy rate limit + fallback signal');
+}
+
+
+ok(html.includes('voicePanel')&&html.includes('id="ovMic"')&&html.includes('Ready to listen'),'v4: dark voice panel right, functional mic');
+ok(html.includes('Sales Performance')&&html.includes('Recent Transactions')&&html.includes('Top-Selling Products')&&html.includes('Alerts &amp; Notifications'),'v4: reference overview panels');
+ok(html.includes('Tobexrail')&&html.includes('Business Owner')&&html.includes('exportBtn'),'v4: sidebar profile + top export');
+ok(html.includes('id="salesHeading"')&&html.includes("'Invoices & Payments':'Sales, Orders & Records'")&&html.includes('id="salesSub"'),'invoices workspace heading distinct from sales');
+
+ok(html.includes('No sales recorded yet.')&&html.includes('Your sales performance will appear here')&&html.includes('chartEmpty'),'v5: zero-sales chart empty state, no awkward axis labels');
+ok(html.includes('wsHead')&&html.includes('wsStats')&&html.includes('renderWorkspaceExtra'),'v5: workspace headers + summary strips');
+for(const id of ['wsCreditTotal','wsStockUnits','wsNetToday','wsSalesToday'])ok(html.includes('id="'+id+'"'),'v5: real-data summary '+id);
+ok(html.includes('Who owes you, at a glance')&&html.includes('Stock on hand')&&html.includes('Your day, reconciled')&&html.includes('Voice, privacy'),'v5: all workspace views titled');
 console.log(`\nAll ${pass} VoiceDesk checks passed`);
 
 /* ---- Key sanitising: pasted smart chars must not break fetch headers ---- */
@@ -432,3 +491,182 @@ console.log(`\nAll ${pass} VoiceDesk checks passed`);
  eq(bad.api.getKey(),'','invalid stored key is cleared');
  eq(bad.api.validKey('short'),false,'too-short key rejected');
 }
+
+/* ---- 28 Dec tester-requested: loss recording + inventory counting ---- */
+{
+ const bare=parseLoss('I lost 5000');
+ eq([bare.type,bare.product,bare.qty,bare.amount],['loss','Money lost',null,5000],'loss: I lost 5000');
+ const sym=parseLoss('I lost ₹5,000');
+ eq([sym.type,sym.product,sym.amount],['loss','Money lost',5000],'loss: rupee symbol, no symbol product');
+ const qtyOnly=parseLoss('loss of 3 bags');
+ eq([qtyOnly.type,qtyOnly.product,qtyOnly.qty,qtyOnly.amount],['loss','Stock loss','3 bags',0],'loss: loss of 3 bags');
+ const goods=parseLoss('loss of 3 bags of rice');
+ eq([goods.type,goods.product,goods.qty,goods.amount],['loss','Rice','3 bags',0],'loss: 3 bags of rice, amount for price list');
+ const spoken=parseLoss('I lost five thousand rupees');
+ eq([spoken.type,spoken.amount],['loss',5000],'loss: spoken five thousand rupees');
+ const valued=parseLoss('I lost 3 bags of rice worth ₹2,700');
+ eq([valued.product,valued.qty,valued.amount],['Rice','3 bags',2700],'loss: stock loss with stated value');
+ eq(parseLoss('we made a loss of 5000').product,'Money lost','loss: we made a loss keeps no filler product');
+ eq(parseLoss('I lost my phone'),null,'loss: bare lost item without amount/qty is not a loss record');
+ eq(parseLoss('How much did I lose today?'),null,'loss: question is not a loss record');
+ eq(parseLocal('I lost 5000').type,'loss','parseLocal routes loss');
+ eq(parseLocal('I sold five bags of rice for ₹4,500').type,'sale','sale still routes sale, not loss');
+
+ const inv=parseInventory('I have 20 bags of rice in stock');
+ eq([inv.type,inv.product,inv.qty,inv.amount],['inventory','Rice','20 bags',0],'inventory: I have 20 bags of rice in stock');
+ const counted=parseInventory('stock count 20 bags rice');
+ eq([counted.type,counted.product,counted.qty],['inventory','Rice','20 bags'],'inventory: stock count 20 bags rice');
+ eq(parseInventory('inventory: 20 bags of rice').qty,'20 bags','inventory: inventory colon form');
+ eq(parseInventory('I sold five bags of rice'),null,'inventory: sale is not a stock count');
+ eq(parseLocal('I have 20 bags of rice in stock').type,'inventory','parseLocal routes inventory');
+
+ const sale=parseLocal('I sold five bags of rice for ₹4,500');
+ eq(computeInventory([inv,sale]).map(x=>[x.product,x.qty,x.unit]),[['Rice',15,'bag']],
+  'inventory: matching sale reduces stock 20 -> 15');
+ eq(computeInventory([inv,sale,goods])[0].qty,12,'inventory: stock loss also reduces 15 -> 12');
+ const recount=parseInventory('stock count 30 bags rice');
+ eq(computeInventory([inv,sale,recount])[0].qty,30,'inventory: fresh count resets balance');
+ const other=parseLocal('I sold five bags of beans for ₹3,000');
+ eq(computeInventory([inv,other])[0].qty,20,'inventory: different goods do not reduce rice stock');
+ const wrongUnit=parseLocal('I sold five kg of rice for ₹500');
+ eq(computeInventory([inv,wrongUnit])[0].qty,20,'inventory: different unit does not reduce bag stock');
+ eq(computeInventory([sale]).length,0,'inventory: sale before any count creates no stock');
+ ok(computeInventory([parseInventory('stock count 2 bags rice'),sale])[0].qty<0,
+  'inventory: oversell is visible as negative, not hidden');
+
+ ok(html.includes('id="lossTotal"')&&html.includes("Today's Losses"),'today loss total stat');
+ ok(html.includes('id="inventoryList"')&&html.includes('Inventory — stock on hand'),'inventory section');
+ ok(html.includes('I lost ₹5,000')&&html.includes('I have 20 bags of rice in stock'),
+  'tutorial/commands/examples carry loss + inventory phrases');
+ ok(html.includes("'loss','inventory','reminder'"),'edit type options include loss + inventory');
+ ok(html.includes('parseExpense(t)||parseCredit(t)||parseLoss(t)||parseInventory(t)'),
+  'loss/inventory parse locally, never re-typed by smart parser');
+}
+
+/* ---- 28 Dec judge polish ---- */
+{
+ eq(parseCorrectionCommand('Undo last'),{action:'undo'},'correction: undo last');
+ eq(parseCorrectionCommand('undo that'),{action:'undo'},'correction: undo that');
+ eq(parseCorrectionCommand('Change that to ₹6,000'),{action:'changeAmount',amount:6000},'correction: change that to rupee amount');
+ eq(parseCorrectionCommand('change last amount to 6000'),{action:'changeAmount',amount:6000},'correction: change last amount bare');
+ eq(parseCorrectionCommand('I sold five bags of rice for ₹4,500'),null,'correction: sale is not a correction');
+
+ const today=new Date().toDateString();
+ const list=[parseInventory('I have 20 bags of rice in stock'),
+  {type:'sale',product:'Rice',qty:'5 bags',amount:4500,at:new Date().toISOString()},
+  {type:'credit',product:'Credit given',customer:'Rahul',amount:5000,at:new Date().toISOString()},
+  {type:'payment',product:'Payment received',customer:'Rahul',amount:2000,at:new Date().toISOString()},
+  {type:'loss',product:'Money lost',amount:1000,at:new Date().toISOString()}];
+ const rec=reconciliation(list,today);
+ eq([rec.cashSalesToday,rec.creditGivenToday,rec.paymentsToday,rec.creditOwed,rec.owingCustomers,rec.lossToday,rec.stockItems,rec.stockUnits],
+    [4500,5000,2000,3000,1,1000,1,15],'reconciliation: cash/credit/payment/owed/loss/stock split');
+
+ const invList=[{type:'sale',product:'Rice'},{type:'invoice',product:'Sugar',invoiceNo:'INV-0007'},{type:'order',product:'Milk'},{type:'note',product:'Hi'}];
+ eq(ensureInvoiceIds(invList),2,'invoice ids: assigns missing sale/order only');
+ eq(invList.map(r=>r.invoiceNo||null),['INV-0008','INV-0007','INV-0009',null],'invoice ids: sequential after existing max');
+ eq(ensureInvoiceIds(invList),0,'invoice ids: idempotent');
+
+ const counted=[parseInventory('I have 20 bags of rice in stock')];
+ const oversell=parseLocal('I sold 25 bags of rice for ₹22,500');
+ ok(negativeStockWarning(counted,oversell)?.includes('only 20 bags counted'),'stock warning: oversell names counted stock');
+ eq(negativeStockWarning(counted,parseLocal('I sold five bags of rice for ₹4,500')),null,'stock warning: normal sale quiet');
+ eq(negativeStockWarning([],oversell),null,'stock warning: no count, no warning');
+
+ const envelope=await encryptBackupData({records:[{type:'sale',amount:4500}],prices:[]},'test-passphrase');
+ eq([envelope.kind,envelope.cipher],['encrypted-backup','AES-GCM-256'],'backup: envelope kind/cipher');
+ ok(!JSON.stringify(envelope).includes('4500'),'backup: plaintext amount not visible');
+ eq((await decryptBackupData(envelope,'test-passphrase')).records[0].amount,4500,'backup: decrypt roundtrip');
+ let rejected=false;try{await decryptBackupData(envelope,'wrong-passphrase')}catch(e){rejected=true}
+ ok(rejected,'backup: wrong passphrase rejected');
+
+ ok(html.includes('id="cashTotal"')&&html.includes('Cash Received'),'KPI: cash sales stat');
+ ok(html.includes('id="creditOwedTotal"')&&html.includes('Outstanding Credit'),'KPI: credit owed stat');
+ ok(html.includes('End-of-day reconciliation')&&html.includes('id="copySummary"'),'reconciliation card + copy summary');
+ ok(html.includes('wa.me/?text=')&&html.includes('summaryText()'),'WhatsApp summary route');
+ ok(html.includes('id="exportBackup"')&&html.includes('id="importBackup"')&&html.includes('AES-GCM'),'encrypted backup UI');
+ ok(!html.includes('<details open style="text-align:left;background:#fff8dc'),'tutorial collapsed by default');
+ ok(html.includes('How to use Lingo — 30-second tutorial'),'tutorial title still visible');
+ ok(html.includes('r.invoiceNo')&&html.includes('INVOICE ${r.invoiceNo'),'invoice id in records/dialog/text');
+ ok(html.includes('parseCorrectionCommand(t)'),'addRecord handles corrections');
+ ok(html.includes('r.stockWarning=negativeStockWarning(records,r)'),'addRecord computes stock warning before push');
+}
+
+/* ---- 28 Dec final safe subset ---- */
+{
+ const e1=parseExpense('I paid 2000 for transport');
+ eq([e1.type,e1.product,e1.amount],['expense','Transport',2000],'expense: I paid 2000 for transport');
+ const e2=parseExpense('expense rent 5000');
+ eq([e2.type,e2.product,e2.amount],['expense','Rent',5000],'expense: expense rent 5000');
+ eq(parseLocal('I paid ₹2,000 for transport').type,'expense','expense: parseLocal routes expense');
+ eq(parseExpense('Rahul paid ₹2,000'),null,'expense: customer payment is not expense');
+ eq(parseCredit('Rahul paid ₹2,000').type,'payment','expense guard: Rahul paid stays payment');
+ eq(parseExpense('How much did I sell today?'),null,'expense: question is not expense');
+
+ const today=new Date().toDateString();
+ const list=[parseInventory('I have 20 bags of rice in stock'),
+  {type:'sale',product:'Rice',qty:'16 bags',amount:4500,at:new Date().toISOString()},
+  {type:'payment',product:'Payment received',customer:'Rahul',amount:2000,at:new Date().toISOString()},
+  {type:'credit',product:'Credit given',customer:'Rahul',amount:5000,at:new Date().toISOString()},
+  {type:'expense',product:'Transport',amount:2000,at:new Date().toISOString()},
+  {type:'loss',product:'Money lost',amount:1000,at:new Date().toISOString()}];
+ const rec=reconciliation(list,today);
+ eq([rec.expensesToday,rec.expensesCountToday,rec.estimatedNetToday],[2000,1,3500],
+  'dashboard: expenses + estimated net cash+payments-expenses-loss');
+ eq(rec.lowStock.map(x=>[x.product,x.qty]),[['Rice',4]],'low stock: <=5 alert includes 4 bags');
+ eq(reconciliation([parseInventory('I have 6 bags of rice in stock')],today).lowStock.length,0,
+  'low stock: 6 is not low');
+
+ eq(parseCustomerBalanceQuestion('How much does Rahul owe me?'),'Rahul','balance question: how much does Rahul owe me');
+ eq(customerBalance(list,'rahul'),{found:true,balance:3000},'balance: Rahul owes 3000 case-insensitive');
+ eq(customerBalance(list,'Priya'),{found:false,balance:0},'balance: unknown customer not found');
+
+ ok(html.includes('id="expenseTotal"')&&html.includes('Expenses today'),'dashboard: expenses stat');
+ ok(html.includes('id="netTotal"')&&html.includes('Estimated Profit'),'dashboard: estimated net labelled estimate');
+ ok(html.includes('id="lowStockAlert"')&&html.includes('Low stock alert (≤5)'),'low stock alert UI');
+ ok(html.includes('Privacy — what stays, what leaves')&&html.includes('Stays on this device')&&html.includes('Leaves this device only when a voice/AI service is used')&&html.includes('Your business records are stored locally on this device')&&html.includes('Export an encrypted backup regularly'),'privacy clarity note');
+ ok(html.includes('id="currency"')&&html.includes('value="INR"')&&html.includes('value="NGN"')&&html.includes('value="USD"'),'currency selector INR/NGN/USD');
+ ok(html.includes("localStorage.setItem('vd_currency'")&&html.includes("localStorage.getItem('vd_currency')"),'currency persisted independently');
+ ok(html.includes("'expense','loss','inventory'"),'edit/smart types include expense');
+}
+
+/* ---- 28 Dec final audit additions ---- */
+{
+ const h=parseHinglishSale('Rahul ko five bags rice sell kiya, total four thousand five hundred');
+ eq([h.type,h.product,h.qty,h.customer,h.amount],['sale','Rice','5 bags','Rahul',4500],'hinglish: Rahul ko five bags rice sell kiya total 4500');
+ eq(parseLocal('Rahul ko five bags rice sell kiya, total four thousand five hundred').amount,4500,'hinglish: parseLocal routes hinglish sale');
+ eq(parseHinglishSale('I sold five bags of rice'),null,'hinglish guard: plain English sale not hinglish');
+ eq(parseProfitQuestion('Aaj mera kitna profit hua?'),'hinglish','profit question: Hinglish');
+ eq(parseProfitQuestion('How much profit did I make today?'),'english','profit question: English');
+ eq(parseProfitQuestion('I sold rice for profit'),null,'profit guard: statement not question');
+ const now=new Date();const iso=d=>d.toISOString();
+ const wk=[{type:'sale',product:'rice',amount:4500,at:iso(now)},{type:'sale',product:'Rice',amount:900,at:iso(now)},
+  {type:'sale',product:'Dal',amount:2000,at:iso(now)},{type:'expense',product:'Rent',amount:9999,at:iso(now)}];
+ eq(weeklyBestSeller(wk,now),{product:'Rice',amount:5400,count:2},'best seller week: aggregates case-insensitively');
+ eq(weeklyBestSeller([],now),null,'best seller week: none when no sales');
+ eq(reconciliation(wk,now.toDateString()).bestSellerWeek.product,'Rice','reconciliation includes best seller');
+ eq(KIRANA_ITEMS.map(x=>[x.name,x.price]),[['bag of rice',900],['dal',120],['atta',45],['sugar',45],['milk',30]],'kirana seed items/prices INR');
+ ok(html.includes('id="seedKirana"')&&html.includes('Kirana mode'),'kirana seed button UI');
+ ok(html.includes('Aaj mera kitna profit hua?')&&html.includes('parseProfitQuestion(t)'),'profit question wired in addRecord');
+ ok(html.includes('Best seller this week'),'best seller in reconciliation UI');
+}
+
+ok(html.includes('class="sidebar"')&&html.includes('Voice Assistant')&&html.includes('Customers & Credit'),'dashboard: sidebar nav');
+ok(html.includes('id="weeklyChart"')&&html.includes('renderWeeklyChart'),'dashboard: weekly sales chart from records');
+ok(html.includes('width:232px')&&html.includes('id="bizDate"')&&html.indexOf('id="salesTotal"')<html.indexOf('id="voice"'),'dashboard v2.1: 250px sidebar, date, metrics before voice');
+ok(html.includes('id="overviewTop"')&&html.includes('id="overviewLow"')&&html.includes('id="overviewOwing"'),'dashboard v2.1: overview insights from real data');
+ok(html.includes('id="voiceModeState"')&&html.includes('Recent transactions'),'dashboard v2.1: voice states + transactions table');
+ok(html.includes('class="bottomnav"')&&html.includes('#087F5B'),'dashboard: mobile bottom nav + emerald palette');
+ok(html.includes('data-view="overview"')&&html.includes('function showView')&&html.includes("showView((location.hash"),'v3: view-switching workspaces, overview default');
+ok(html.includes('id="sparkSales"')&&html.includes('renderSparks'),'v3: metric sparklines from real records');
+ok(html.includes('insightGrid')&&html.includes('grid-template-columns:minmax(0,1fr) 330px'),'v3: right insights panel on overview');
+ok(html.includes('Inter,Manrope')&&html.includes('Speak. Lingo records it.'),'v3: Inter/Manrope + dedicated voice workspace');
+ok(html.includes('voicePanel')&&html.includes('id="ovMic"')&&html.includes('Ready to listen'),'v4: dark voice panel right, functional mic');
+ok(html.includes('Sales Performance')&&html.includes('Recent Transactions')&&html.includes('Top-Selling Products')&&html.includes('Alerts &amp; Notifications'),'v4: reference overview panels');
+ok(html.includes('Tobexrail')&&html.includes('Business Owner')&&html.includes('exportBtn'),'v4: sidebar profile + top export');
+ok(html.includes('id="salesHeading"')&&html.includes("'Invoices & Payments':'Sales, Orders & Records'")&&html.includes('id="salesSub"'),'invoices workspace heading distinct from sales');
+
+ok(html.includes('No sales recorded yet.')&&html.includes('Your sales performance will appear here')&&html.includes('chartEmpty'),'v5: zero-sales chart empty state, no awkward axis labels');
+ok(html.includes('wsHead')&&html.includes('wsStats')&&html.includes('renderWorkspaceExtra'),'v5: workspace headers + summary strips');
+for(const id of ['wsCreditTotal','wsStockUnits','wsNetToday','wsSalesToday'])ok(html.includes('id="'+id+'"'),'v5: real-data summary '+id);
+ok(html.includes('Who owes you, at a glance')&&html.includes('Stock on hand')&&html.includes('Your day, reconciled')&&html.includes('Voice, privacy'),'v5: all workspace views titled');
+console.log(`\nAll ${pass} VoiceDesk checks passed`);

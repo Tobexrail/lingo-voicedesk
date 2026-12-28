@@ -1,10 +1,10 @@
 # 🎙️ Lingo · VoiceDesk AI
 
-**Speak it. It's recorded.**
+**Speak. Sell. Grow.**
 
 Voice-first records for small businesses that run on voice, not typing. A busy trader says *"I just sold five bags of rice"* — Lingo records the sale, multiplies it by the saved price list (5 × ₦10,000 = ₦50,000), updates today's sales total, and reads the confirmation back out loud. Hands-free wake word: **"Hey Lingo"**.
 
-Built solo for the **Sarvam Year-End Hackathon** (25–30 Dec 2026), Open Initiative track.
+Built solo for the **Sarvam Year-End Hackathon** (25–29 Dec 2026), Open Initiative track.
 
 ## 🔗 Live app
 
@@ -18,7 +18,7 @@ Built solo for the **Sarvam Year-End Hackathon** (25–30 Dec 2026), Open Initia
 | 🧠 **Sarvam-105B** | Understands messy speech into a structured record: type, product, quantity, amount, customer | `POST https://api.sarvam.ai/v2/chat/completions`, `model=sarvam-105b`, JSON extraction with local-parser fallback |
 | 🔊 **Bulbul** text-to-speech | Reads the confirmation back in the trader's own language and chosen gender | `POST https://api.sarvam.ai/text-to-speech`, `model=bulbul:v3`, recommended male/female speaker per Indian language |
 
-Auth: `api-subscription-key` header (Sarvam's preferred scheme). The key is pasted by the user in the app and stored **only in that browser's localStorage** — never in this repo, never on a server. Without a key, browser speech recognition + a smart local parser + neural readback voices still work, so the app never dead-ends.
+Auth: `api-subscription-key` header. **Judges need no key:** the live app calls Sarvam through a server-side Cloudflare Pages Function (`functions/api/sarvam.js`) with the key held as an encrypted Cloudflare secret — never in this repo or the browser. A user-pasted key (stored only in that browser) is still supported, and without any key the app falls back to browser speech + local parser + neural readback, so it never dead-ends.
 
 ## 🌐 10 Indian languages (+ 7 more)
 
@@ -47,12 +47,12 @@ Plus English (India), English (Nigeria), Spanish, French, Russian, Portuguese an
 
 ## 🛠️ Tech
 
-Single-file web app (`index.html`, no build step) + one Cloudflare Pages Function (`functions/api/tts.js`, neural readback relay with exact-voice confirmation). Deployed on Cloudflare Pages. Records in localStorage; voice sample in IndexedDB.
+Single-file web app (`index.html`, no build step) + two Cloudflare Pages Functions: `functions/api/sarvam.js` (Saaras / Sarvam-105B / Bulbul proxy, rate-limited) and `functions/api/tts.js` (neural readback relay). Premium dashboard, 8 workspaces: Overview, Voice Assistant, Sales & Orders, Customers & Credit, Inventory, Invoices & Payments, Reports & Analytics, Settings. Deployed on Cloudflare Pages. Records in localStorage (`vd_records`, device-local); voice sample in IndexedDB.
 
 ## ✅ Tests
 
 ```bash
-node test-voicedesk.mjs   # 246 checks: parsing, money, price list, readback gender, key handling, 10 Indian languages, 3 Sarvam products
+node test-voicedesk.mjs   # 402 checks: parsing, money, price list, readback gender, key handling, 10 Indian languages, 3 Sarvam products
 node test-wake.mjs        # 11 checks: Hey Lingo wake-word collector
 ```
 
@@ -61,7 +61,8 @@ Tests extract and run the real logic from `index.html`, including a whole-script
 ## 📈 Progress
 
 - **Started / Building / Shipped:** live link above, improving daily through the hackathon
-- Demo video: coming before final submission
+- Checkpoints 2, 3 and 4 submitted; TTS feedback submitted
+- Demo: 15s Checkpoint 2 clip in `checkpoint2/`; final demo video recording before final submission (29 Dec 2026)
 
 ---
 
@@ -105,3 +106,61 @@ Tests extract and run the real logic from `index.html`, including a whole-script
 - "I just sold five bags of rice" now parses SALE Rice 5 bags (filler just/I sold/record a sale of stripped from product, local + Sarvam product), price list multiplies bag-of-rice price ×5, readback exactly "Recorded, five bags of rice, 50,000 naira."
 - In-app Simple commands guide: sale/order/invoice/reminder/message/price-list examples. Explicit command type wins (message containing "order" stays message).
 - Tests: 121 VoiceDesk + 11 wake checks.
+
+## Server Sarvam proxy (28 Dec 2026)
+`functions/api/sarvam.js` lets judges use Saaras + Sarvam-105B + Bulbul
+with no personal key. Set `SARVAM_API_KEY` in Cloudflare Pages >
+sarvam-voicedesk > Settings > Environment variables (Production), then
+redeploy. Without it the app falls back to browser voice + local parsing.
+Also added: English (India) + ₹ default, confirmation card with Undo,
+credit balances ("Rahul owes me ₹5,000" / "Rahul paid ₹2,000"),
+"How much did I sell today/this week?", CSV export, Settings section.
+Tester-requested (28 Dec): loss recording ("I lost ₹5,000" / "loss of
+3 bags of rice", with today's loss total) and inventory counting
+("I have 20 bags of rice in stock" / "stock count 20 bags rice" —
+matching sales and stock losses reduce the count, a fresh count resets it).
+
+## Judge polish (28 Dec 2026)
+- Cash vs credit KPI split: cash sales today excludes credit; credit owed shows outstanding balances.
+- End-of-day reconciliation: cash, credit given, payments, credit owed, stock items/units, loss, cash-minus-loss, with Copy WhatsApp/text summary + WhatsApp share.
+- Sequential invoice IDs (INV-0001…) on sale/order/invoice records, invoice dialog/share text and CSV.
+- Negative-stock warning on confirmation card + readback when a sale/loss exceeds counted stock.
+- Voice/text corrections: "Undo last" and "Change that to ₹6,000".
+- Encrypted JSON backup export/import with passphrase (PBKDF2-SHA256 + AES-GCM-256, WebCrypto) alongside CSV.
+- Tutorial collapsed by default, title visible.
+
+## Final safe subset (28 Dec 2026)
+- Expense recording: "I paid ₹2,000 for transport" / "Expense rent ₹5,000".
+- Dashboard: expenses today + estimated net today (cash + payments − expenses − loss, labelled estimate).
+- Low-stock alerts at ≤5 units in inventory, reconciliation and WhatsApp summary.
+- Customer balance question: "How much does Rahul owe me?"
+- Privacy note: records/prices/sample stay on device; audio/transcript may go to Sarvam/browser speech only when voice/AI is used.
+- Currency selector INR/NGN/USD, independent of language, persisted on device.
+
+## Final audit additions (28 Dec 2026)
+- Kirana mode seed button: bag of rice ₹900/bag, dal ₹120/kg, atta ₹45/kg, sugar ₹45/kg, milk ₹30/litre (editable in price list).
+- Hinglish sale: "Rahul ko five bags rice sell kiya, total four thousand five hundred" → sale, Rice, 5 bags, Rahul, ₹4,500.
+- Profit question: "Aaj mera kitna profit hua?" / "How much profit did I make today?" → estimated net with cash/payments/expenses/loss breakdown, labelled estimate.
+- Reconciliation + WhatsApp summary: best seller this week (Monday-start, by sales amount).
+
+## Dashboard v2.0 redesign (28 Dec 2026)
+Premium SaaS frontend: emerald design system (#087F5B/#064E3B/#E8F5EF), fixed sidebar (Overview, Voice Assistant, Sales & Orders, Customers & Credit, Inventory, Invoices & Payments, Reports & Analytics, Settings) with inline SVG icons, sticky top header with record search, welcome overview, metric cards, weekly-sales bar chart computed from actual sale records, mobile bottom navigation. All existing IDs, business logic, localStorage/IndexedDB data and Sarvam Saaras/105B/Bulbul integrations preserved; no demo data.
+
+## Dashboard v2.1 (28 Dec 2026)
+250px sidebar, welcome + business date + metric cards first (sales, cash, credit, loss, orders, estimated net), overview top products / low stock / outstanding from real records, voice state pill (Ready/Listening/Processing/Saved/Needs attention), recent-transactions table styling, emoji-free headings. Logic, data and Sarvam proxy unchanged.
+
+## Dashboard V3 (28 Dec 2026)
+View-switching workspaces (Overview default; Voice, Sales, Customers, Inventory, Invoices, Reports, Settings show one at a time), Inter/Manrope stack, metric sparklines from real 7-day records, right insights rail on Overview, dedicated voice workspace. All logic/IDs/data/Sarvam preserved. Version v2026.12.28-11:10 WAT.
+
+## V4 reference Overview (28 Dec 2026)
+Reconstructed Overview to Tobex reference: dark sidebar+profile, top search/bell/language/export, 6 metric cards with real trends/sparklines, sales line chart, dark voice panel (functional mic), insights, recent transactions, top products, alerts. All data real records; logic/Sarvam preserved.
+
+- v2026.12.28-11:25 WAT: mobile correction — sidebar hidden <=900px, bottom nav, full-width, 2-col metrics, expenses/records cards, no overflow.
+
+- v2026.12.28-11:30 WAT: mobile corrections — Total Sales amount colour fix (was white-on-white), compact metric cards, More menu (Customers/Invoices/Reports/Settings) in bottom nav, extra bottom padding so fixed nav never covers content/voice panel.
+
+## Final release candidate (28 Dec 2026)
+- Overview design approved (desktop + mobile screenshots); all 8 workspaces verified switching.
+- Regression: 402 VoiceDesk + 11 wake checks pass. Sarvam proxy live: `/api/sarvam` configured (Saaras v3, Sarvam-105B, Bulbul v3).
+- Security review 28 Dec: no real API keys in repo/code (only fake test fixtures); server key only as Cloudflare secret; `.env*`/`.dev.vars`/`.wrangler/` gitignored; encrypted backup PBKDF2-SHA256 + AES-GCM-256.
+- Feature freeze for final submission.

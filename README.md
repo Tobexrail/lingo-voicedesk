@@ -45,6 +45,7 @@ Plus English (India), English (Nigeria), Spanish, French, Russian, Portuguese an
 - **Customer payment reminder** — beside anyone who owes you in Customers & Credit: WhatsApp reminder / copy reminder with their exact outstanding balance prefilled; you pick the customer and send
 - **Repeat last sale** — one-tap button in Voice Assistant and Sales & Orders, or hands-free "Hey Lingo, repeat last sale": the same sale (product, quantity, customer, amount) is saved again instantly with a fresh invoice number and stock check
 - **Clear all + recycle bin** — Sales & Orders has **Clear all records**; cleared records (and single deletes) move to the recycle bin first, can be restored one-by-one or all within **30 days**, and are automatically permanently deleted after 30 days when Lingo is opened (price list/settings are kept; encrypted backup includes the bin)
+- **Tutorial guide in every app language** — round **?** button on every page (plus Tutorial in the sidebar / mobile More menu) opens a plain-language guide to every feature with "try saying" examples; the guide language switcher mirrors the voice language list (English India/Nigeria, 10 Indian languages, Spanish, French, Russian, Portuguese, Arabic with right-to-left), translations prepared with Sarvam-105B and built into the page
 - **Simple command guide** built into the app: *"I just sold five bags of rice."*
 
 ## 🧪 Try it in 30 seconds
@@ -57,12 +58,12 @@ Plus English (India), English (Nigeria), Spanish, French, Russian, Portuguese an
 
 ## 🛠️ Tech
 
-Single-file web app (`index.html`, no build step) + two Cloudflare Pages Functions: `functions/api/sarvam.js` (Saaras / Sarvam-105B / Bulbul proxy, rate-limited) and `functions/api/tts.js` (neural readback relay). Premium dashboard, 8 workspaces: Overview, Voice Assistant, Sales & Orders, Customers & Credit, Inventory, Invoices & Payments, Reports & Analytics, Settings. Deployed on Cloudflare Pages. Records in localStorage (`vd_records`, device-local); voice sample in IndexedDB.
+Single-file web app (`index.html`, no build step) + two Cloudflare Pages Functions: `functions/api/sarvam.js` (Saaras / Sarvam-105B / Bulbul proxy, rate-limited) and `functions/api/tts.js` (neural readback relay). Premium dashboard, 9 workspaces: Overview, Voice Assistant, Sales & Orders, Customers & Credit, Inventory, Invoices & Payments, Reports & Analytics, Tutorial, Settings. Deployed on Cloudflare Pages. Records in localStorage (`vd_records`, device-local); voice sample in IndexedDB.
 
 ## ✅ Tests
 
 ```bash
-node test-voicedesk.mjs   # 476 checks: parsing, money, price list, readback gender, key handling, 10 Indian languages, 3 Sarvam products
+node test-voicedesk.mjs   # 549 checks: parsing, money, price list, readback gender, key handling, 10 Indian languages, 3 Sarvam products
 node test-wake.mjs        # 11 checks: Hey Lingo wake-word collector
 ```
 
@@ -75,6 +76,7 @@ Tests extract and run the real logic from `index.html`, including a whole-script
 - Demo video (2:41): https://youtu.be/g2L6z-H1sno · 15s Checkpoint 2 clip in `checkpoint2/`
 - 29 Dec: clear-all-records button + 30-day recycle bin (restore one/all, delete forever, auto-purge at 30 days). Tests: 436 VoiceDesk + 11 wake checks
 - 29 Dec: daily profit voice summary, low-stock WhatsApp alert, customer payment reminders, repeat last sale (button + "Hey Lingo, repeat last sale"). Tests: 476 VoiceDesk + 11 wake checks
+- 29 Dec: tutorial guide — floating ? button on every page + sidebar Tutorial, plain-language breakdown of every feature, guide language switcher matching all 17 app languages. Tests: 549 VoiceDesk + 11 wake checks
 
 ---
 

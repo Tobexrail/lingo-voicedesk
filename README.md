@@ -40,6 +40,10 @@ Plus English (India), English (Nigeria), Spanish, French, Russian, Portuguese an
 - **Forgiving speech handling** — Nigerian-English mishear corrections (sought/sort → sold, cartoons → cartons), quantity is never mistaken for money, duplicate-fragment guard, 4-second pause tolerance
 - **Private by design** — records, prices, voice sample and API key stay on the device (localStorage / IndexedDB)
 - **Light/dark theme toggle** — moon/sun in the top bar, saved on device
+- **Daily profit voice summary** — Reports (or say "Daily profit summary") reads estimated profit, cash sales, payments, expenses, loss, credit owed and low stock aloud, with the same summary shown on screen; profit is labelled an estimate
+- **Low-stock WhatsApp alert** — Inventory button opens WhatsApp with items at 5 or fewer prefilled (copy option too); you pick the recipient, nothing is sent automatically
+- **Customer payment reminder** — beside anyone who owes you in Customers & Credit: WhatsApp reminder / copy reminder with their exact outstanding balance prefilled; you pick the customer and send
+- **Repeat last sale** — one-tap button in Voice Assistant and Sales & Orders, or hands-free "Hey Lingo, repeat last sale": the same sale (product, quantity, customer, amount) is saved again instantly with a fresh invoice number and stock check
 - **Clear all + recycle bin** — Sales & Orders has **Clear all records**; cleared records (and single deletes) move to the recycle bin first, can be restored one-by-one or all within **30 days**, and are automatically permanently deleted after 30 days when Lingo is opened (price list/settings are kept; encrypted backup includes the bin)
 - **Simple command guide** built into the app: *"I just sold five bags of rice."*
 
@@ -58,7 +62,7 @@ Single-file web app (`index.html`, no build step) + two Cloudflare Pages Functio
 ## ✅ Tests
 
 ```bash
-node test-voicedesk.mjs   # 436 checks: parsing, money, price list, readback gender, key handling, 10 Indian languages, 3 Sarvam products
+node test-voicedesk.mjs   # 476 checks: parsing, money, price list, readback gender, key handling, 10 Indian languages, 3 Sarvam products
 node test-wake.mjs        # 11 checks: Hey Lingo wake-word collector
 ```
 
@@ -70,6 +74,7 @@ Tests extract and run the real logic from `index.html`, including a whole-script
 - Checkpoints 2, 3 and 4 submitted; TTS feedback submitted
 - Demo video (2:41): https://youtu.be/g2L6z-H1sno · 15s Checkpoint 2 clip in `checkpoint2/`
 - 29 Dec: clear-all-records button + 30-day recycle bin (restore one/all, delete forever, auto-purge at 30 days). Tests: 436 VoiceDesk + 11 wake checks
+- 29 Dec: daily profit voice summary, low-stock WhatsApp alert, customer payment reminders, repeat last sale (button + "Hey Lingo, repeat last sale"). Tests: 476 VoiceDesk + 11 wake checks
 
 ---
 

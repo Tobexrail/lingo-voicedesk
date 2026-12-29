@@ -40,6 +40,7 @@ Plus English (India), English (Nigeria), Spanish, French, Russian, Portuguese an
 - **Forgiving speech handling** — Nigerian-English mishear corrections (sought/sort → sold, cartoons → cartons), quantity is never mistaken for money, duplicate-fragment guard, 4-second pause tolerance
 - **Private by design** — records, prices, voice sample and API key stay on the device (localStorage / IndexedDB)
 - **Light/dark theme toggle** — moon/sun in the top bar, saved on device
+- **Clear all + recycle bin** — Sales & Orders has **Clear all records**; cleared records (and single deletes) move to the recycle bin first, can be restored one-by-one or all within **30 days**, and are automatically permanently deleted after 30 days when Lingo is opened (price list/settings are kept; encrypted backup includes the bin)
 - **Simple command guide** built into the app: *"I just sold five bags of rice."*
 
 ## 🧪 Try it in 30 seconds
@@ -57,7 +58,7 @@ Single-file web app (`index.html`, no build step) + two Cloudflare Pages Functio
 ## ✅ Tests
 
 ```bash
-node test-voicedesk.mjs   # 411 checks: parsing, money, price list, readback gender, key handling, 10 Indian languages, 3 Sarvam products
+node test-voicedesk.mjs   # 436 checks: parsing, money, price list, readback gender, key handling, 10 Indian languages, 3 Sarvam products
 node test-wake.mjs        # 11 checks: Hey Lingo wake-word collector
 ```
 
@@ -68,6 +69,7 @@ Tests extract and run the real logic from `index.html`, including a whole-script
 - **Started / Building / Shipped:** live link above, improving daily through the hackathon
 - Checkpoints 2, 3 and 4 submitted; TTS feedback submitted
 - Demo video (2:41): https://youtu.be/g2L6z-H1sno · 15s Checkpoint 2 clip in `checkpoint2/`
+- 29 Dec: clear-all-records button + 30-day recycle bin (restore one/all, delete forever, auto-purge at 30 days). Tests: 436 VoiceDesk + 11 wake checks
 
 ---
 

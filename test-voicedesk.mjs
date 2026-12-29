@@ -16,7 +16,7 @@ const ok=(value,msg)=>eq(Boolean(value),true,msg);
  const scripts=[...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
  let parses=scripts.length>=2;try{scripts.forEach(s=>new Function(s))}catch(e){parses=false;console.error(e)}
  ok(parses,'entire inline script parses (no syntax error)');
- ok(html.includes('v2026.12.29-10:30 WAT'),'visible cache-bust version stamp present');
+ ok(html.includes('v2026.12.29-10:45 WAT'),'visible cache-bust version stamp present');
 }
 
 /* ---- Parse logic ---- */
@@ -785,4 +785,30 @@ console.log(`\nAll ${pass} VoiceDesk checks passed (incl. recycle bin)`);
  ok(html.includes('data-remind-wa')&&html.includes('WhatsApp reminder')&&html.includes('data-remind-copy'),'reminder UI: per-customer WhatsApp + copy buttons');
  ok(html.includes('paymentReminderText(name,b.balance,fmt)'),'reminder UI: balance from real records at tap time');
 }
-console.log(`\nAll ${pass} VoiceDesk checks passed (incl. four features)`);
+
+/* ---- 29 Dec: tutorial guide ---- */
+{
+ ok(html.includes('class="helpFab"')&&html.includes('id="helpFab"')&&html.includes("onclick=\"showView('tutorial')\""),'tutorial UI: floating ? button on every page');
+ ok(html.includes('position:fixed;right:22px;bottom:22px')&&html.includes('bottom:calc(96px + env(safe-area-inset-bottom))'),'tutorial UI: fab fixed, clears mobile bottom nav');
+ ok((html.match(/data-nav="tutorial"/g)||[]).length>=2,'tutorial UI: sidebar + mobile More entries');
+ ok(html.includes('data-view="tutorial"')&&html.includes("tutorial:'Tutorial'"),'tutorial UI: own workspace view + title');
+ ok(html.includes('id="tutorialLanguage"')&&html.includes("sel.innerHTML=$('language').innerHTML"),'tutorial UI: language switcher mirrors app language list');
+ const m=html.match(/const TUTORIAL_I18N=(\{.*?\});\nfunction tutorialData/s);
+ ok(m,'tutorial data: embedded i18n object found');
+ const tut=JSON.parse(m[1]);
+ const codes=['en-IN','en-NG','hi-IN','bn-IN','ta-IN','te-IN','mr-IN','gu-IN','kn-IN','ml-IN','pa-IN','or-IN','es-ES','fr-FR','ru-RU','pt-PT','ar-SA'];
+ eq(Object.keys(tut).sort(),[...codes].sort(),'tutorial data: all 17 app languages present');
+ for(const c of codes){
+  eq(tut[c].sections.length,12,'tutorial '+c+': 12 feature sections');
+  ok(tut[c].title&&tut[c].intro&&tut[c].tips.length===4,'tutorial '+c+': title, intro, 4 tips');
+  ok(tut[c].sections.every(s=>s[0]&&s[1]&&s[2]),'tutorial '+c+': every section has icon, heading, layman body');
+ }
+ const enHeads=tut['en-IN'].sections.map(s=>s[1]).join(' ');
+ for(const word of ['Overview','Voice Assistant','Hands-free','Sales','Price list','Credit','Inventory','Invoices','Reports','Expenses','recycle bin','Settings'])
+  ok(enHeads.toLowerCase().includes(word.toLowerCase()),'tutorial covers: '+word);
+ ok(tut['hi-IN'].sections[1][2]!==tut['en-IN'].sections[1][2],'tutorial Hindi: body actually translated');
+ ok(html.includes('renderTutorial(currentLanguage)')&&html.includes('syncTutorialLanguage()'),'tutorial UI: renders + syncs with app language');
+ ok(html.includes("'ar-SA'?'rtl':'ltr'"),'tutorial UI: Arabic reads right-to-left');
+}
+
+console.log(`\nAll ${pass} VoiceDesk checks passed (incl. tutorial)`);

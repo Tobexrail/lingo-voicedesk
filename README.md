@@ -63,7 +63,7 @@ Tests extract and run the real logic from `index.html`, including a whole-script
 
 - **Started / Building / Shipped:** live link above, improving daily through the hackathon
 - Checkpoints 2, 3 and 4 submitted; TTS feedback submitted
-- Demo: 15s Checkpoint 2 clip in `checkpoint2/`; final 2:41 demo video uploaded Unlisted on YouTube for final submission (29 Dec 2026)
+- Demo video (2:41): https://youtu.be/fLGpGnLJK2M · 15s Checkpoint 2 clip in `checkpoint2/`
 
 ---
 

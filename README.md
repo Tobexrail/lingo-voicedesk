@@ -10,6 +10,10 @@ Built solo for the **Sarvam Year-End Hackathon** (25–29 Dec 2026), Open Initia
 
 **https://sarvam-voicedesk.pages.dev** — open it on any phone, tap the mic, speak.
 
+## ▶️ Demo video
+
+**https://youtu.be/g2L6z-H1sno** — 2:41 walkthrough: voice sale, credit, inventory, invoices, reports and the Sarvam Saaras + Sarvam-105B + Bulbul workflow.
+
 ## 🇮🇳 Built with Sarvam AI — 3 products
 
 | Sarvam product | What it does in Lingo | Integration in code |
@@ -63,7 +67,7 @@ Tests extract and run the real logic from `index.html`, including a whole-script
 
 - **Started / Building / Shipped:** live link above, improving daily through the hackathon
 - Checkpoints 2, 3 and 4 submitted; TTS feedback submitted
-- Demo video (2:41): https://youtu.be/fLGpGnLJK2M · 15s Checkpoint 2 clip in `checkpoint2/`
+- Demo video (2:41): https://youtu.be/g2L6z-H1sno · 15s Checkpoint 2 clip in `checkpoint2/`
 
 ---
 

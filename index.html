@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="voicedesk-version" content="v2026.12.28-13:10 WAT reactbits-affectui"><meta name="color-scheme" content="light dark"><script>try{var _t=localStorage.getItem('vd_theme');if(_t==='dark'||_t==='light')document.documentElement.dataset.theme=_t}catch(e){}</script>
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="voicedesk-version" content="v2026.12.29-09:10 WAT recycle-bin"><meta name="color-scheme" content="light dark"><script>try{var _t=localStorage.getItem('vd_theme');if(_t==='dark'||_t==='light')document.documentElement.dataset.theme=_t}catch(e){}</script>
 <title>Lingo — VoiceDesk AI · Speak your business</title>
 <meta name="description" content="Voice-first records for small businesses. Speak a sale, order or invoice — Lingo records it and reads it back.">
 <style>
@@ -345,8 +345,24 @@ body{background:radial-gradient(900px 500px at 85% -10%,rgba(8,127,91,.16),trans
 .btn{background:linear-gradient(120deg,#087F5B,#0B9B6E);box-shadow:0 10px 24px rgba(8,127,91,.28)}
 .sidebar{background:linear-gradient(180deg,#04382A,#064E3B 55%,#07573F)}
 @media(prefers-reduced-motion:reduce){.welcome:after,.agentChip i{animation:none}}
+/* Recycle bin (29 Dec): clear all safely, restore within 30 days */
+.dangerBtn{background:#FDECEC;color:#B42318;border:1px solid #F6CFCF;padding:12px 18px;border-radius:12px;font-weight:700;font-size:15px;transition:border-color .15s,background .15s}
+.dangerBtn:hover{background:#FBDCDC;border-color:#EFA8A8}.dangerBtn:disabled,.ghost:disabled{opacity:.5;cursor:not-allowed}
+.binCard{margin-top:16px;border:1px dashed #C9D8CF;background:linear-gradient(180deg,#FFFFFF,#F7FBF8)}
+.binHead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}.binHead>div{flex:1;min-width:min(520px,100%)}
+.binCount{background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap}
+.binRow{display:flex;justify-content:space-between;gap:12px;align-items:center;background:#fff;border:1px solid var(--border);border-radius:14px;padding:13px 15px;margin-top:10px}
+.binRow .acts{margin-top:6px}.binExpiry{color:#92400E;font-weight:700}
+#binStatus{min-height:22px;color:var(--deep);font-weight:700;margin-top:10px}
+html[data-theme="dark"] .dangerBtn{background:#3A1D22;color:#F3A3A3;border-color:#5C2B33}
+html[data-theme="dark"] .dangerBtn:hover{background:#4A232B}
+html[data-theme="dark"] .binCard{background:linear-gradient(180deg,#0E3325,#0A281D);border-color:#2A5C47}
+html[data-theme="dark"] .binRow{background:#0C2B20;border-color:var(--border)}
+html[data-theme="dark"] .binCount{background:#3A2E12;color:#F5D98B;border-color:#6B5518}
+html[data-theme="dark"] .binExpiry{color:#F5C451}html[data-theme="dark"] #binStatus{color:#7BD8AE}
+@media(max-width:640px){.binRow{align-items:flex-start;flex-direction:column}.binRow .amt{text-align:left}}
 </style></head><body><div class="app"><aside class="sidebar"><div class="brand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span><span><b>Lingo</b><small>VoiceDesk AI</small></span></div><div class="brandTag">Speak. Sell. Grow.</div><nav class="nav" aria-label="Main"><a href="#overview" data-nav="overview" class="active"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Overview</a><a href="#voice" data-nav="voice" class=""><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>Voice Assistant</a><a href="#sales" data-nav="sales" class=""><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Sales & Orders</a><a href="#customers" data-nav="customers" class=""><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Customers & Credit</a><a href="#inventory" data-nav="inventory" class=""><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Inventory</a><a href="#invoices" data-nav="invoices" class=""><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>Invoices & Payments</a><a href="#reports" data-nav="reports" class=""><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>Reports & Analytics</a><a href="#settings" data-nav="settings" class=""><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8 7 17M17 7l2.8-2.8"/></svg>Settings</a></nav><div class="promo"><b>Smarter Business with AI Voice</b>Your business assistant, always at your service.<button onclick="showView('voice')">Try Voice Now →</button></div><div class="profile"><span class="avatar">T</span><span><b>Tobexrail</b><small>Business Owner</small></span></div><div class="sidefoot"><b>Your business, by voice</b>Saaras hears · Sarvam-105B understands · Bulbul speaks</div></aside><div class="main"><div class="topbar"><div hidden><h2 id="viewTitle">Overview</h2><span class="crumb">Lingo · VoiceDesk AI</span></div><div class="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="globalSearch" type="search" placeholder="Search transactions, products, or customers… (Ctrl + K)" aria-label="Search records"></div><button type="button" class="themeBtn" id="themeToggle" aria-label="Switch to dark theme" aria-pressed="false" title="Toggle light / dark theme"><svg class="moonIc" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="sunIc" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button><span class="bellWrap"><button class="iconbtn" aria-label="Notifications" onclick="showView('overview');document.getElementById('ovAlerts').scrollIntoView({behavior:'smooth'})"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button><span class="bellBadge" id="bellBadge">0</span></span><button class="langPill" onclick="showView('voice')">🇮🇳 Hindi ▾</button><button class="exportBtn" onclick="document.getElementById('exportCsv').click()">⬇ Export ▾</button><span class="avatar" title="Business owner">T</span></div><div class="wrap">
-<section id="overview" class="welcome" data-view="overview"><div><h1 id="greeting">Good morning, Tobexrail!</h1><p class="sub">Here's your business overview for today.</p></div><div class="agentStrip"><span class="agentChip"><i></i>Saaras listening</span><span class="agentChip"><i></i>Sarvam-105B understanding</span><span class="agentChip"><i></i>Bulbul speaking</span><span class="agentChip">10 Indian languages</span></div><div class="datePill">📅 <span id="bizDate"></span></div><div class="badge" hidden>Sarvam Hackathon · 24–29 Dec · v2026.12.28-13:10 WAT reactbits-affectui</div></section>
+<section id="overview" class="welcome" data-view="overview"><div><h1 id="greeting">Good morning, Tobexrail!</h1><p class="sub">Here's your business overview for today.</p></div><div class="agentStrip"><span class="agentChip"><i></i>Saaras listening</span><span class="agentChip"><i></i>Sarvam-105B understanding</span><span class="agentChip"><i></i>Bulbul speaking</span><span class="agentChip">10 Indian languages</span></div><div class="datePill">📅 <span id="bizDate"></span></div><div class="badge" hidden>Sarvam Hackathon · 24–29 Dec · v2026.12.29-09:10 WAT recycle-bin</div></section>
 
 <div class="grid" aria-label="Business metrics" data-view="overview">
 <div class="stat today"><span class="ic" style="background:#12B981">🛒</span><small>Total Sales Today</small><b id="salesTotal">₹0</b><span class="trend flat" id="trendSales">→ 0%</span><svg class="spark" id="sparkSales" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"></svg><div hidden><small id="salesCount">0 sales</small></div></div>
@@ -430,9 +446,12 @@ body{background:radial-gradient(900px 500px at 85% -10%,rgba(8,127,91,.16),trans
 <div class="row"><button class="btn" id="copySummary">📋 Copy WhatsApp/text summary</button><button class="ghost" id="whatsSummary">💬 WhatsApp summary</button></div></div>
 
 </section><section id="sales" data-view="sales invoices"><span id="invoices"></span><h2 class="sectionTitle" id="salesHeading">Sales, Orders &amp; Records</h2><p><small id="salesSub">Every sale, order and record you speak, newest first.</small></p>
-<div class="row"><button class="ghost" id="exportCsv">⬇ Export CSV</button><button class="ghost" id="exportBackup">🔐 Export encrypted backup</button><button class="ghost" id="importBackup">🔓 Import backup</button><input type="file" id="backupFile" accept=".json,application/json" hidden></div>
+<div class="row"><button class="dangerBtn" id="clearAllRecords" type="button">🗑 Clear all records</button><button class="ghost" id="exportCsv">⬇ Export CSV</button><button class="ghost" id="exportBackup">🔐 Export encrypted backup</button><button class="ghost" id="importBackup">🔓 Import backup</button><input type="file" id="backupFile" accept=".json,application/json" hidden></div>
 <p><small>Encrypted backup uses a passphrase you choose (AES-GCM). Keep the passphrase safe — without it the backup cannot be opened.</small></p>
 <div class="wsStats" style="margin-bottom:16px"><div class="wsStat"><span class="ic" style="background:#12B981">🛒</span><span><small>Sales today</small><b id="wsSalesToday">—</b></span></div><div class="wsStat"><span class="ic" style="background:#2E9BE6">📋</span><span><small>Pending orders</small><b id="wsOrders">—</b></span></div><div class="wsStat"><span class="ic" style="background:#8B5CF6">🧾</span><span><small>Records on this device</small><b id="wsRecords">—</b></span></div></div><div class="tableWrap"><div class="tableHead"><span>Recent transactions</span><span>Amount</span></div><div id="list"></div></div>
+<div class="card binCard" id="recycleBinCard"><div class="binHead"><div><h3>♻️ Recycle bin</h3><p><small>Cleared records wait here first. Restore any of them within <b>30 days</b>; after 30 days they are automatically permanently deleted when you open Lingo.</small></p></div><span class="binCount" id="binCount">0 in bin</span></div>
+<div class="row"><button class="btn" id="restoreAllBin" type="button">↩ Restore all</button><button class="dangerBtn" id="emptyBin" type="button">Empty bin forever</button></div>
+<p id="binStatus" role="status" aria-live="polite"></p><div id="binList"></div></div>
 
 </section><div class="card priceCard" data-view="sales inventory"><h3>My price list</h3>
 <p><small>Add your goods once. Then just say “I sold five bags of rice” — Lingo multiplies quantity × your price automatically.</small></p>
@@ -467,10 +486,10 @@ body{background:radial-gradient(900px 500px at 85% -10%,rgba(8,127,91,.16),trans
 <div class="card"><h3>Sarvam API (optional)</h3>
 <p><small>Optional: paste your own Sarvam key for Saaras, Bulbul and Sarvam-105B. Stored only in this browser. If the site owner configured a server key, Sarvam works with no key here; otherwise browser voice + local parsing still work.</small></p>
 <input id="key" type="password" placeholder="Sarvam API key (optional)" autocomplete="off" aria-label="Sarvam API key (optional)">
-<div class="row"><button class="ghost" id="pasteKey">📋 Paste from clipboard</button><button class="ghost" id="saveKey">Save key on this device</button><button class="ghost" id="clear">Clear all records</button></div>
+<div class="row"><button class="ghost" id="pasteKey">📋 Paste from clipboard</button><button class="ghost" id="saveKey">Save key on this device</button><button class="dangerBtn" id="clear" type="button">🗑 Clear all records to recycle bin</button></div>
 <p><small id="keyState"></small></p></div>
 </details></section>
-<footer>Lingo · VoiceDesk AI · Built for the Sarvam Year-End Hackathon · Records stay on this device; voice/AI audio or text may go to Sarvam/browser speech when used · v2026.12.28-13:10 WAT reactbits-affectui</footer>
+<footer>Lingo · VoiceDesk AI · Built for the Sarvam Year-End Hackathon · Records stay on this device; voice/AI audio or text may go to Sarvam/browser speech when used · v2026.12.29-09:10 WAT recycle-bin</footer>
 </div></div></div><nav class="bottomnav" aria-label="Mobile"><a href="#overview" data-nav="overview"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Home</a><a href="#voice" data-nav="voice"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>Voice</a><a href="#sales" data-nav="sales"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Sales</a><a href="#inventory" data-nav="inventory"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Stock</a><button type="button" id="moreBtn" aria-haspopup="true" aria-expanded="false" aria-controls="moreSheet"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>More</button></nav><div class="moreSheet" id="moreSheet" hidden role="menu" aria-label="More sections"><a href="#customers" data-nav="customers" role="menuitem">Customers &amp; Credit</a><a href="#invoices" data-nav="invoices" role="menuitem">Invoices &amp; Payments</a><a href="#reports" data-nav="reports" role="menuitem">Reports &amp; Analytics</a><a href="#settings" data-nav="settings" role="menuitem">Settings</a></div>
 <dialog id="invDlg"><div class="inv" id="invBody"></div>
 <div class="row" style="padding:0 28px 24px">
@@ -971,6 +990,49 @@ function recentFragmentMatch(t,recentRecords,now=Date.now()){
 const RECORD_VERB_RE=/\b(sold|sell|sells|sale|lost|loss|bought|buy|buys|order|ordered|invoice|invoiced|remind|reminder|message|tell|send|sent|call|called|pay|paid|payment|receive|received|deliver|delivered|delivery|collect|collected|return|returned|refund|refunded|stock|count|check|write|note|remember|add|record|give|gave|take|took|bring|brought|keep|kept|need|needs|want|wants|finish|finished|start|started|meet|meeting|visit|go|going|come|coming)\b/i;
 function hasVerbOrAmount(t){
  return parseAmount(t)>0||RECORD_VERB_RE.test(String(t||''))}
+/* Recycle bin (29 Dec): pure/DOM-free so tests exercise the real logic.
+   Cleared records keep their full data + deletedAt/expiresAt. Restore is
+   allowed only before expiry; at/after 30 days entries are purged. */
+const RECYCLE_RETENTION_MS=30*24*60*60*1000;
+function recycleExpiresAt(deletedAt){const t=new Date(deletedAt).getTime();
+ return Number.isFinite(t)?new Date(t+RECYCLE_RETENTION_MS).toISOString():null}
+function makeRecycleEntries(list,deletedAt,batchId){
+ const at=new Date(deletedAt||Date.now()).toISOString();
+ const batch=batchId||('bin-'+Date.parse(at).toString(36));
+ return (list||[]).filter(r=>r&&typeof r==='object').map(r=>({
+  batchId:batch,deletedAt:at,expiresAt:recycleExpiresAt(at),record:{...r}}))}
+function normalizeRecycleEntries(list){
+ return (Array.isArray(list)?list:[]).filter(e=>e&&e.record&&typeof e.record==='object'
+  &&Number.isFinite(new Date(e.deletedAt).getTime()))
+  .map(e=>({batchId:String(e.batchId||'bin-legacy'),deletedAt:new Date(e.deletedAt).toISOString(),
+   expiresAt:recycleExpiresAt(e.deletedAt),record:{...e.record}}))}
+function purgeRecycleBin(entries,now){
+ const t=now===undefined?Date.now():new Date(now).getTime();
+ return normalizeRecycleEntries(entries).filter(e=>new Date(e.expiresAt).getTime()>t)}
+function recycleDaysLeft(entry,now){
+ const t=now===undefined?Date.now():new Date(now).getTime();
+ const left=new Date(entry?.expiresAt||recycleExpiresAt(entry?.deletedAt)).getTime()-t;
+ return left<=0?0:Math.ceil(left/(24*60*60*1000))}
+function mergeRestoredRecords(current,entries){
+ const existing=Array.isArray(current)?current:[];
+ const ids=new Set(existing.map(r=>r.id).filter(Boolean));
+ const invoiceNos=new Set(existing.map(r=>r.invoiceNo).filter(Boolean));
+ let nextInvoice=Math.max(0,...existing.map(invoiceSeq));
+ const restored=[];let skipped=0;
+ const sorted=normalizeRecycleEntries(entries)
+  .sort((a,b)=>new Date(a.record.at||a.deletedAt)-new Date(b.record.at||b.deletedAt));
+ for(const entry of sorted){
+  const r={...entry.record};
+  if(!r.id)r.id='restored-'+Math.random().toString(36).slice(2,10);
+  if(ids.has(r.id)){skipped++;continue}
+  if(r.invoiceNo&&invoiceNos.has(r.invoiceNo))
+   r.invoiceNo='INV-'+String(++nextInvoice).padStart(4,'0');
+  if(r.invoiceNo){invoiceNos.add(r.invoiceNo);nextInvoice=Math.max(nextInvoice,invoiceSeq(r))}
+  ids.add(r.id);restored.push(r)}
+ const records=[...existing,...restored]
+  .sort((a,b)=>new Date(a.at||0)-new Date(b.at||0));
+ ensureInvoiceIds(records);
+ return{records,restored:restored.length,skipped}}
 /* PARSE-LOGIC-END */
 /* Sarvam-105B smart parsing when a key is present. Errors are surfaced
    on the record (aiError) instead of silently falling back. */
@@ -1048,6 +1110,49 @@ const currencyCfg=()=>CURRENCIES[currentCurrency];
 const currencySymbol=()=>currencyCfg().symbol;
 const fmt=n=>currencySymbol()+Number(n||0).toLocaleString(currencyCfg().locale);
 const save=()=>localStorage.setItem('vd_records',JSON.stringify(records));
+/* Recycle bin state: vd_recycle_bin on this device. Expired entries are
+   purged on every load/render, so anything 30+ days old is permanently
+   deleted automatically the next time Lingo is opened. */
+function loadRecycleBin(){try{return purgeRecycleBin(JSON.parse(localStorage.getItem('vd_recycle_bin')||'[]'))}catch(e){return[]}}
+let recycleBin=loadRecycleBin();
+const saveRecycleBin=()=>localStorage.setItem('vd_recycle_bin',JSON.stringify(recycleBin));
+saveRecycleBin(); /* write back the load-time purge */
+function binStatus(msg){const el=$('binStatus');if(el)el.textContent=msg;const st=$('status');if(st)st.textContent=msg}
+function renderRecycleBin(){
+ const before=recycleBin.length;recycleBin=purgeRecycleBin(recycleBin);
+ if(recycleBin.length!==before)saveRecycleBin();
+ const count=$('binCount'),list=$('binList');if(!count||!list)return;
+ count.textContent=recycleBin.length+' in bin';
+ const clearBtn=$('clearAllRecords'),clearBtn2=$('clear');
+ if(clearBtn)clearBtn.disabled=!records.length;
+ if(clearBtn2)clearBtn2.disabled=!records.length;
+ const restoreBtn=$('restoreAllBin'),emptyBtn=$('emptyBin');
+ if(restoreBtn)restoreBtn.disabled=!recycleBin.length;
+ if(emptyBtn)emptyBtn.disabled=!recycleBin.length;
+ list.innerHTML=recycleBin.length?recycleBin.slice().reverse().map((e,i)=>{
+  const r=e.record,days=recycleDaysLeft(e);
+  return `<div class="binRow"><div style="flex:1"><span class="tag">${esc(r.type||'record')}</span>${r.invoiceNo?` <span class="tag">${esc(r.invoiceNo)}</span>`:''} <b>${esc(r.product||'Record')}</b>${r.qty?` <small>· ${esc(r.qty)}</small>`:''}${r.customer?` <small>· for ${esc(r.customer)}</small>`:''}
+  <br><small>Cleared ${new Date(e.deletedAt).toLocaleString()} · <span class="binExpiry">${days} day${days===1?'':'s'} left to restore</span> · permanently deleted after ${new Date(e.expiresAt).toLocaleDateString()}</small>
+  <div class="acts"><button data-bin-act="restore" data-bin-index="${recycleBin.length-1-i}">↩ Restore</button><button class="danger" data-bin-act="del" data-bin-index="${recycleBin.length-1-i}">Delete forever</button></div></div>
+  <div class="amt">${fmt(r.amount||0)}</div></div>`}).join('')
+  :'<p><small>Recycle bin is empty. When you clear records, they will wait here for 30 days before permanent deletion.</small></p>'}
+function moveRecordsToBin(list){
+ const entries=makeRecycleEntries(list,new Date().toISOString());
+ recycleBin=purgeRecycleBin([...recycleBin,...entries]);saveRecycleBin();return entries.length}
+function clearAllToBin(){
+ if(!records.length){binStatus('No records to clear.');return}
+ const n=records.length;
+ if(!confirm('Clear all '+n+' record'+(n===1?'':'s')+'?\n\nThey will move to the recycle bin first. You can restore them within 30 days; after 30 days they are permanently deleted. Your price list and settings stay.'))return;
+ moveRecordsToBin(records);records=[];editingId=null;save();render();
+ binStatus('♻️ '+n+' record'+(n===1?'':'s')+' moved to the recycle bin. Restore within 30 days if needed.')}
+function restoreBinEntries(entries,label){
+ const live=purgeRecycleBin(entries);
+ if(!live.length){binStatus('Nothing to restore — the recycle bin is empty or expired.');render();return}
+ const merged=mergeRestoredRecords(records,live);records=merged.records;
+ const restoredKeys=new Set(live.map(e=>e.batchId+'|'+(e.record.id||'')+'|'+e.deletedAt));
+ recycleBin=recycleBin.filter(e=>!restoredKeys.has(e.batchId+'|'+(e.record.id||'')+'|'+e.deletedAt));
+ save();saveRecycleBin();render();
+ binStatus('↩ Restored '+merged.restored+' record'+(merged.restored===1?'':'s')+(label?' '+label:'')+'.'+(merged.skipped?' '+merged.skipped+' duplicate'+(merged.skipped===1?' was':'s were')+' already present and skipped.':''))}
 /* PRICE-LOGIC-START */
 const PRICE_UNITS=['bag','carton','pack','crate','sack','bottle','litre','liter','dozen','piece','plate','cup','kg','gram','box','tin','can','loaf','wrap','bundle','unit','each','item'];
 function priceTokens(x){return String(x||'').toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}\s-]/gu,' ').split(/[\s-]+/).filter(Boolean).map(w=>w.length>3&&w.endsWith('s')&&!w.endsWith('ss')?w.slice(0,-1):w)}
@@ -1156,10 +1261,10 @@ function render(){renderWeeklyChart();const today=new Date().toDateString();
     <button data-act="edit" data-id="${r.id}">✏️ Edit</button>
     <button class="danger" data-act="del" data-id="${r.id}">🗑 Delete</button></div>`}
   </div><div class="amt recAmt${r.amount?'':' missing'}">${fmt(r.amount||0)}${r.priceNote?`<small>${esc(r.priceNote)}</small>`:r.amount?'':'<small>no price saved yet</small>'}</div></div>`).join('')
-  :'<p><small>No records yet. Speak your first sale above.</small></p>'}
+  :'<p><small>No records yet. Speak your first sale above.</small></p>';renderRecycleBin()}
 $('list').onclick=e=>{const b=e.target.closest('button[data-act]');if(!b)return;
  const r=records.find(x=>x.id===b.dataset.id);if(!r)return;
- if(b.dataset.act==='del'){if(confirm('Delete this record?')){records=records.filter(x=>x.id!==r.id);save();render();$('status').textContent='🗑 Record deleted.'}}
+ if(b.dataset.act==='del'){if(confirm('Move this record to the recycle bin? You can restore it within 30 days.')){moveRecordsToBin([r]);records=records.filter(x=>x.id!==r.id);save();render();binStatus('♻️ Record moved to the recycle bin. Restore within 30 days if needed.')}}
  else if(b.dataset.act==='edit'){editingId=r.id;render()}
  else if(b.dataset.act==='cancel'){editingId=null;render()}
  else if(b.dataset.act==='save'){r.product=$('e-product').value.trim()||r.product;
@@ -1465,7 +1570,7 @@ $('exportBackup').onclick=async()=>{
  const pass=prompt('Choose a passphrase for this encrypted backup. You will need it to restore:');
  if(!pass)return;
  if(pass.length<6){$('status').textContent='⚠️ Passphrase too short — use at least 6 characters.';return}
- try{const envelope=await encryptBackupData({records,prices},pass);
+ try{const envelope=await encryptBackupData({records,prices,recycleBin},pass);
   const blob=new Blob([JSON.stringify(envelope,null,2)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
   a.download='lingo-encrypted-backup.json';a.click();
@@ -1479,7 +1584,7 @@ $('backupFile').onchange=async e=>{
  try{const data=await decryptBackupData(JSON.parse(await file.text()),pass);
   if(!Array.isArray(data.records))throw new Error('Backup has no records.');
   if(!confirm('Restore '+data.records.length+' records? This replaces records on this device.'))return;
-  records=data.records;if(Array.isArray(data.prices)){prices=data.prices.map(normalizePriceEntry).filter(Boolean);savePrices();renderPrices()}
+  records=data.records;if(Array.isArray(data.recycleBin)){recycleBin=purgeRecycleBin(data.recycleBin);saveRecycleBin()}if(Array.isArray(data.prices)){prices=data.prices.map(normalizePriceEntry).filter(Boolean);savePrices();renderPrices()}
   ensureInvoiceIds(records);save();render();
   $('status').textContent='🔓 Backup restored: '+records.length+' records.'}
  catch(err){$('status').textContent='⚠️ Could not open backup — wrong passphrase or file.'}};
@@ -1515,7 +1620,19 @@ $('saveKey').onclick=async()=>{const raw=$('key').value;const v=sanitizeKey(raw)
  $('status').textContent=verdict==='verified'
   ?'✅ Key verified with Sarvam and saved on this device only.'
   :'🔑 Key saved on this device only (could not verify just now — first record will confirm).'};
-$('clear').onclick=()=>{if(confirm('Clear all records?')){records=[];localStorage.removeItem('vd_records');render()}};
+$('clear').onclick=clearAllToBin;
+$('clearAllRecords').onclick=clearAllToBin;
+$('restoreAllBin').onclick=()=>restoreBinEntries(recycleBin,'from the recycle bin');
+$('emptyBin').onclick=()=>{if(!recycleBin.length)return;
+ if(confirm('Permanently delete all '+recycleBin.length+' record'+(recycleBin.length===1?'':'s')+' in the recycle bin? This cannot be undone.')){
+  recycleBin=[];saveRecycleBin();render();binStatus('🗑 Recycle bin emptied forever.')}};
+setInterval(()=>{const n=recycleBin.length;recycleBin=purgeRecycleBin(recycleBin);if(recycleBin.length!==n){saveRecycleBin();renderRecycleBin()}},60*60*1000);
+$('binList').onclick=e=>{const b=e.target.closest('button[data-bin-act]');if(!b)return;
+ const entry=recycleBin[Number(b.dataset.binIndex)];if(!entry)return;
+ if(b.dataset.binAct==='restore')restoreBinEntries([entry]);
+ else if(confirm('Permanently delete this record forever? This cannot be undone.')){
+  recycleBin.splice(Number(b.dataset.binIndex),1);saveRecycleBin();render();
+  binStatus('🗑 Record permanently deleted.')}};
 /* Voice: tap to stop, or 4s of silence after speech. Short fragments are ignored. */
 const SILENCE_MS=4000,NO_SPEECH_MS=20000;
 let rec=null,media=null,chunks=[],listening=false,silenceTimer=null;

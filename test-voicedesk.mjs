@@ -16,7 +16,7 @@ const ok=(value,msg)=>eq(Boolean(value),true,msg);
  const scripts=[...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
  let parses=scripts.length>=2;try{scripts.forEach(s=>new Function(s))}catch(e){parses=false;console.error(e)}
  ok(parses,'entire inline script parses (no syntax error)');
- ok(html.includes('v2026.12.28-13:10 WAT'),'visible cache-bust version stamp present');
+ ok(html.includes('v2026.12.29-09:10 WAT'),'visible cache-bust version stamp present');
 }
 
 /* ---- Parse logic ---- */
@@ -24,8 +24,8 @@ const parseBlock=html.match(/\/\* PARSE-LOGIC-START \*\/([\s\S]*?)\/\* PARSE-LOG
 if(!parseBlock)throw new Error('parse logic markers not found');
 const parseApi=new Function(
  "let currentLanguage='en-NG';"+parseBlock[1]+
- ';return{correctTranscript,parseAmount,parseLocal,parseQuantity,parseCredit,parseLoss,parseInventory,computeInventory,parseSalesQuestion,isCommandFragment,recentFragmentMatch,hasVerbOrAmount,cleanSpokenProduct,confirmationMessage,parseCorrectionCommand,reconciliation,ensureInvoiceIds,negativeStockWarning,encryptBackupData,decryptBackupData,parseExpense,parseCustomerBalanceQuestion,customerBalance,parseHinglishSale,parseProfitQuestion,weeklyBestSeller,KIRANA_ITEMS}')();
-const {correctTranscript,parseAmount,parseLocal,parseCredit,parseLoss,parseInventory,computeInventory,parseSalesQuestion,isCommandFragment,recentFragmentMatch,hasVerbOrAmount,cleanSpokenProduct,confirmationMessage,parseCorrectionCommand,reconciliation,ensureInvoiceIds,negativeStockWarning,encryptBackupData,decryptBackupData,parseExpense,parseCustomerBalanceQuestion,customerBalance,parseHinglishSale,parseProfitQuestion,weeklyBestSeller,KIRANA_ITEMS}=parseApi;
+ ';return{correctTranscript,parseAmount,parseLocal,parseQuantity,parseCredit,parseLoss,parseInventory,computeInventory,parseSalesQuestion,isCommandFragment,recentFragmentMatch,hasVerbOrAmount,cleanSpokenProduct,confirmationMessage,parseCorrectionCommand,reconciliation,ensureInvoiceIds,negativeStockWarning,encryptBackupData,decryptBackupData,parseExpense,parseCustomerBalanceQuestion,customerBalance,parseHinglishSale,parseProfitQuestion,weeklyBestSeller,KIRANA_ITEMS,RECYCLE_RETENTION_MS,recycleExpiresAt,makeRecycleEntries,normalizeRecycleEntries,purgeRecycleBin,recycleDaysLeft,mergeRestoredRecords}')();
+const {correctTranscript,parseAmount,parseLocal,parseCredit,parseLoss,parseInventory,computeInventory,parseSalesQuestion,isCommandFragment,recentFragmentMatch,hasVerbOrAmount,cleanSpokenProduct,confirmationMessage,parseCorrectionCommand,reconciliation,ensureInvoiceIds,negativeStockWarning,encryptBackupData,decryptBackupData,parseExpense,parseCustomerBalanceQuestion,customerBalance,parseHinglishSale,parseProfitQuestion,weeklyBestSeller,KIRANA_ITEMS,RECYCLE_RETENTION_MS,recycleExpiresAt,makeRecycleEntries,normalizeRecycleEntries,purgeRecycleBin,recycleDaysLeft,mergeRestoredRecords}=parseApi;
 
 // Tobex's exact failure: sold heard as sought, quantity became ₦10.
 {
@@ -679,3 +679,50 @@ ok(html.includes('data-theme="light"')&&html.includes('id="themeToggle"'),'theme
 ok(html.includes("localStorage.getItem('vd_theme')")&&html.includes("localStorage.setItem('vd_theme',next)"),'theme: persisted on device via vd_theme');
 ok(html.includes('html[data-theme="dark"]')&&html.includes('--bg:#071F17')&&html.includes('aria-pressed'),'theme: dark emerald variant + accessible toggle state');
 console.log(`\nAll ${pass} VoiceDesk checks passed`);
+
+/* ---- 29 Dec: clear all records -> recycle bin, restore <30d, purge >=30d ---- */
+{
+ const deletedAt='2026-12-29T08:00:00.000Z';
+ eq(RECYCLE_RETENTION_MS,30*24*60*60*1000,'recycle: retention is exactly 30 days');
+ eq(recycleExpiresAt(deletedAt),'2027-01-28T08:00:00.000Z','recycle: expiry = deleted + 30 days');
+ const recs=[
+  {id:'a',type:'sale',product:'Rice',qty:'5 bags',amount:4500,invoiceNo:'INV-0001',at:'2026-12-29T07:00:00.000Z'},
+  {id:'b',type:'credit',product:'Credit given',customer:'Rahul',amount:5000,at:'2026-12-29T07:30:00.000Z'}];
+ const entries=makeRecycleEntries(recs,deletedAt,'bin-test');
+ eq(entries.length,2,'recycle: clear-all moves every record into bin entries');
+ eq([entries[0].batchId,entries[0].deletedAt,entries[0].expiresAt,entries[0].record.product],
+    ['bin-test',deletedAt,'2027-01-28T08:00:00.000Z','Rice'],'recycle: entry keeps batch, dates, full record');
+ recs[0].product='Changed later';
+ eq(entries[0].record.product,'Rice','recycle: bin copy is independent of later edits');
+ eq(purgeRecycleBin(entries,'2027-01-28T07:59:59.000Z').length,2,'recycle: still restorable just before 30 days');
+ eq(purgeRecycleBin(entries,'2027-01-28T08:00:00.000Z').length,0,'recycle: auto-deleted at exactly 30 days');
+ eq(purgeRecycleBin(entries,'2027-02-15T08:00:00.000Z').length,0,'recycle: auto-deleted after 30 days');
+ eq(recycleDaysLeft(entries[0],'2026-12-29T08:00:00.000Z'),30,'recycle: 30 days left on clear day');
+ eq(recycleDaysLeft(entries[0],'2027-01-27T09:00:00.000Z'),1,'recycle: 1 day left near expiry');
+ eq(recycleDaysLeft(entries[0],'2027-01-28T08:00:00.000Z'),0,'recycle: 0 days left at expiry');
+ eq(normalizeRecycleEntries([{record:{id:'x'},deletedAt},null,{record:null,deletedAt},{record:{id:'y'},deletedAt:'nope'}]).length,1,
+    'recycle: malformed stored entries dropped, valid kept');
+ eq(normalizeRecycleEntries('junk'),[],'recycle: non-array stored bin becomes empty');
+ const merged=mergeRestoredRecords([],entries);
+ eq([merged.restored,merged.skipped,merged.records.map(r=>r.id)],[2,0,['a','b']],
+    'recycle: restore all brings records back in date order');
+ const dup=mergeRestoredRecords(merged.records,entries);
+ eq([dup.restored,dup.skipped,dup.records.length],[0,2,2],'recycle: restoring duplicates never duplicates records');
+ const conflict=mergeRestoredRecords(
+  [{id:'new',type:'sale',product:'Dal',amount:1200,invoiceNo:'INV-0001',at:'2026-12-30T07:00:00.000Z'}],entries);
+ eq(conflict.records.find(r=>r.id==='a').invoiceNo,'INV-0002',
+    'recycle: restored invoice renumbered when number was reused after clear');
+ eq(new Set(conflict.records.map(r=>r.invoiceNo).filter(Boolean)).size,
+    conflict.records.filter(r=>r.invoiceNo).length,'recycle: no duplicate invoice numbers after restore');
+ ok(html.includes('id="clearAllRecords"')&&html.includes('Clear all records'),'recycle UI: clear-all button in Sales');
+ ok(html.includes('id="recycleBinCard"')&&html.includes('Recycle bin')&&html.includes('Restore any of them within'),'recycle UI: bin card with 30-day explanation');
+ ok(html.includes('id="restoreAllBin"')&&html.includes('id="emptyBin"')&&html.includes('data-bin-act="restore"')&&html.includes('Delete forever'),
+    'recycle UI: restore all, restore one, delete forever, empty bin');
+ ok(html.includes("localStorage.getItem('vd_recycle_bin')")&&html.includes("localStorage.setItem('vd_recycle_bin'"),
+    'recycle UI: bin persisted on device');
+ ok(html.includes('moveRecordsToBin(records);records=[]'),'recycle UI: clear-all moves to bin before clearing');
+ ok(!html.includes("records=[];localStorage.removeItem('vd_records')"),'recycle UI: old permanent clear-all removed');
+ ok(html.includes('purgeRecycleBin(recycleBin)')&&html.includes('setInterval'),'recycle UI: purge on load/render + hourly while open');
+ ok(html.includes('encryptBackupData({records,prices,recycleBin}'),'recycle UI: encrypted backup includes bin');
+}
+console.log(`\nAll ${pass} VoiceDesk checks passed (incl. recycle bin)`);

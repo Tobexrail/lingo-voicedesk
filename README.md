@@ -63,7 +63,7 @@ Tests extract and run the real logic from `index.html`, including a whole-script
 
 - **Started / Building / Shipped:** live link above, improving daily through the hackathon
 - Checkpoints 2, 3 and 4 submitted; TTS feedback submitted
-- Demo: 15s Checkpoint 2 clip in `checkpoint2/`; final demo video recording before final submission (29 Dec 2026)
+- Demo: 15s Checkpoint 2 clip in `checkpoint2/`; final 2:41 demo video uploaded Unlisted on YouTube for final submission (29 Dec 2026)
 
 ---
 
@@ -166,3 +166,8 @@ Reconstructed Overview to Tobex reference: dark sidebar+profile, top search/bell
 - Security review 28 Dec: no real API keys in repo/code (only fake test fixtures); server key only as Cloudflare secret; `.env*`/`.dev.vars`/`.wrangler/` gitignored; encrypted backup PBKDF2-SHA256 + AES-GCM-256.
 - Feature freeze for final submission.
 - v2026.12.28-13:10 WAT: light/dark theme toggle in top bar (moon/sun, persisted on device via `vd_theme`, approved light design remains default, dark emerald variant). Tests: 411 + 11 checks.
+
+## Final layout refresh (29 Dec 2026)
+- ReactBits + AffectUI-inspired premium layout: aurora animated emerald hero, glass agent-run chips (Saaras listening · Sarvam-105B understanding · Bulbul speaking · 10 Indian languages), premium gradient sidebar, voice card and buttons, hover-lift cards, reduced-motion respected.
+- All 8 workspaces, Sarvam Saaras/105B/Bulbul integrations, local-first data and logic preserved. Tests: 411 VoiceDesk checks pass.
+- Deployed live 29 Dec 2026: https://sarvam-voicedesk.pages.dev

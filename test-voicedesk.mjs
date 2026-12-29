@@ -16,7 +16,7 @@ const ok=(value,msg)=>eq(Boolean(value),true,msg);
  const scripts=[...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
  let parses=scripts.length>=2;try{scripts.forEach(s=>new Function(s))}catch(e){parses=false;console.error(e)}
  ok(parses,'entire inline script parses (no syntax error)');
- ok(html.includes('v2026.12.29-09:10 WAT'),'visible cache-bust version stamp present');
+ ok(html.includes('v2026.12.29-10:30 WAT'),'visible cache-bust version stamp present');
 }
 
 /* ---- Parse logic ---- */
@@ -24,8 +24,8 @@ const parseBlock=html.match(/\/\* PARSE-LOGIC-START \*\/([\s\S]*?)\/\* PARSE-LOG
 if(!parseBlock)throw new Error('parse logic markers not found');
 const parseApi=new Function(
  "let currentLanguage='en-NG';"+parseBlock[1]+
- ';return{correctTranscript,parseAmount,parseLocal,parseQuantity,parseCredit,parseLoss,parseInventory,computeInventory,parseSalesQuestion,isCommandFragment,recentFragmentMatch,hasVerbOrAmount,cleanSpokenProduct,confirmationMessage,parseCorrectionCommand,reconciliation,ensureInvoiceIds,negativeStockWarning,encryptBackupData,decryptBackupData,parseExpense,parseCustomerBalanceQuestion,customerBalance,parseHinglishSale,parseProfitQuestion,weeklyBestSeller,KIRANA_ITEMS,RECYCLE_RETENTION_MS,recycleExpiresAt,makeRecycleEntries,normalizeRecycleEntries,purgeRecycleBin,recycleDaysLeft,mergeRestoredRecords}')();
-const {correctTranscript,parseAmount,parseLocal,parseCredit,parseLoss,parseInventory,computeInventory,parseSalesQuestion,isCommandFragment,recentFragmentMatch,hasVerbOrAmount,cleanSpokenProduct,confirmationMessage,parseCorrectionCommand,reconciliation,ensureInvoiceIds,negativeStockWarning,encryptBackupData,decryptBackupData,parseExpense,parseCustomerBalanceQuestion,customerBalance,parseHinglishSale,parseProfitQuestion,weeklyBestSeller,KIRANA_ITEMS,RECYCLE_RETENTION_MS,recycleExpiresAt,makeRecycleEntries,normalizeRecycleEntries,purgeRecycleBin,recycleDaysLeft,mergeRestoredRecords}=parseApi;
+ ';return{correctTranscript,parseAmount,parseLocal,parseQuantity,parseCredit,parseLoss,parseInventory,computeInventory,parseSalesQuestion,isCommandFragment,recentFragmentMatch,hasVerbOrAmount,cleanSpokenProduct,confirmationMessage,parseCorrectionCommand,reconciliation,ensureInvoiceIds,negativeStockWarning,encryptBackupData,decryptBackupData,parseExpense,parseCustomerBalanceQuestion,customerBalance,parseHinglishSale,parseProfitQuestion,weeklyBestSeller,KIRANA_ITEMS,RECYCLE_RETENTION_MS,recycleExpiresAt,makeRecycleEntries,normalizeRecycleEntries,purgeRecycleBin,recycleDaysLeft,mergeRestoredRecords,parseRepeatSaleCommand,lastSaleRecord,makeRepeatSale,parseDailyProfitCommand,dailyProfitSummary,lowStockAlertText,owingCustomers,paymentReminderText}')();
+const {correctTranscript,parseAmount,parseLocal,parseCredit,parseLoss,parseInventory,computeInventory,parseSalesQuestion,isCommandFragment,recentFragmentMatch,hasVerbOrAmount,cleanSpokenProduct,confirmationMessage,parseCorrectionCommand,reconciliation,ensureInvoiceIds,negativeStockWarning,encryptBackupData,decryptBackupData,parseExpense,parseCustomerBalanceQuestion,customerBalance,parseHinglishSale,parseProfitQuestion,weeklyBestSeller,KIRANA_ITEMS,RECYCLE_RETENTION_MS,recycleExpiresAt,makeRecycleEntries,normalizeRecycleEntries,purgeRecycleBin,recycleDaysLeft,mergeRestoredRecords,parseRepeatSaleCommand,lastSaleRecord,makeRepeatSale,parseDailyProfitCommand,dailyProfitSummary,lowStockAlertText,owingCustomers,paymentReminderText}=parseApi;
 
 // Tobex's exact failure: sold heard as sought, quantity became ₦10.
 {
@@ -726,3 +726,63 @@ console.log(`\nAll ${pass} VoiceDesk checks passed`);
  ok(html.includes('encryptBackupData({records,prices,recycleBin}'),'recycle UI: encrypted backup includes bin');
 }
 console.log(`\nAll ${pass} VoiceDesk checks passed (incl. recycle bin)`);
+
+/* ---- 29 Dec: four features ---- */
+{
+ // 4 repeat last sale: button + voice/hands-free command
+ for(const phrase of ['Repeat last sale','repeat the last sale','Hey Lingo, repeat last sale','repeat that sale','same again','redo last sale'])
+  eq(parseRepeatSaleCommand(phrase),true,'repeat command: '+phrase);
+ for(const phrase of ['I sold five bags of rice','repeat','copy the invoice','How much did I sell today?'])
+  eq(parseRepeatSaleCommand(phrase),false,'repeat guard: '+phrase);
+ const list=[
+  {id:'s1',type:'sale',product:'Rice',qty:'5 bags',customer:null,amount:4500,invoiceNo:'INV-0001',at:'2026-12-29T07:00:00.000Z',raw:'I sold five bags of rice'},
+  {id:'c1',type:'credit',product:'Credit given',customer:'Rahul',amount:5000,at:'2026-12-29T07:30:00.000Z'},
+  {id:'s2',type:'sale',product:'Dal',qty:'2 kg',customer:'Priya',amount:240,invoiceNo:'INV-0002',aiError:'x',at:'2026-12-29T08:00:00.000Z',raw:'sold dal'}];
+ eq(lastSaleRecord(list).id,'s2','repeat: last sale skips later non-sale records');
+ const rep=makeRepeatSale(list,'2026-12-29T09:00:00.000Z');
+ eq([rep.type,rep.product,rep.qty,rep.customer,rep.amount,rep.at,rep.repeatedFrom],
+    ['sale','Dal','2 kg','Priya',240,'2026-12-29T09:00:00.000Z','s2'],'repeat: clone keeps product/qty/customer/amount, new time');
+ ok(rep.id&&rep.id!=='s2'&&!rep.invoiceNo&&!rep.aiError,'repeat: new id, fresh invoice number later, no copied error');
+ eq(makeRepeatSale([]),null,'repeat: no sale yet returns null');
+ eq(makeRepeatSale([{type:'credit',amount:5}]),null,'repeat: credit-only list returns null');
+ ok(html.includes('id="repeatLastSale"')&&html.includes('id="repeatLastSaleSales"'),'repeat UI: button in Voice and Sales');
+ ok(html.includes('parseRepeatSaleCommand(t)')&&html.includes('return repeatLastSale(opts)'),'repeat UI: voice/text/hands-free command wired in addRecord');
+ ok(html.includes('Hey Lingo, repeat last sale'),'repeat UI: hands-free example shown');
+
+ // 1 daily profit voice summary
+ for(const phrase of ['Daily profit summary','read my daily profit','profit summary','Hey Lingo, daily profit summary','read my day'])
+  eq(parseDailyProfitCommand(phrase),true,'daily profit command: '+phrase);
+ eq(parseDailyProfitCommand('How much profit did I make today?'),false,'daily profit guard: profit question stays profit question');
+ const fmtT=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+ const today=new Date().toDateString();const nowIso=new Date().toISOString();
+ const day=[{type:'sale',product:'Rice',qty:'5 bags',amount:4500,at:nowIso},
+  {type:'payment',product:'Payment received',customer:'Rahul',amount:2000,at:nowIso},
+  {type:'credit',product:'Credit given',customer:'Rahul',amount:5000,at:nowIso},
+  {type:'expense',product:'Transport',amount:1000,at:nowIso},
+  {type:'loss',product:'Money lost',amount:500,at:nowIso},
+  parseInventory('I have 3 bags of rice in stock')];
+ const dp=dailyProfitSummary(day,fmtT,today);
+ eq(dp.recon.estimatedNetToday,5000,'daily profit: estimated net 4500+2000-1000-500');
+ ok(dp.text.includes('estimated profit today: ₹5,000 (estimate)')&&dp.text.includes('Cash sales: ₹4,500'),'daily profit text: profit + cash lines');
+ ok(dp.spoken.includes('estimated profit today is ₹5,000')&&dp.spoken.includes('Credit still owed to you ₹3,000'),'daily profit spoken: profit + owed read aloud');
+ ok(dp.spoken.includes('Low stock warning: Rice, 3 bags left'),'daily profit spoken: low stock warned');
+ ok(html.includes('id="dailyProfitBtn"')&&html.includes('Daily profit voice summary')&&html.includes('id="dailyProfitText"'),'daily profit UI: Reports button + visible summary');
+ ok(html.includes('parseDailyProfitCommand(t)')&&html.includes('speakDailyProfit()'),'daily profit UI: voice command wired');
+
+ // 2 low-stock WhatsApp alert
+ const low=lowStockAlertText([parseInventory('I have 3 bags of rice in stock'),parseInventory('I have 20 kg of dal in stock')]);
+ eq(low.low.map(x=>x.product),['Rice'],'low-stock alert: only items at 5 or fewer');
+ ok(low.text.includes('Low stock alert')&&low.text.includes('Rice: 3 bags left')&&!low.text.includes('Dal'),'low-stock alert text: prefilled list, healthy items excluded');
+ eq(lowStockAlertText([parseInventory('I have 20 bags of rice in stock')]).text,null,'low-stock alert: healthy stock sends nothing');
+ ok(html.includes('id="lowStockWhats"')&&html.includes('WhatsApp low-stock alert')&&html.includes('id="lowStockCopy"'),'low-stock UI: WhatsApp + copy buttons in Inventory');
+ ok(html.includes('lowStockAlertText(records)')&&html.includes('openWhatsAppText(a.text)'),'low-stock UI: wa.me prefilled route, nothing auto-sent');
+
+ // 3 customer payment reminder
+ eq(owingCustomers(day),[{name:'Rahul',balance:3000}],'reminder: owing customers with balances');
+ eq(owingCustomers([{type:'payment',customer:'Priya',amount:100}]),[],'reminder: paid-extra customer not reminded');
+ const rem=paymentReminderText('Rahul',3000,fmtT);
+ ok(rem.includes('Hello Rahul')&&rem.includes('outstanding balance is ₹3,000')&&rem.includes('Thank you'),'reminder text: polite, named, exact balance');
+ ok(html.includes('data-remind-wa')&&html.includes('WhatsApp reminder')&&html.includes('data-remind-copy'),'reminder UI: per-customer WhatsApp + copy buttons');
+ ok(html.includes('paymentReminderText(name,b.balance,fmt)'),'reminder UI: balance from real records at tap time');
+}
+console.log(`\nAll ${pass} VoiceDesk checks passed (incl. four features)`);

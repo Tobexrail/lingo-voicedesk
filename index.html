@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="voicedesk-version" content="v2026.12.29-09:10 WAT recycle-bin"><meta name="color-scheme" content="light dark"><script>try{var _t=localStorage.getItem('vd_theme');if(_t==='dark'||_t==='light')document.documentElement.dataset.theme=_t}catch(e){}</script>
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="voicedesk-version" content="v2026.12.29-10:30 WAT four-features"><meta name="color-scheme" content="light dark"><script>try{var _t=localStorage.getItem('vd_theme');if(_t==='dark'||_t==='light')document.documentElement.dataset.theme=_t}catch(e){}</script>
 <title>Lingo — VoiceDesk AI · Speak your business</title>
 <meta name="description" content="Voice-first records for small businesses. Speak a sale, order or invoice — Lingo records it and reads it back.">
 <style>
@@ -361,8 +361,16 @@ html[data-theme="dark"] .binRow{background:#0C2B20;border-color:var(--border)}
 html[data-theme="dark"] .binCount{background:#3A2E12;color:#F5D98B;border-color:#6B5518}
 html[data-theme="dark"] .binExpiry{color:#F5C451}html[data-theme="dark"] #binStatus{color:#7BD8AE}
 @media(max-width:640px){.binRow{align-items:flex-start;flex-direction:column}.binRow .amt{text-align:left}}
+/* Four features (29 Dec): profit summary, low-stock WhatsApp, payment reminders, repeat sale */
+.featureNote{color:var(--muted,#718079);font-size:13px;margin-top:8px}
+.remindRow{align-items:center;flex-wrap:wrap;gap:10px}
+.remindBtns{display:flex;gap:8px;flex-wrap:wrap}
+.remindBtns button{padding:8px 12px;border-radius:10px;font-weight:700;font-size:13.5px}
+#dailyProfitText{white-space:pre-line;background:#E8F5EF;color:#172B25;border:1px solid #CFE9DC;border-radius:14px;padding:13px 15px;margin-top:12px;line-height:1.55}
+html[data-theme="dark"] #dailyProfitText{background:#0C2B20;color:#E6F4EC;border-color:#2A5C47}
+.repeatBtn:disabled{opacity:.5;cursor:not-allowed}
 </style></head><body><div class="app"><aside class="sidebar"><div class="brand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span><span><b>Lingo</b><small>VoiceDesk AI</small></span></div><div class="brandTag">Speak. Sell. Grow.</div><nav class="nav" aria-label="Main"><a href="#overview" data-nav="overview" class="active"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Overview</a><a href="#voice" data-nav="voice" class=""><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>Voice Assistant</a><a href="#sales" data-nav="sales" class=""><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Sales & Orders</a><a href="#customers" data-nav="customers" class=""><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Customers & Credit</a><a href="#inventory" data-nav="inventory" class=""><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Inventory</a><a href="#invoices" data-nav="invoices" class=""><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>Invoices & Payments</a><a href="#reports" data-nav="reports" class=""><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>Reports & Analytics</a><a href="#settings" data-nav="settings" class=""><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8 7 17M17 7l2.8-2.8"/></svg>Settings</a></nav><div class="promo"><b>Smarter Business with AI Voice</b>Your business assistant, always at your service.<button onclick="showView('voice')">Try Voice Now →</button></div><div class="profile"><span class="avatar">T</span><span><b>Tobexrail</b><small>Business Owner</small></span></div><div class="sidefoot"><b>Your business, by voice</b>Saaras hears · Sarvam-105B understands · Bulbul speaks</div></aside><div class="main"><div class="topbar"><div hidden><h2 id="viewTitle">Overview</h2><span class="crumb">Lingo · VoiceDesk AI</span></div><div class="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="globalSearch" type="search" placeholder="Search transactions, products, or customers… (Ctrl + K)" aria-label="Search records"></div><button type="button" class="themeBtn" id="themeToggle" aria-label="Switch to dark theme" aria-pressed="false" title="Toggle light / dark theme"><svg class="moonIc" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="sunIc" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button><span class="bellWrap"><button class="iconbtn" aria-label="Notifications" onclick="showView('overview');document.getElementById('ovAlerts').scrollIntoView({behavior:'smooth'})"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button><span class="bellBadge" id="bellBadge">0</span></span><button class="langPill" onclick="showView('voice')">🇮🇳 Hindi ▾</button><button class="exportBtn" onclick="document.getElementById('exportCsv').click()">⬇ Export ▾</button><span class="avatar" title="Business owner">T</span></div><div class="wrap">
-<section id="overview" class="welcome" data-view="overview"><div><h1 id="greeting">Good morning, Tobexrail!</h1><p class="sub">Here's your business overview for today.</p></div><div class="agentStrip"><span class="agentChip"><i></i>Saaras listening</span><span class="agentChip"><i></i>Sarvam-105B understanding</span><span class="agentChip"><i></i>Bulbul speaking</span><span class="agentChip">10 Indian languages</span></div><div class="datePill">📅 <span id="bizDate"></span></div><div class="badge" hidden>Sarvam Hackathon · 24–29 Dec · v2026.12.29-09:10 WAT recycle-bin</div></section>
+<section id="overview" class="welcome" data-view="overview"><div><h1 id="greeting">Good morning, Tobexrail!</h1><p class="sub">Here's your business overview for today.</p></div><div class="agentStrip"><span class="agentChip"><i></i>Saaras listening</span><span class="agentChip"><i></i>Sarvam-105B understanding</span><span class="agentChip"><i></i>Bulbul speaking</span><span class="agentChip">10 Indian languages</span></div><div class="datePill">📅 <span id="bizDate"></span></div><div class="badge" hidden>Sarvam Hackathon · 24–29 Dec · v2026.12.29-10:30 WAT four-features</div></section>
 
 <div class="grid" aria-label="Business metrics" data-view="overview">
 <div class="stat today"><span class="ic" style="background:#12B981">🛒</span><small>Total Sales Today</small><b id="salesTotal">₹0</b><span class="trend flat" id="trendSales">→ 0%</span><svg class="spark" id="sparkSales" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"></svg><div hidden><small id="salesCount">0 sales</small></div></div>
@@ -387,12 +395,12 @@ html[data-theme="dark"] .binExpiry{color:#F5C451}html[data-theme="dark"] #binSta
 <select id="currency" aria-label="Currency"><option value="INR">₹ INR — Indian rupee</option><option value="NGN">₦ NGN — Nigerian naira</option><option value="USD">$ USD — US dollar</option></select></div>
 <button id="mic" class="mic" aria-label="Record voice"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></button>
 <div class="wave" id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="voiceStatePill" id="voiceModeState"><i></i><span>Ready</span></div><p id="live" aria-live="polite" aria-label="Live transcript"></p><p id="status" role="status" aria-live="polite">Tap the mic and speak — try: “I sold five bags of rice today for ₹4,500”</p>
-<details style="text-align:left;background:#E8F5EF;color:#172B25;border:1px solid #CFE9DC;border-radius:16px;padding:14px 16px;margin:14px 0"><summary style="font-weight:800;cursor:pointer">How to use Lingo — 30-second tutorial</summary><ol style="margin:10px 0 0;padding-left:22px;line-height:1.6"><li><b>Tap the big mic</b> and speak, for example: “I sold five bags of rice for ₹4,500.”</li><li>Pause, or tap mic again. Lingo saves it, shows a confirmation card (Save / Edit / Undo) and reads it back.</li><li>Credit: say “Rahul owes me ₹5,000”, later “Rahul paid ₹2,000” — balances update below.</li><li>Loss &amp; stock: say “I lost ₹5,000” or “I have 20 bags of rice in stock” — sales reduce matching stock.</li><li>Expense: say “I paid ₹2,000 for transport”. Ask: “How much did I sell today?”, “How much does Rahul owe me?” or “Aaj mera kitna profit hua?” Hinglish works: “Rahul ko five bags rice sell kiya, total four thousand five hundred.”</li><li>Choose your language above. Hands-free: turn it on, then say “Hey Lingo” first.</li></ol></details>
+<details style="text-align:left;background:#E8F5EF;color:#172B25;border:1px solid #CFE9DC;border-radius:16px;padding:14px 16px;margin:14px 0"><summary style="font-weight:800;cursor:pointer">How to use Lingo — 30-second tutorial</summary><ol style="margin:10px 0 0;padding-left:22px;line-height:1.6"><li><b>Tap the big mic</b> and speak, for example: “I sold five bags of rice for ₹4,500.”</li><li>Pause, or tap mic again. Lingo saves it, shows a confirmation card (Save / Edit / Undo) and reads it back.</li><li>Credit: say “Rahul owes me ₹5,000”, later “Rahul paid ₹2,000” — balances update below.</li><li>Loss &amp; stock: say “I lost ₹5,000” or “I have 20 bags of rice in stock” — sales reduce matching stock.</li><li>Expense: say “I paid ₹2,000 for transport”. Ask: “How much did I sell today?”, “How much does Rahul owe me?” or “Aaj mera kitna profit hua?” Hinglish works: “Rahul ko five bags rice sell kiya, total four thousand five hundred.”</li><li>Repeat: tap <b>Repeat last sale</b> or say “Hey Lingo, repeat last sale” — the same sale is saved again instantly.</li><li>Choose your language above. Hands-free: turn it on, then say “Hey Lingo” first.</li></ol></details>
 <div class="row"><button class="ghost" id="wakeToggle">🖐️ Hands-free: OFF — say “Hey Lingo”</button></div>
 <p><small id="wakeDebug" aria-live="polite" style="color:#087F5B;font-style:italic">Heard: —</small></p>
 <p><small id="wakeState">Hands-free off. When on, this page listens for “Hey Lingo” only while open and awake. Audio is processed by your browser speech service; turn it off anytime.</small></p>
 <textarea id="text" rows="2" placeholder="…or type it here" aria-label="Type a business command"></textarea>
-<div class="row"><button class="btn" id="add">Add record</button><button class="ghost" id="speakSummary">🔊 Read my day</button></div>
+<div class="row"><button class="btn" id="add">Add record</button><button class="ghost" id="speakSummary">🔊 Daily profit voice summary</button><button class="ghost repeatBtn" id="repeatLastSale" type="button">↻ Repeat last sale</button></div><p class="featureNote" id="repeatHint">Repeat saves the same sale again — or say “Hey Lingo, repeat last sale” hands-free.</p>
 <div id="confirmCard" hidden role="region" aria-label="Transaction confirmation" aria-live="polite" style="text-align:left;background:#E8F5EF;border:2px solid #087F5B;border-radius:16px;padding:14px 16px;margin-top:14px"></div>
 <div class="row examples">
 <button class="ghost ex">I sold five bags of rice today for ₹4,500</button>
@@ -404,6 +412,8 @@ html[data-theme="dark"] .binExpiry{color:#F5C451}html[data-theme="dark"] #binSta
 <button class="ghost ex">How much does Rahul owe me?</button>
 <button class="ghost ex">Rahul ko five bags rice sell kiya, total four thousand five hundred</button>
 <button class="ghost ex">Aaj mera kitna profit hua?</button>
+<button class="ghost ex">Repeat last sale</button>
+<button class="ghost ex">Daily profit summary</button>
 </div></div></section>
 
 <div class="card commandsCard" data-view="voice"><h3>Simple commands — say it like this</h3>
@@ -418,6 +428,8 @@ html[data-theme="dark"] .binExpiry{color:#F5C451}html[data-theme="dark"] #binSta
 <b>Expense:</b> “I paid ₹2,000 for transport.” / “Expense rent ₹5,000.”<br>
 <b>Ask:</b> “How much did I sell today?” / “How much does Rahul owe me?” / “Aaj mera kitna profit hua?”<br>
 <b>Hinglish:</b> “Rahul ko five bags rice sell kiya, total four thousand five hundred.”<br>
+<b>Repeat:</b> “Repeat last sale.” (button above too — hands-free works: “Hey Lingo, repeat last sale”)<br>
+<b>Daily profit:</b> “Daily profit summary.” — Lingo reads estimated profit, cash, payments, expenses and loss aloud.<br>
 <b>Correct:</b> “Undo last.” / “Change that to ₹6,000.”<br>
 <b>Reminder:</b> “Remind me to call the supplier tomorrow morning.”<br>
 <b>Message:</b> “Send a message to Priya: your order is ready.”<br>
@@ -433,20 +445,20 @@ html[data-theme="dark"] .binExpiry{color:#F5C451}html[data-theme="dark"] #binSta
 </div>
 <aside class="insightGrid" data-view="overview" hidden aria-label="Business insights"></aside>
 <section id="customers" data-view="customers"><div class="wsHead"><p class="kicker">Customers &amp; Credit</p><h1>Who owes you, at a glance</h1><p class="sub">Udhaar balances from your spoken credit and payment records.</p><div class="wsStats"><div class="wsStat"><span class="ic" style="background:#F59E0B">👥</span><span><small>Outstanding credit</small><b id="wsCreditTotal">—</b></span></div><div class="wsStat"><span class="ic" style="background:#2E9BE6">🧾</span><span><small>Customers owing</small><b id="wsCreditCount">—</b></span></div><div class="wsStat"><span class="ic" style="background:#12B981">💸</span><span><small>Payments received</small><b id="wsPaymentsTotal">—</b></span></div></div></div><div class="card"><h3>Credit balances — who owes you</h3>
-<p><small>Say “Rahul owes me ₹5,000”, then “Rahul paid ₹2,000”. Balance updates automatically.</small></p>
+<p><small>Say “Rahul owes me ₹5,000”, then “Rahul paid ₹2,000”. Balance updates automatically. Tap <b>WhatsApp reminder</b> beside anyone who owes you — WhatsApp opens with a polite prefilled message; pick the customer and send. Lingo never sends it for you.</small></p><p class="featureNote" id="reminderStatus" role="status" aria-live="polite"></p>
 <div id="creditList"><p><small>No credit balances yet.</small></p></div></div>
 
 </section><section id="inventory" data-view="inventory"><div class="wsHead"><p class="kicker">Inventory</p><h1>Stock on hand</h1><p class="sub">Counts update as you speak sales, losses and fresh stock counts.</p><div class="wsStats"><div class="wsStat"><span class="ic" style="background:#12B981">📦</span><span><small>Items counted</small><b id="wsStockItems">—</b></span></div><div class="wsStat"><span class="ic" style="background:#2E9BE6">🔢</span><span><small>Units on hand</small><b id="wsStockUnits">—</b></span></div><div class="wsStat"><span class="ic" style="background:#E5484D">⚠️</span><span><small>Low stock (≤5)</small><b id="wsLowCount">—</b></span></div></div></div><div class="card"><h3>Inventory — stock on hand</h3>
 <p><small>Say “I have 20 bags of rice in stock”. Each matching sale (or stock loss) reduces the count; say a new stock count anytime to reset it.</small></p>
-<div id="lowStockAlert"></div><div id="inventoryList"><p><small>No inventory counted yet. Say “I have 20 bags of rice in stock”.</small></p></div></div>
+<div id="lowStockAlert"></div><div class="row"><button class="btn" id="lowStockWhats" type="button">💬 WhatsApp low-stock alert</button><button class="ghost" id="lowStockCopy" type="button">📋 Copy low-stock alert</button></div><p class="featureNote">Opens WhatsApp with the low-stock list prefilled (items at 5 or fewer) — pick who to send it to, e.g. your supplier. Nothing is sent automatically.</p><p class="featureNote" id="lowStockStatus" role="status" aria-live="polite"></p><div id="inventoryList"><p><small>No inventory counted yet. Say “I have 20 bags of rice in stock”.</small></p></div></div>
 
 </section><section id="reports" data-view="reports"><div class="wsHead"><p class="kicker">Reports &amp; Analytics</p><h1>Your day, reconciled</h1><p class="sub">Cash, credit, stock, expenses and loss — from records on this device.</p><div class="wsStats"><div class="wsStat"><span class="ic" style="background:#8B5CF6">📈</span><span><small>Estimated net today</small><b id="wsNetToday">—</b></span></div><div class="wsStat"><span class="ic" style="background:#12B981">💵</span><span><small>Cash sales today</small><b id="wsCashToday">—</b></span></div><div class="wsStat"><span class="ic" style="background:#F59E0B">🏆</span><span><small>Best seller this week</small><b id="wsBestSeller">—</b></span></div></div></div><div class="card"><h3>End-of-day reconciliation</h3>
 <p><small>Cash vs credit vs stock vs loss, from your records on this device.</small></p>
 <div id="reconList"></div>
-<div class="row"><button class="btn" id="copySummary">📋 Copy WhatsApp/text summary</button><button class="ghost" id="whatsSummary">💬 WhatsApp summary</button></div></div>
+<div class="row"><button class="btn" id="dailyProfitBtn" type="button">🔊 Daily profit voice summary</button><button class="ghost" id="copySummary">📋 Copy WhatsApp/text summary</button><button class="ghost" id="whatsSummary">💬 WhatsApp summary</button></div><div id="dailyProfitText" hidden aria-live="polite"></div></div>
 
 </section><section id="sales" data-view="sales invoices"><span id="invoices"></span><h2 class="sectionTitle" id="salesHeading">Sales, Orders &amp; Records</h2><p><small id="salesSub">Every sale, order and record you speak, newest first.</small></p>
-<div class="row"><button class="dangerBtn" id="clearAllRecords" type="button">🗑 Clear all records</button><button class="ghost" id="exportCsv">⬇ Export CSV</button><button class="ghost" id="exportBackup">🔐 Export encrypted backup</button><button class="ghost" id="importBackup">🔓 Import backup</button><input type="file" id="backupFile" accept=".json,application/json" hidden></div>
+<div class="row"><button class="btn repeatBtn" id="repeatLastSaleSales" type="button">↻ Repeat last sale</button><button class="dangerBtn" id="clearAllRecords" type="button">🗑 Clear all records</button><button class="ghost" id="exportCsv">⬇ Export CSV</button><button class="ghost" id="exportBackup">🔐 Export encrypted backup</button><button class="ghost" id="importBackup">🔓 Import backup</button><input type="file" id="backupFile" accept=".json,application/json" hidden></div>
 <p><small>Encrypted backup uses a passphrase you choose (AES-GCM). Keep the passphrase safe — without it the backup cannot be opened.</small></p>
 <div class="wsStats" style="margin-bottom:16px"><div class="wsStat"><span class="ic" style="background:#12B981">🛒</span><span><small>Sales today</small><b id="wsSalesToday">—</b></span></div><div class="wsStat"><span class="ic" style="background:#2E9BE6">📋</span><span><small>Pending orders</small><b id="wsOrders">—</b></span></div><div class="wsStat"><span class="ic" style="background:#8B5CF6">🧾</span><span><small>Records on this device</small><b id="wsRecords">—</b></span></div></div><div class="tableWrap"><div class="tableHead"><span>Recent transactions</span><span>Amount</span></div><div id="list"></div></div>
 <div class="card binCard" id="recycleBinCard"><div class="binHead"><div><h3>♻️ Recycle bin</h3><p><small>Cleared records wait here first. Restore any of them within <b>30 days</b>; after 30 days they are automatically permanently deleted when you open Lingo.</small></p></div><span class="binCount" id="binCount">0 in bin</span></div>
@@ -489,7 +501,7 @@ html[data-theme="dark"] .binExpiry{color:#F5C451}html[data-theme="dark"] #binSta
 <div class="row"><button class="ghost" id="pasteKey">📋 Paste from clipboard</button><button class="ghost" id="saveKey">Save key on this device</button><button class="dangerBtn" id="clear" type="button">🗑 Clear all records to recycle bin</button></div>
 <p><small id="keyState"></small></p></div>
 </details></section>
-<footer>Lingo · VoiceDesk AI · Built for the Sarvam Year-End Hackathon · Records stay on this device; voice/AI audio or text may go to Sarvam/browser speech when used · v2026.12.29-09:10 WAT recycle-bin</footer>
+<footer>Lingo · VoiceDesk AI · Built for the Sarvam Year-End Hackathon · Records stay on this device; voice/AI audio or text may go to Sarvam/browser speech when used · v2026.12.29-10:30 WAT four-features</footer>
 </div></div></div><nav class="bottomnav" aria-label="Mobile"><a href="#overview" data-nav="overview"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Home</a><a href="#voice" data-nav="voice"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>Voice</a><a href="#sales" data-nav="sales"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Sales</a><a href="#inventory" data-nav="inventory"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Stock</a><button type="button" id="moreBtn" aria-haspopup="true" aria-expanded="false" aria-controls="moreSheet"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>More</button></nav><div class="moreSheet" id="moreSheet" hidden role="menu" aria-label="More sections"><a href="#customers" data-nav="customers" role="menuitem">Customers &amp; Credit</a><a href="#invoices" data-nav="invoices" role="menuitem">Invoices &amp; Payments</a><a href="#reports" data-nav="reports" role="menuitem">Reports &amp; Analytics</a><a href="#settings" data-nav="settings" role="menuitem">Settings</a></div>
 <dialog id="invDlg"><div class="inv" id="invBody"></div>
 <div class="row" style="padding:0 28px 24px">
@@ -1033,6 +1045,59 @@ function mergeRestoredRecords(current,entries){
   .sort((a,b)=>new Date(a.at||0)-new Date(b.at||0));
  ensureInvoiceIds(records);
  return{records,restored:restored.length,skipped}}
+
+/* Four features (29 Dec): pure/DOM-free so tests exercise real logic.
+   1 daily profit summary, 2 low-stock WhatsApp alert text,
+   3 customer payment reminder text, 4 repeat last sale. */
+function parseRepeatSaleCommand(t){
+ const s=String(t||'').trim().replace(/^(?:hey|hi|hello)\s+(?:lingo|sarvam)[,:!\s]+/i,'').replace(/[.!?]+$/,'').trim();
+ return /^(?:please\s+)?(?:repeat|redo|copy|duplicate|same\s+again|again)(?:\s+(?:the\s+)?(?:last|previous|that)?\s*(?:sale|order)?)?$/i.test(s)
+  && /\b(?:repeat|redo|copy|duplicate|again)\b/i.test(s)
+  && (/\b(?:sale|last|previous|that|again)\b/i.test(s))}
+function lastSaleRecord(list){
+ const sales=(list||[]).filter(r=>r&&r.type==='sale');
+ return sales.length?sales[sales.length-1]:null}
+function makeRepeatSale(list,now){
+ const last=lastSaleRecord(list);if(!last)return null;
+ const at=now?new Date(now).toISOString():new Date().toISOString();
+ const r={...last,type:'sale',at,
+  id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),
+  raw:'Repeat last sale: '+(last.qty?last.qty+' of ':'')+last.product+(last.customer?' for '+last.customer:''),
+  repeatedFrom:last.id||null};
+ delete r.invoiceNo;delete r.aiError;delete r.stockWarning;
+ return r}
+function parseDailyProfitCommand(t){
+ const s=String(t||'').trim().replace(/^(?:hey|hi|hello)\s+(?:lingo|sarvam)[,:!\s]+/i,'').replace(/[.!?]+$/,'').trim().toLowerCase();
+ return /^(?:read\s+)?(?:my\s+)?(?:daily\s+profit(?:\s+summary)?|profit\s+summary|end[-\s]of[-\s]day\s+summary|read\s+my\s+day|daily\s+summary)$/.test(s)}
+function dailyProfitSummary(list,fmtFn,todayStr){
+ const f=typeof fmtFn==='function'?fmtFn:(n=>String(Number(n||0)));
+ const r=reconciliation(list||[],todayStr);
+ const lines=[
+  '📊 Daily profit summary — estimated profit today: '+f(r.estimatedNetToday)+' (estimate)',
+  '💵 Cash sales: '+f(r.cashSalesToday)+' ('+r.salesCountToday+' sale'+(r.salesCountToday===1?'':'s')+')',
+  '💸 Payments received: '+f(r.paymentsToday),
+  '🧾 Expenses: '+f(r.expensesToday)+' · 📉 Loss: '+f(r.lossToday),
+  '📒 Credit still owed to you: '+f(r.creditOwed)+' ('+r.owingCustomers+' owing)'];
+ if(r.bestSellerWeek)lines.push('🏆 Best seller this week: '+r.bestSellerWeek.product+' · '+f(r.bestSellerWeek.amount));
+ if(r.lowStock.length)lines.push('⚠️ Low stock (≤5): '+r.lowStock.map(x=>x.product+' '+Math.max(0,x.qty)+' '+x.unit+(x.qty===1?'':'s')).join(', '));
+ const spoken='Your estimated profit today is '+f(r.estimatedNetToday)+', estimate. Cash sales '+f(r.cashSalesToday)+' across '+r.salesCountToday+' sale'+(r.salesCountToday===1?'':'s')+'. Payments received '+f(r.paymentsToday)+'. Expenses '+f(r.expensesToday)+'. Loss '+f(r.lossToday)+'. Credit still owed to you '+f(r.creditOwed)+' from '+r.owingCustomers+' customer'+(r.owingCustomers===1?'':'s')+'.'
+  +(r.lowStock.length?' Low stock warning: '+r.lowStock.map(x=>x.product+', '+Math.max(0,x.qty)+' '+x.unit+(x.qty===1?'':'s')+' left').join('; ')+'.':'');
+ return{text:lines.join('\n'),spoken,recon:r}}
+function lowStockAlertText(list,fmtFn){
+ const stock=computeInventory(list||[]);
+ const low=stock.filter(x=>x.qty<=5);
+ if(!low.length)return{low,text:null};
+ const lines=low.map(x=>'• '+x.product+': '+Math.max(0,x.qty)+' '+x.unit+(x.qty===1?'':'s')+' left');
+ return{low,text:'⚠️ Low stock alert from Lingo — please restock:\n'+lines.join('\n')+'\n(Items at 5 or fewer.)'}}
+function owingCustomers(list){
+ const balances={};
+ (list||[]).forEach(r=>{if(r.customer&&(r.type==='credit'||r.type==='payment'))
+  balances[r.customer]=(balances[r.customer]||0)+(r.type==='credit'?1:-1)*Number(r.amount||0)});
+ return Object.entries(balances).filter(([,v])=>v>0)
+  .map(([name,balance])=>({name,balance})).sort((a,b)=>b.balance-a.balance)}
+function paymentReminderText(name,balance,fmtFn){
+ const f=typeof fmtFn==='function'?fmtFn:(n=>String(Number(n||0)));
+ return 'Hello '+name+', this is a friendly payment reminder. Your outstanding balance is '+f(balance)+'. Please let me know when you can pay. Thank you!'}
 /* PARSE-LOGIC-END */
 /* Sarvam-105B smart parsing when a key is present. Errors are surfaced
    on the record (aiError) instead of silently falling back. */
@@ -1244,8 +1309,17 @@ function render(){renderWeeklyChart();const today=new Date().toDateString();
   balances[r.customer]=(balances[r.customer]||0)+(r.type==='credit'?1:-1)*Number(r.amount||0)});
  const owing=Object.entries(balances).filter(([,v])=>v!==0).sort((a,b)=>b[1]-a[1]);
  $('creditList').innerHTML=owing.length?owing.map(([name,v])=>
-  `<div class="priceRow"><span><b>${esc(name)}</b></span><span class="amt">${v>0?'owes you '+fmt(v):'paid extra '+fmt(-v)}</span></div>`).join('')
+  `<div class="priceRow remindRow"><span><b>${esc(name)}</b></span><span class="amt">${v>0?'owes you '+fmt(v):'paid extra '+fmt(-v)}</span>${v>0?`<span class="remindBtns"><button class="btn" type="button" data-remind-wa="${esc(name)}">💬 WhatsApp reminder</button><button class="ghost" type="button" data-remind-copy="${esc(name)}">📋 Copy reminder</button></span>`:''}</div>`).join('')
   :'<p><small>No credit balances yet. Say “Rahul owes me ₹5,000”.</small></p>';
+ /* Four features: button states follow real data */
+ const lastSale=lastSaleRecord(records);
+ for(const id of ['repeatLastSale','repeatLastSaleSales']){const b=$(id);if(!b)continue;
+  b.disabled=!lastSale;
+  b.textContent=lastSale?('↻ Repeat last sale — '+(lastSale.qty?lastSale.qty+' ':'')+lastSale.product+' '+fmt(lastSale.amount||0)):'↻ Repeat last sale (no sale yet)'}
+ const lowBtn=$('lowStockWhats'),lowCopy=$('lowStockCopy');
+ if(lowBtn){lowBtn.disabled=!recon.lowStock.length;
+  lowBtn.textContent=recon.lowStock.length?('💬 WhatsApp low-stock alert ('+recon.lowStock.length+')'):'💬 WhatsApp low-stock alert (stock healthy)'}
+ if(lowCopy)lowCopy.disabled=!recon.lowStock.length;
  $('list').innerHTML=records.length?records.slice().reverse().map(r=>`
   <div class="rec"><div style="flex:1"><span class="tag">${esc(r.type)}</span>${r.invoiceNo?` <span class="tag">${esc(r.invoiceNo)}</span>`:''} <b>${esc(r.product)}</b>${r.qty?` <small>· ${esc(r.qty)}</small>`:''}${r.customer?` <small>· for ${esc(r.customer)}</small>`:''}${r.ai?' <span class="ai">✦ AI parsed</span>':''}${r.aiError?` <span class="ai">⚠️ ${esc(r.aiError)}</span>`:''}${r.priceNote?` <span class="ai">🏷️ ${esc(r.priceNote)}</span>`:''}
   <br><small>${new Date(r.at).toLocaleString()} · “${esc(r.raw)}”</small>
@@ -1458,6 +1532,8 @@ function answerSalesQuestion(period){
  $('status').textContent='💰 '+msg;$('text').value='';readback(msg);return msg}
 async function addRecord(t,opts={}){if(!t||!t.trim())return null;
  t=correctTranscript(t.trim());
+ if(parseRepeatSaleCommand(t))return repeatLastSale(opts);
+ if(parseDailyProfitCommand(t)){await speakDailyProfit();$('text').value='';return null}
  const correction=parseCorrectionCommand(t);
  if(correction){
   if(!records.length){$('status').textContent='Nothing to correct yet — no records saved.';return null}
@@ -1533,11 +1609,57 @@ async function addRecord(t,opts={}){if(!t||!t.trim())return null;
 $('add').onclick=()=>addRecord($('text').value);
 $('text').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))addRecord($('text').value)});
 document.querySelectorAll('.ex').forEach(b=>b.onclick=()=>addRecord(b.textContent));
-$('speakSummary').onclick=()=>{const today=new Date().toDateString();
- const sales=records.filter(r=>r.type==='sale'&&new Date(r.at).toDateString()===today);
- const total=sales.reduce((a,r)=>a+Number(r.amount||0),0);
- readback(sales.length?`${langCfg().today(sales.length,total.toLocaleString(currentLanguage))} ${sales.map(r=>r.product+', '+Number(r.amount).toLocaleString(currentLanguage)).join('. ')}`
-  :langCfg().none)};
+/* Four features wiring (29 Dec) */
+async function repeatLastSale(opts={}){
+ const r=makeRepeatSale(records);
+ if(!r){const msg='No sale to repeat yet — record a sale first, then say “repeat last sale”.';
+  $('status').textContent='⚠️ '+msg;if(opts.wake)wakeDebug(msg);await readback(msg);return null}
+ r.stockWarning=negativeStockWarning(records,r);
+ records.push(r);ensureInvoiceIds(records);save();render();showConfirm(r);$('text').value='';
+ const todayTotal=records.filter(x=>x.type==='sale'&&new Date(x.at).toDateString()===new Date().toDateString())
+  .reduce((a,x)=>a+Number(x.amount||0),0);
+ const moneyWords=n=>Number(n||0).toLocaleString(currencyCfg().locale)+' '+currencyCfg().word;
+ let msg='Repeated last sale: '+(r.qty?spokenQty(r.qty)+' of ':'')+String(r.product).toLowerCase()
+  +(r.customer?' for '+r.customer:'')+', '+moneyWords(r.amount)+". Today's sales total is "+moneyWords(todayTotal)+'.';
+ const item=computeInventory(records).find(x=>x.key===inventoryKey(r.product,r.qty));
+ if(item&&r.qty)msg+=' Stock left: '+Math.max(0,item.qty)+' '+item.unit+(item.qty===1?'':'s')+' of '+String(r.product).toLowerCase()+'.';
+ if(r.stockWarning)msg+=' '+r.stockWarning.replace('⚠️ ','');
+ $('status').textContent='↻ '+msg;
+ if(opts.wake)wakeDebug('Saved ✓ repeated last sale: '+r.product+' '+fmt(r.amount||0));
+ await readback(msg);return r}
+async function speakDailyProfit(){
+ const s=dailyProfitSummary(records,fmt);
+ const box=$('dailyProfitText');if(box){box.hidden=false;box.textContent=s.text}
+ $('status').textContent='📊 '+s.spoken;
+ await readback(s.spoken);return s}
+function openWhatsAppText(text){window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank')}
+async function copyText(text,okMsg,statusId){
+ try{await navigator.clipboard.writeText(text);
+  const el=statusId?$(statusId):null;if(el)el.textContent=okMsg;$('status').textContent=okMsg;return true}
+ catch(e){openWhatsAppText(text);return false}}
+$('speakSummary').onclick=()=>speakDailyProfit();
+$('dailyProfitBtn').onclick=()=>speakDailyProfit();
+$('repeatLastSale').onclick=()=>repeatLastSale();
+$('repeatLastSaleSales').onclick=()=>repeatLastSale();
+$('lowStockWhats').onclick=()=>{
+ const a=lowStockAlertText(records);
+ if(!a.text){$('lowStockStatus').textContent='✅ Stock healthy — nothing at 5 or fewer, no alert to send.';return}
+ $('lowStockStatus').textContent='💬 WhatsApp opened with your low-stock alert — pick who to send it to.';
+ openWhatsAppText(a.text)};
+$('lowStockCopy').onclick=()=>{
+ const a=lowStockAlertText(records);
+ if(!a.text){$('lowStockStatus').textContent='✅ Stock healthy — nothing at 5 or fewer, no alert to copy.';return}
+ copyText(a.text,'📋 Low-stock alert copied — paste it into WhatsApp or any chat.','lowStockStatus')};
+$('creditList').onclick=e=>{
+ const wa=e.target.closest('button[data-remind-wa]');
+ const cp=e.target.closest('button[data-remind-copy]');
+ const name=wa?.dataset.remindWa||cp?.dataset.remindCopy;if(!name)return;
+ const b=customerBalance(records,name);
+ if(!b.found||b.balance<=0){$('reminderStatus').textContent=name+' has no outstanding balance to remind about.';return}
+ const text=paymentReminderText(name,b.balance,fmt);
+ if(wa){$('reminderStatus').textContent='💬 WhatsApp opened with a reminder for '+name+' ('+fmt(b.balance)+') — pick '+name+' and send.';
+  openWhatsAppText(text)}
+ else copyText(text,'📋 Payment reminder for '+name+' copied — paste it into WhatsApp or any chat.','reminderStatus')};
 $('exportCsv').onclick=()=>{
  const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
  const rows=[['date','invoice_no','type','product','quantity','customer','amount','raw'],
